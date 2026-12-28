@@ -8,7 +8,7 @@ Standalone engines for programmers, independent of the LX Office app. Complexity
 Build code-view markup or layer JSON into dual-suite files, with strict capability checks. Macros are never executed.
 
 ```bash
-全部格式版本编号：.uotx 10031-1/UOTX-X 10031-3 版本1.5、.uols 10034-8 版本1.0、.uolx 11031-7/.uolm 11032-8/.uolt 11036-4 版本1.7、.part 12007-3/.micb 12007-9 现行；外部格式无自有编号。 / All format versions/serials as listed.
+上位协议 WEIF 自有编号 19003-1（版本1.5），与格式编号分开。全部格式版本编号：.uotx 10031-1/UOTX-X 10031-3 版本1.5、.uols 10034-8 版本1.0、.uolx 11031-7/.uolm 11032-8/.uolt 11036-4 版本1.7、.part 12007-3/.micb 12007-9 现行；外部格式无自有编号。 / All format versions/serials as listed.
 
 # 代码 -> .uolx（11031-7 版本1.7，无宏无附件）/ Code -> .uolx
 python3 uolx_build.py ../samples/sdk-demo/demo.uolx-code -o demo.uolx

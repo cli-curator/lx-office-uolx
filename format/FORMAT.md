@@ -1,6 +1,7 @@
 # .uolx 家族格式结构 / .uolx Family Format Structure
 
 ## 编号与定位 / Serials and role
+上位协议 WEIF 自有编号 **19003-1**（版本 1.5），与格式编号分开；10031-1 只表示 `.uotx` 格式。 / Umbrella protocol WEIF own serial **19003-1** (v1.5), separate from format serials; 10031-1 denotes the `.uotx` format only.
 全部自有格式：10文档系 `.uotx` 10031-1 版本1.5、UOTX/X 10031-3 版本1.5、`.uols` 10034-8 版本1.0定版；11办公绘画系 `.uolx` 11031-7、`.uolm` 11032-8、`.uolt` 11036-4，版本1.7；12压缩加密系 `.part` 12007-3、`.micb` 12007-9，现行。外部格式 `.pdf`/`.docx`/`.xlsx`/`.ofd`/`.md`/`.txt`/`.png`/`.jpeg` 无自有编号。  
 All in-house formats: 10-series `.uotx` 10031-1 v1.5, UOTX/X 10031-3 v1.5, `.uols` 10034-8 v1.0 finalized; 11-series `.uolx` 11031-7, `.uolm` 11032-8, `.uolt` 11036-4 at v1.7; 12-series `.part` 12007-3, `.micb` 12007-9 current. External formats carry no in-house serial.
 
