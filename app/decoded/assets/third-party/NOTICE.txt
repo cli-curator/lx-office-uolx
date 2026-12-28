@@ -1,0 +1,51 @@
+LX Office third-party / open-source reference notice (7.5, 2026-12-27)
+
+0) More open-source office projects surveyed in 7.5 (reference only,
+   no code copied; most are Rust/Kotlin/Compose and cannot drop into
+   this Java app): WorkSuite (MIT OR Apache-2.0, Android office suite),
+   ods_editor (MIT, Android OpenDocument editor), Artefact / OAF
+   (Apache-2.0, Android PDF/Office), Android-Rich-text-Editor
+   (Apache-2.0, Java span-based rich text). 7.5 borrows only the
+   central-service pattern (one place for dialogs, error text and
+   user messages), re-implemented from scratch in Java.
+
+1) canvas-editor by Hufe921 — MIT License
+   Project: https://github.com/Hufe921/canvas-editor
+   Copyright (c) 2021-present, hufe (per upstream LICENSE, read as text)
+   Use in LX Office 7.4: DESIGN REFERENCE ONLY. The HistoryManager
+   pattern (single submission point, bounded history, no duplicate
+   entries for unchanged content, redo cleared on new edit) was
+   re-implemented from scratch in Java as HistoryLogic.java.
+   No canvas-editor source code was copied into this app: it is
+   TypeScript for the browser, this app is Java/Android, and the
+   fetched clone failed an execution-risk check, so it was neither
+   run nor transplanted. MIT terms would permit reuse with notice;
+   this notice is kept anyway for provenance.
+
+2) LibreOffice / ONLYOFFICE — reference only, no code taken.
+   LibreOffice is MPL-2.0/LGPL; ONLYOFFICE is AGPL-3.0. Neither
+   codebase was copied (size, language, and for AGPL copyleft).
+
+3) WPS Office — closed source. No public source exists to take,
+   and no WPS code was copied or reverse-engineered into this app.
+   Only the general office-suite layout/function ideas visible in
+   user screenshots were followed, with LX's own implementation.
+
+4) Fonts already shipped keep their own notices
+   (assets/fonts/Noto-LICENSE.txt, SIL OFL 1.1).
+
+5) Gesture patterns (7.6) — reference only, no code copied.
+   Android platform GestureDetector/ScaleGestureDetector design
+   (unified touch slop, long-press and double-tap disambiguation)
+   and canvas-editor-class editors' element x gesture table were
+   used as pattern references; GestureLogic.java was written from
+   scratch for LX Office. WPS remains closed source: no WPS code
+   was taken or reverse-engineered.
+
+4) 8.2 transplant patterns (reference, re-implemented, no code copied):
+   CasualOffice/core (Apache-2.0, JSON model + minimal API pattern),
+   wordcraft (MIT OR Apache-2.0, unified command registry pattern),
+   canvas-editor (MIT, command pattern), betteroffice (Apache-2.0,
+   unmodified-part byte-preservation pattern; clone checkout failed,
+   assessed from public pages only). ibis-office (AGPL-3.0) and
+   wysiwyg-rich-text-editor-rust-wasm (GPL-3.0) reference only, no code.

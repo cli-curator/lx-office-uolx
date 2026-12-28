@@ -1,0 +1,15 @@
+# 构建产物 / Build outputs
+*.apk
+*.aab
+build/
+classes/
+dex/
+# 签名材料绝不提交 / Signing material must never be committed
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+# 历史备份 / Historical backups
+*-backup/

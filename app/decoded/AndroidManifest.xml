@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="33" android:compileSdkVersionCodename="UpsideDownCake" package="com.lx.office" platformBuildVersionCode="33" platformBuildVersionName="UpsideDownCake">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:maxSdkVersion="32" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <application android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:label="LX Office" android:extractNativeLibs="true" android:usesCleartextTraffic="true" android:theme="@style/OfficeTheme">
+        <activity android:exported="true" android:name="com.lx.office.MainActivity" android:theme="@style/OfficeTheme" android:launchMode="singleTop" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden" android:windowSoftInputMode="adjustResize">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="content"/><data android:mimeType="application/pdf"/><data android:mimeType="application/vnd.uol.document+oxps"/><data android:mimeType="application/vnd.uol.macro-enabled+oxps"/><data android:mimeType="application/vnd.uol.template+oxps"/><data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
+        </activity>
+        <provider android:name="com.lx.office.ShareProvider" android:authorities="com.lx.office.share" android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>

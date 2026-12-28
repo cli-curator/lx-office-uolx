@@ -1,0 +1,50 @@
+# LX Office 与 .uolx 办公绘画格式 / LX Office and the .uolx Office-Drawing Format
+
+## 这是什么 / What this is
+LX Office 是安卓本地办公绘画软件：不用流式排版，文字、图片、表格、形状与画笔笔画都是锚点图层，固定坐标、上下层、磁吸辅助线对齐。  
+LX Office is a local Android office-drawing app: no flow typesetting; text, images, tables, shapes and brush strokes are anchored layers with fixed coordinates, stacking order and magnetic guides.
+
+## 格式编号 / Format serials
+| 后缀 / Extension | 编号 / Serial | 定位 / Role | 能力 / Capabilities |
+|---|---|---|---|
+| `.uolx` | 11031-7 | 办公绘画文档 / Office-drawing document | 无宏无附件，.otf，RGB/ARGB / No macros or attachments, .otf, RGB/ARGB |
+| `.uolm` | 11032-8 | 宏文档 / Macro-enabled document | 只宏无附件，.ttf，RGB/ARGB+sRGB/ICC / Macros only, .ttf, RGB/ARGB+sRGB/ICC |
+| `.uolt` | 11036-4 | 模板文档 / Template document | 只附件无宏，.otf，RGB/ARGB+sRGB/ICC / Attachments only, .otf, RGB/ARGB+sRGB/ICC |
+
+## 仓库结构 / Repository layout
+- `app/src/` 软件全部 Java 源码 / Complete Java app source
+- `app/decoded/` Android 清单、资源与资产 / Android manifest, resources and assets
+- `app/build-lx-apk.sh` 构建脚本 / Build script
+- `format/FORMAT.md` 格式结构说明 / Format structure specification
+- `format/src/` 格式核心源码 / Format core source
+- `format/parser/uolx_parse.py` 只读解析器 / Read-only parser
+- `format/samples/` 样品与生成脚本 / Samples and generator
+- `format/sdk/uolx_preview.py` 独立预览引擎（HTML/PNG）/ Standalone preview engine (HTML/PNG)
+- `format/sdk/uolx_build.py` 构建脚本引擎 SDK / Build-script engine SDK
+- `format/sdk/README.md` SDK 中英双语说明 / Bilingual SDK guide
+- `docs/BUILD.md` 构建说明 / Build guide
+
+## 快速开始 / Quick start
+解析样品 / Parse a sample:
+```bash
+python3 format/parser/uolx_parse.py format/samples/sample.uolx
+```
+构建软件 / Build the app: 见 `docs/BUILD.md` / See `docs/BUILD.md`.
+
+构建样品并预览 / Build a sample and preview it:
+```bash
+python3 format/sdk/uolx_build.py format/samples/sdk-demo/demo.uolx-code -o demo.uolx
+python3 format/sdk/uolx_preview.py demo.uolx -o demo.html --png demo.png
+```
+
+## 设计原则 / Design principles
+- 没排版，更自由：零排斥，文字可重叠、可随便移动 / No typesetting, more freedom: zero repulsion; text may overlap and move anywhere.
+- 所见即导出：导出前预览核对 / What you see is what exports: preview before export.
+- 本地离线，无云端 / Local and offline, no cloud.
+- 一切开源，造福使用者与程序员 / Everything open source, for users and programmers.
+
+## 许可 / License
+MIT，见 `LICENSE`。字体与第三方说明保留各自许可。 / MIT; see `LICENSE`. Fonts and third-party notices keep their own licenses.
+
+## 状态 / Status
+3.5 初具成型，真机持续打磨；格式样品为最小结构样品。 / Version 3.5 is usable and being polished on real devices; samples are minimal structural samples.

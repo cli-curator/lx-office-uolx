@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="OfficeTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:colorAccent">#1B6AC9</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:alertDialogTheme">@style/OfficeDialog</item>
+    </style>
+    <style name="OfficeDialog" parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert">
+        <item name="android:colorAccent">#1B6AC9</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:textColorPrimary">#222222</item>
+        <item name="android:buttonBarButtonStyle">@style/OfficeDialogButton</item>
+    </style>
+    <style name="OfficeDialogButton" parent="@android:style/Widget.DeviceDefault.Button.Borderless">
+        <item name="android:textColor">#1B6AC9</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
