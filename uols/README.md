@@ -6,3 +6,5 @@ English: .uols mirrors .dotm (template + macro), a painting-office format using 
 - 结构 / Structure: `docs/FORMAT-UOLS.md`
 - 工具 / Tool: `sdk/uols.py`（build / parse / preview）
 - 样品 / Samples: `samples/demo.uols-code`、`demo.uols`、`demo.html`、`demo.png`、`batch.uolmacro`
+
+- 内核 / Kernel: `kernel/lx_kernel.py` + `kernel/README.md`（绘画办公内核开源可复刻 / open painting-office kernel）
