@@ -6,7 +6,7 @@ import java.util.zip.*;
 import javax.crypto.*;
 import javax.crypto.spec.*;
 
-/** .micb 加密包(与 同类工具 / companion tool micb 格式一致,纯 Java 桌面可测):
+/** .micb 加密包(与 gitdroid micb 格式一致,纯 Java 桌面可测):
  *  MICB 01 01 + u32le 包头长 + 包头 JSON(salt/iter) + u32le 条目表长 + 条目表 JSON
  *  + 逐条密文。PBKDF2-HmacSHA256 210000 次派生 AES-256-GCM,每条独立 IV,
  *  AAD=包头字节+条目名,内层=u32le 元数据长+元数据 JSON(sha256)+gzip 载荷。

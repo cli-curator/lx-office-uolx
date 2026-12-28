@@ -25,21 +25,29 @@ final class UotxTools {
     // manifest branch 与 xmlElements 必须对应;UOTX 不写 document.xml/PublicRes.xml,
     // 且 _rels/.rels 与 [Content_Types].xml 都不登记 XML 部件;UOTX/X 写全并登记。
     // 5.7 编号统一(协议侧 WEIF 10003-1,5.1):10003 文档系 UOTX 1.3=10003-2 (1.3)、
-    // UOTX/X=LX/X=10003-5;12007 压缩加密系 .part=12007-3、.micb=12007-9。
+    // UOTX/X=UOTP/X=10003-5;12007 压缩加密系 .part=12007-3、.micb=12007-9。
     // manifest weif 两分支同为 "10003-2 (1.3)",branchDesignation 按分支区分。
     static final String BRANCH_UOTX = "UOTX";
     static final String BRANCH_UOTXX = "UOTX/X";
     static boolean isXmlBranch(String branch) { return BRANCH_UOTXX.equals(branch); }
-    /** 分支正式编号:UOTX 1.3="10003-2 (1.3)";UOTX/X=LX/X="10003-5"。 */
+    /** 分支正式编号:UOTX 1.3="10003-2 (1.3)";UOTX/X=UOTP/X="10003-5"。 */
     static String branchDesignation(boolean xml) { return xml ? "10031-3" : "10031-1 (1.5)"; } // 8.3 主场10031-1,UOTX/X独立10031-3(旧10003-5)
     static String branchName(boolean xml) { return xml ? BRANCH_UOTXX : BRANCH_UOTX; }
+    /** LX3.9 导出分支标注中央一处:后缀/编号/能力明示,弹窗与导出列表共用。 */
+    static String branchCardTitle(boolean xml) {
+        return xml ? ".uotx · UOTX/X 10031-3（推荐 · 完整说明）"
+                   : ".uotx · UOTX 10031-1 (1.5)（体积小）"; }
+    static String branchCardDesc(boolean xml) {
+        return xml ? "后缀 .uotx · 编号 10031-3 · XML元素透明可读 · 双套并列 · 结构说明齐全，体积稍大一点"
+                   : "后缀 .uotx · 编号 10031-1 (1.5) · 无XML · 双套并列 · 文件更小，自己用、传文件选这个"; }
     static String branchLabel(boolean xml) {
-        return xml ? "UOTX/X 1.5（XML元素，透明可读）" : "UOTX 1.5（无XML，体积小）"; }
+        return xml ? "UOTX/X .uotx 10031-3（XML完整说明）"
+                   : "UOTX .uotx 10031-1 (1.5)（无XML，体积小）"; }
     static String branchLabelOf(String branch, String formatVersion) {
         String fv = formatVersion == null || formatVersion.length() == 0 ? "1.5" : formatVersion;
-        if (BRANCH_UOTXX.equals(branch)) return "UOTX/X " + fv + "（XML元素，透明可读）";
-        if (BRANCH_UOTX.equals(branch)) return "UOTX " + fv + "（无XML，体积小）";
-        return "UOTX " + fv + "（旧版，未申报分支）"; }
+        if (BRANCH_UOTXX.equals(branch)) return "UOTX/X .uotx 10031-3（XML完整说明）";
+        if (BRANCH_UOTX.equals(branch)) return "UOTX .uotx 10031-1 (" + fv + ")（无XML，体积小）";
+        return "UOTX .uotx " + fv + "（旧版，未申报分支）"; }
     /** 从 manifest 判分支:branch 字段优先,其次 xmlElements,再其次 XML 部件存在性(5.5 旧申报);
      *  全无则返回 ""(旧 1.1)。 */
     static String manifestBranch(String man, boolean hasXmlParts) {
@@ -96,7 +104,7 @@ final class UotxTools {
         }
         return r; }
     /** manifest 分支字段片段(branch+branchDesignation+xmlElements 对应;XML 分支另带部件路径)。
-     *  5.7:branchDesignation 同步编号统一(UOTX=10003-2 (1.3),UOTX/X=LX/X=10003-5)。 */
+     *  5.7:branchDesignation 同步编号统一(UOTX=10003-2 (1.3),UOTX/X=UOTP/X=10003-5)。 */
     static String branchManifestJson(boolean xml) {
         return "\"branch\":\"" + branchName(xml) + "\",\"branchDesignation\":\""
             + branchDesignation(xml) + "\",\"xmlElements\":" + xml
@@ -230,7 +238,7 @@ final class UotxTools {
         d.lines.add("分支: " + branchLabelOf(d.branch, d.formatVersion)
             + (d.branch.length() == 0 ? "(旧 1.1 兼容打开,WEIF 10003-1)"
                : BRANCH_UOTXX.equals(d.branch)
-                 ? "(LX/X · WEIF 10031-3现行;旧10003-5)"
+                 ? "(UOTP/X · WEIF 10031-3现行;旧10003-5)"
                  : "(WEIF 10031-1 (1.5)现行;沿革10003-2主场1.3)"));
         // 分支一致性:branch/xmlElements 与 XML 部件、rels、content-types 登记须对应
         {
@@ -253,7 +261,7 @@ final class UotxTools {
             if (bfield.length() > 0 && !BRANCH_UOTX.equals(bfield) && !BRANCH_UOTXX.equals(bfield)) {
                 consistent = false; why = "branch 值不认识: " + bfield; }
             // 5.7 编号统一:branchDesignation 存在时须与 branch 对应
-            // (UOTX="10003-2 (1.3)",UOTX/X=LX/X="10003-5");缺席=编号统一前旧文件,不判不一致。
+            // (UOTX="10003-2 (1.3)",UOTX/X=UOTP/X="10003-5");缺席=编号统一前旧文件,不判不一致。
             String bdes = jsonStr(man, "branchDesignation");
             boolean legacyDes = "10003-5".equals(bdes) || "10003-2 (1.3)".equals(bdes) || "10031-1 (1.5)".equals(bdes);
             if (bdes.length() > 0 && bfield.length() > 0
@@ -579,7 +587,7 @@ final class UotxTools {
           + "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n"
           + "<rdf:Description rdf:about=\"\" xmlns:pdfaid=\"http://www.aiim.org/pdfa/ns/id/\"><pdfaid:part>3</pdfaid:part><pdfaid:conformance>B</pdfaid:conformance></rdf:Description>\n"
           + "<rdf:Description rdf:about=\"\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title><rdf:Alt><rdf:li xml:lang=\"x-default\">" + t + "</rdf:li></rdf:Alt></dc:title></rdf:Description>\n"
-          + "<rdf:Description rdf:about=\"\" xmlns:pdf=\"http://ns.adobe.com/pdf/1.3/\"><pdf:Producer>LX converter (WEIF 10031-1 (1.5))</pdf:Producer></rdf:Description>\n"
+          + "<rdf:Description rdf:about=\"\" xmlns:pdf=\"http://ns.adobe.com/pdf/1.3/\"><pdf:Producer>UOTP converter (WEIF 10031-1 (1.5))</pdf:Producer></rdf:Description>\n"
           + "<rdf:Description rdf:about=\"\" xmlns:uotx=\"urn:weif:10003-1:uotx\"><uotx:irSha256>" + irSha + "</uotx:irSha256><uotx:pdfSha256>" + ZERO64 + "</uotx:pdfSha256><uotx:uotxPartsSha256>" + ZERO64 + "</uotx:uotxPartsSha256></rdf:Description>\n"
           + "<rdf:Description rdf:about=\"\" xmlns:pdfaExtension=\"http://www.aiim.org/pdfa/ns/extension/\" xmlns:pdfaSchema=\"http://www.aiim.org/pdfa/ns/schema#\" xmlns:pdfaProperty=\"http://www.aiim.org/pdfa/ns/property#\"><pdfaExtension:schemas><rdf:Bag><rdf:li rdf:parseType=\"Resource\"><pdfaSchema:schema>UOTX</pdfaSchema:schema><pdfaSchema:namespaceURI>urn:weif:10003-1:uotx</pdfaSchema:namespaceURI><pdfaSchema:prefix>uotx</pdfaSchema:prefix><pdfaSchema:property><rdf:Seq><rdf:li rdf:parseType=\"Resource\"><pdfaProperty:name>irSha256</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>internal</pdfaProperty:category><pdfaProperty:description>SHA-256 of shared IR</pdfaProperty:description></rdf:li><rdf:li rdf:parseType=\"Resource\"><pdfaProperty:name>pdfSha256</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>internal</pdfaProperty:category><pdfaProperty:description>SHA-256 of PDF set with this field zeroed</pdfaProperty:description></rdf:li><rdf:li rdf:parseType=\"Resource\"><pdfaProperty:name>uotxPartsSha256</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>internal</pdfaProperty:category><pdfaProperty:description>SHA-256 of UOTX parts hash table</pdfaProperty:description></rdf:li></rdf:Seq></pdfaSchema:property></rdf:li><rdf:li rdf:parseType=\"Resource\"><pdfaSchema:property><rdf:Seq><rdf:li rdf:parseType=\"Resource\"><pdfaProperty:name>uotxPartsSha256</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>internal</pdfaProperty:category><pdfaProperty:description>SHA-256 of UOTX parts hash table</pdfaProperty:description></rdf:li></rdf:Seq></pdfaSchema:property></rdf:li></rdf:Seq></pdfaSchema:property></rdf:li></rdf:Bag></pdfaExtension:schemas></rdf:Description>\n"
           + "</rdf:RDF></x:xmpmeta>\n<?xpacket end=\"w\"?>";
@@ -645,7 +653,7 @@ final class UotxTools {
                 slice(tmp, 0, cl), "\nendstream"));
         } else objs.add(cat("<< >>"));
         String tEsc = title.replace("\\","\\\\").replace("(","\\(").replace(")","\\)");
-        objs.add(cat("<< /Title (" + tEsc + ") /Producer (LX converter) >>"));
+        objs.add(cat("<< /Title (" + tEsc + ") /Producer (UOTP converter) >>"));
         ByteArrayOutputStream pdf = new ByteArrayOutputStream();
         pdf.write(cat("%PDF-1.7\n%".getBytes(UTF8),
             new byte[]{(byte)0xe2,(byte)0xe3,(byte)0xcf,(byte)0xd3}));
@@ -677,7 +685,7 @@ final class UotxTools {
             parts.put("uotx/PublicRes.xml", publicResXml13().getBytes(UTF8));
         }
         StringBuilder man = new StringBuilder(
-            "{\"format\":\"UOTX\",\"formatVersion\":\"1.5\",\"weif\":\"10031-1(1.5)\",\"producer\":\"LX converter\","
+            "{\"format\":\"UOTX\",\"formatVersion\":\"1.5\",\"weif\":\"10031-1(1.5)\",\"producer\":\"UOTP converter\","
             + branchManifestJson(xmlBranch) + ",\"sha256\":{");
         boolean first = true;
         for (Map.Entry<String, byte[]> e : parts.entrySet()) {
@@ -764,7 +772,7 @@ final class UotxTools {
     }
 
     /** 原样保留模式(1.7):PDF 套 = 源文件原字节一字不动(合规归源协议家族,
-     *  LX 只管转换),尾部并列追加薄 UOTX 套。信标@14 无法加入——插入会
+     *  UOTP 只管转换),尾部并列追加薄 UOTX 套。信标@14 无法加入——插入会
      *  移位毁 xref/线性化,同长度覆写会毁文件头——申报缺席,只载荷魔数。
      *  IR 为页级盒子粗粒度申报,正文以 PDF 套为准。体积只增 UOTX 套几 KB。 */
     /** UOTX/X 1.3 XML元素(页级路径):与IR同源的document.xml,manifest标branch/formatVersion。 */
@@ -814,7 +822,7 @@ final class UotxTools {
             parts.put("uotx/PublicRes.xml", publicResXml13().getBytes(UTF8));
         }
         String man = "{\"format\":\"UOTX\",\"formatVersion\":\"1.5\",\"weif\":\"10031-1(1.5)\"," + branchManifestJson(xmlBranch)
-            + ",\"producer\":\"LX converter\",\"mode\":\"preserve\""
+            + ",\"producer\":\"UOTP converter\",\"mode\":\"preserve\""
             + ",\"beacon\":\"absent-declared-original-bytes\""
             + ",\"irGranularity\":\"page-level-declared\""
             + ",\"sourceLength\":" + srcPdf.length

@@ -1,4 +1,4 @@
-LX Office third-party / open-source reference notice (7.5, 2026-12-27)
+UOTP Office third-party / open-source reference notice (7.5, 2026-12-27)
 
 0) More open-source office projects surveyed in 7.5 (reference only,
    no code copied; most are Rust/Kotlin/Compose and cannot drop into
@@ -12,7 +12,7 @@ LX Office third-party / open-source reference notice (7.5, 2026-12-27)
 1) canvas-editor by Hufe921 — MIT License
    Project: https://github.com/Hufe921/canvas-editor
    Copyright (c) 2021-present, hufe (per upstream LICENSE, read as text)
-   Use in LX Office 7.4: DESIGN REFERENCE ONLY. The HistoryManager
+   Use in UOTP Office 7.4: DESIGN REFERENCE ONLY. The HistoryManager
    pattern (single submission point, bounded history, no duplicate
    entries for unchanged content, redo cleared on new edit) was
    re-implemented from scratch in Java as HistoryLogic.java.
@@ -29,7 +29,7 @@ LX Office third-party / open-source reference notice (7.5, 2026-12-27)
 3) WPS Office — closed source. No public source exists to take,
    and no WPS code was copied or reverse-engineered into this app.
    Only the general office-suite layout/function ideas visible in
-   user screenshots were followed, with LX's own implementation.
+   user screenshots were followed, with UOTP's own implementation.
 
 4) Fonts already shipped keep their own notices
    (assets/fonts/Noto-LICENSE.txt, SIL OFL 1.1).
@@ -39,7 +39,7 @@ LX Office third-party / open-source reference notice (7.5, 2026-12-27)
    (unified touch slop, long-press and double-tap disambiguation)
    and canvas-editor-class editors' element x gesture table were
    used as pattern references; GestureLogic.java was written from
-   scratch for LX Office. WPS remains closed source: no WPS code
+   scratch for UOTP Office. WPS remains closed source: no WPS code
    was taken or reverse-engineered.
 
 4) 8.2 transplant patterns (reference, re-implemented, no code copied):

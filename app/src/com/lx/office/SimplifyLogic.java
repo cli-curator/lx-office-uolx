@@ -1,5 +1,5 @@
 package com.lx.office;
-/** 1.5 照搬LX页面:PPI创建时定版不能再改/上传链接合并到分享/扫描文本去掉/
+/** 1.5 照搬UOTP页面:PPI创建时定版不能再改/上传链接合并到分享/扫描文本去掉/
  *  导入图标去掉/ARGB转换为CMYK模式单向转换后只能用CMYK色板。 */
 final class SimplifyLogic {
     private SimplifyLogic(){}

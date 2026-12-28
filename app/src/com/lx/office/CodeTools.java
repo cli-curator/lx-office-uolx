@@ -142,7 +142,7 @@ final class CodeTools {
             doc.branch = UotxTools.branchName(((Boolean)xe).booleanValue());
         }
         // 5.7 编号统一:branchDesignation 存在时须与分支对应(UOTX=10003-2 (1.3),
-        // UOTX/X=LX/X=10003-5);只写编号没写 branch 时按编号判分支。
+        // UOTX/X=UOTP/X=10003-5);只写编号没写 branch 时按编号判分支。
         String bdes = str(root, "branchDesignation", "");
         if (bdes.length() > 0) {
             boolean desXml;
@@ -153,7 +153,7 @@ final class CodeTools {
             else throw new Exception("manifest branchDesignation 必须是 10031-1 (1.5)主场或10031-3 UOTX/X(旧10003-2/10003-5兼容)");
             if (branch.length() > 0 || xe != null) {
                 if (UotxTools.isXmlBranch(doc.branch) != desXml)
-                    throw new Exception("manifest branchDesignation 与 branch/xmlElements 编号不对应(UOTX=10003-2 (1.3),UOTX/X=LX/X=10003-5)");
+                    throw new Exception("manifest branchDesignation 与 branch/xmlElements 编号不对应(UOTX=10003-2 (1.3),UOTX/X=UOTP/X=10003-5)");
             } else {
                 doc.branch = UotxTools.branchName(desXml);
                 if (doc.formatVersion == null || doc.formatVersion.length() == 0)

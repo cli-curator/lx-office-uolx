@@ -3,8 +3,16 @@
 用法 / Usage: python3 uolx_parse.py file.uolx [--list]
 只读解析，不执行宏 / Read-only parsing; macros are never executed.
 """
-import sys,zipfile,io,hashlib,json
-SERIAL={'.uolx':'11031-7','.uolm':'11032-8','.uolt':'11036-4'}
+import sys,zipfile,io,json
+
+# 统一指向中央内核 / Point to the central kernel (one implementation)
+import sys as _sys
+from pathlib import Path as _P
+for _c in (_P(__file__).resolve().parents[2]/"kernel",_P(__file__).resolve().parents[1]/"kernel",
+           _P(__file__).resolve().parent/"kernel",_P(__file__).resolve().parent):
+    if (_c/"lx_kernel.py").exists(): _sys.path.insert(0,str(_c)); break
+import lx_kernel as K
+SERIAL=K.SERIAL
 def parse(path):
     data=open(path,'rb').read(); ext='.'+path.rsplit('.',1)[-1].lower()
     print(f"文件 / File: {path}\n后缀 / Extension: {ext}  编号 / Serial: {SERIAL.get(ext,'未知/unknown')}  大小 / Size: {len(data)} B")
@@ -16,7 +24,7 @@ def parse(path):
     if zpos<0: print("未找到载荷 ZIP / Payload ZIP not found"); return 1
     z=zipfile.ZipFile(io.BytesIO(data[zpos:]))
     for n in z.namelist():
-        b=z.read(n); print(f"{n}\t{len(b)} B\tsha256={hashlib.sha256(b).hexdigest()[:16]}…")
+        b=z.read(n); print(f"{n}\t{len(b)} B\tsha256={K.sha256_hex(b)[:16]}…")
     if 'lx/layers.bin' in z.namelist():
         try:
             state=json.loads(z.read('lx/layers.bin').decode('utf-8'))

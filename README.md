@@ -10,6 +10,7 @@ LX Office is a local Android office-drawing app: no flow typesetting; text, imag
 | `.uolx` | 11031-7 | 办公绘画文档 / Office-drawing document | 无宏无附件，.otf，RGB/ARGB / No macros or attachments, .otf, RGB/ARGB |
 | `.uolm` | 11032-8 | 宏文档 / Macro-enabled document | 只宏无附件，.ttf，RGB/ARGB+sRGB/ICC / Macros only, .ttf, RGB/ARGB+sRGB/ICC |
 | `.uolt` | 11036-4 | 模板文档 / Template document | 只附件无宏，.otf，RGB/ARGB+sRGB/ICC / Attachments only, .otf, RGB/ARGB+sRGB/ICC |
+| `.uols` | 编号预留 / Serial reserved | 模板加宏（对标 .dotm，分支）/ Template + macro (mirrors .dotm, branch) | DOCX 家族 OPC/ZIP+XML，半流半声明 / DOCX-family OPC/ZIP+XML, half-flow half-declarative |
 
 ## 仓库结构 / Repository layout
 - `app/src/` 软件全部 Java 源码 / Complete Java app source
@@ -23,6 +24,9 @@ LX Office is a local Android office-drawing app: no flow typesetting; text, imag
 - `format/sdk/uolx_build.py` 构建脚本引擎 SDK / Build-script engine SDK
 - `format/sdk/README.md` SDK 中英双语说明 / Bilingual SDK guide
 - `docs/BUILD.md` 构建说明 / Build guide
+- `kernel/lx_kernel.py` 绘画办公内核独立可复刻模块（锚点图层/上下层/磁吸/两段式/代码标记/画家渲染）/ Standalone replicable painting-office kernel
+- `kernel/README.md` 内核 API 与算法中英双语 / Kernel API & algorithms, bilingual
+- `uols-branch/` .uols 模板加宏分支结构、SDK 与内核 / .uols template+macro branch structure, SDK and kernel
 
 ## 快速开始 / Quick start
 解析样品 / Parse a sample:
@@ -47,4 +51,4 @@ python3 format/sdk/uolx_preview.py demo.uolx -o demo.html --png demo.png
 MIT，见 `LICENSE`。字体与第三方说明保留各自许可。 / MIT; see `LICENSE`. Fonts and third-party notices keep their own licenses.
 
 ## 状态 / Status
-3.5 初具成型，真机持续打磨；格式样品为最小结构样品。 / Version 3.5 is usable and being polished on real devices; samples are minimal structural samples.
+4.4（versionCode 35）初具成型，真机持续打磨：编辑不要框不要范围、导出兄弟格式齐全逐格式核对、MD 真表格、.micb 导入解压、导出分支格式标注、面板不挤页面、上标左上角、书签小圆点、误触表格文字优先、添加表格防重叠、保存按钮合并为保存并退出。格式样品为最小结构样品。 / Version 4.4 (versionCode 35) is usable and being polished on real devices: frameless editing, complete brother-format export with per-format checks, real Markdown tables, .micb import/unpack, labelled export branches, panels that do not push the page, top-left superscript, small bookmark dots, text-first hit priority over tables, overlap-proof table insertion, and a single Save-and-exit button. Samples are minimal structural samples.

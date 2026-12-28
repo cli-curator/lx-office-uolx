@@ -51,11 +51,27 @@ final class TypstCore {
                 java.util.regex.Matcher cm=Pattern.compile("columns:\\s*([0-9]+)").matcher(line);
                 int cols=cm.find()?Math.max(1,Math.min(8,Integer.parseInt(cm.group(1)))):2;
                 java.util.List<String> cells=new ArrayList<String>();
-                java.util.regex.Matcher cellm=Pattern.compile("\\[([^\\]]*)\\]").matcher(line);
-                while(cellm.find())cells.add(cellm.group(1).trim());
+                java.util.regex.Matcher cellm=Pattern.compile("\\[((?:\\\\.|[^\\]\\\\])*)\\]").matcher(line);
+                while(cellm.find())cells.add(unescapeCell(cellm.group(1).trim()));
                 if(cells.isEmpty()){ r.errors.add("第"+(ln+1)+"行表格没有单元格,写法 #table(columns: 2, [项目], [数量])"); continue; }
                 StringBuilder tb=new StringBuilder();
                 for(int i=0;i<cells.size();i++){ if(i>0)tb.append(i%cols==0?"\n":" | "); tb.append(cells.get(i)); }
+                Item ti=new Item(tb.toString(),140,0,0,0); ti.tableCols=cols;
+                ti.cells=cells.toArray(new String[0]); r.items.add(ti); continue; }
+            if(line.startsWith("|")&&ln+1<lines.length
+                &&isMdSeparator(lines[ln+1].trim())){
+                // LX3.8 代码视图可粘贴真MD表格,往返成表格图层
+                java.util.List<String> cells=new ArrayList<String>();
+                java.util.List<String> head=mdRow(line); int cols=head.size();
+                cells.addAll(head); ln+=2;
+                while(ln<lines.length&&lines[ln].trim().startsWith("|")){
+                    java.util.List<String> row=mdRow(lines[ln].trim());
+                    for(int c=0;c<cols;c++)cells.add(c<row.size()?row.get(c):"");
+                    ln++; }
+                ln--;
+                StringBuilder tb=new StringBuilder();
+                for(int i2=0;i2<cells.size();i2++){if(i2>0)tb.append(i2%cols==0?"\n":" | ");
+                    tb.append(cells.get(i2));}
                 Item ti=new Item(tb.toString(),140,0,0,0); ti.tableCols=cols;
                 ti.cells=cells.toArray(new String[0]); r.items.add(ti); continue; }
             if(line.startsWith("#")&&!line.startsWith("#text")&&!line.startsWith("#align")){
@@ -73,6 +89,24 @@ final class TypstCore {
         while(!r.items.isEmpty()&&r.items.get(r.items.size()-1).text.length()==0)r.items.remove(r.items.size()-1);
         return r;
     }
+
+    static String unescapeCell(String t){
+        return t.replace("\\[","[").replace("\\]","]").replace("\\\\","\\"); }
+    static java.util.List<String> mdRow(String line){
+        java.util.List<String> out=new ArrayList<String>(); StringBuilder cur=new StringBuilder();
+        String t=line.trim(); if(t.startsWith("|"))t=t.substring(1);
+        if(t.endsWith("|")&&!t.endsWith("\\|"))t=t.substring(0,t.length()-1);
+        for(int i=0;i<t.length();i++){char ch=t.charAt(i);
+            if(ch=='\\'&&i+1<t.length()&&(t.charAt(i+1)=='|'||t.charAt(i+1)=='\\')){
+                cur.append(t.charAt(i+1)); i++; }
+            else if(ch=='|'){out.add(cur.toString().trim().replace("<br>","\n"));cur.setLength(0);}
+            else cur.append(ch);}
+        out.add(cur.toString().trim().replace("<br>","\n")); return out; }
+    static boolean isMdSeparator(String line){
+        if(!line.startsWith("|"))return false;
+        java.util.List<String> cells=mdRow(line); if(cells.isEmpty())return false;
+        for(String c:cells)if(!c.matches(":?-{3,}:?"))return false;
+        return true; }
     /** 行内 *加粗* _斜体_ `代码` 剥标记,整行样式取首个标记(盒子级)。 */
     private static void addInline(Result r,String text,int font,int align,int indent){
         int style=0;
@@ -80,21 +114,20 @@ final class TypstCore {
         String clean=text.replace("*","").replace("_","").replace("`","");
         r.items.add(new Item(clean,font,style,align,indent));
     }
+    /** 背景色中央表 xN（与 Python 内核 COLORS 同口径）。 */
+    private static final Object[][] BG_COLORS={
+        {"yellow",0xFFFFF3B0},{"lightblue",0xFFDCE9F7},{"blue",0xFFDCE9F7},
+        {"pink",0xFFFFDCE8},{"green",0xFFDDF2D5},{"orange",0xFFFFE3C2},
+        {"gray",0xFFE8E8E8},{"grey",0xFFE8E8E8},{"red",0xFFFFD5D5}};
     static int bgColor(String n){
         if(n==null)return 0; String t=n.trim().toLowerCase();
         if(t.matches("[0-9a-f]{6}"))return (int)(0xFF000000L|Long.parseLong(t,16));
         if(t.matches("[0-9a-f]{8}"))return (int)Long.parseLong(t,16);
-        if(t.equals("yellow"))return 0xFFFFF3B0;
-        if(t.equals("lightblue")||t.equals("blue"))return 0xFFDCE9F7;
-        if(t.equals("pink"))return 0xFFFFDCE8;
-        if(t.equals("green"))return 0xFFDDF2D5;
-        if(t.equals("orange"))return 0xFFFFE3C2;
-        if(t.equals("gray")||t.equals("grey"))return 0xFFE8E8E8;
-        if(t.equals("red"))return 0xFFFFD5D5;
+        for(Object[] r:BG_COLORS) if(r[0].equals(t)) return (Integer)r[1];
         return 0; }
     static boolean selfTest(){
-        Result r=parse("= 标题\n正文 *加粗*\n- 列表\n#align(center)[居中]\n#table(columns: 2, [项目], [数量])\n#highlight(fill: yellow)[背景色文字]\n#rect(fill: lightblue)[数据]\n#unknown()");
-        return r.items.size()==7&&r.items.get(4).tableCols==2&&r.items.get(5).bg!=0&&r.items.get(6).rect&&r.items.get(0).font==320&&r.items.get(3).align==64&&r.errors.size()==1;
+        Result r=parse("= 标题\n正文 *加粗*\n- 列表\n#align(center)[居中]\n#table(columns: 2, [项目], [数量])\n| 项目 | 数量 |\n| --- | --- |\n| 苹果\\|红 | 3 |\n#highlight(fill: yellow)[背景色文字]\n#rect(fill: lightblue)[数据]\n#unknown()");
+        return r.items.size()==8&&r.items.get(4).tableCols==2&&r.items.get(5).tableCols==2&&"苹果|红".equals(r.items.get(5).cells[2])&&r.items.get(6).bg!=0&&r.items.get(7).rect&&r.items.get(0).font==320&&r.items.get(3).align==64&&r.errors.size()==1;
     }
     static String label(){ return "Typst代码排版芯 子集解释生成固定坐标IR"; }
 }

@@ -17,14 +17,16 @@ Build code-view markup or layer JSON into .uolx/.uolm/.uolt dual-suite files.
 import argparse, hashlib, io, json, re, sys, zipfile
 from pathlib import Path
 
-META = {
-    ".uolx": ("11031-7", "UOLX", "application/vnd.uol.document+oxps", "RGB/ARGB", ".otf"),
-    ".uolm": ("11032-8", "UOLM", "application/vnd.uol.macro-enabled+oxps", "RGB/ARGB+sRGB", ".ttf"),
-    ".uolt": ("11036-4", "UOLT", "application/vnd.uol.template+oxps", "RGB/ARGB+sRGB", ".otf"),
-}
-COLORS = {"yellow": "#FFD54F", "lightblue": "#BBDEFB", "pink": "#F8BBD0",
-          "green": "#C8E6C9", "orange": "#FFE0B2", "gray": "#E0E0E0",
-          "red": "#FFCDD2", "blue": "#90CAF9"}
+# 统一指向中央内核 / Point to the central kernel (one implementation)
+import sys as _sys
+from pathlib import Path as _P
+for _c in (_P(__file__).resolve().parents[2]/"kernel",_P(__file__).resolve().parents[1]/"kernel",
+           _P(__file__).resolve().parent/"kernel",_P(__file__).resolve().parent):
+    if (_c/"lx_kernel.py").exists(): _sys.path.insert(0,str(_c)); break
+import lx_kernel as K
+
+META=K.FORMAT_META  # 中央表 x3
+COLORS=K.COLORS
 
 def esc_pdf(text):
     return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
@@ -64,48 +66,10 @@ def pdf_suite(title, layers):
     return bytes(out)
 
 def parse_code(src):
-    """代码标记 -> 图层 / Code markup -> anchored layers. 坐标 mm。"""
-    layers, y, num = [], 18.0, 0
-    def add(text, font=14, bold=False, align="left", fill=None, kind="text", h=9):
-        nonlocal y
-        x = 20.0 if align == "left" else 55.0 if align == "center" else 120.0
-        layer = {"kind": kind, "text": text, "x_mm": x, "y_mm": round(y, 1),
-                 "w_mm": 170.0 if align == "left" else 100.0, "h_mm": h,
-                 "font_pt": font, "bold": bold, "align": align}
-        if fill:
-            layer["fill"] = COLORS.get(fill, fill)
-        layers.append(layer); y += h + 3
-    for raw in src.splitlines():
-        line = raw.strip()
-        if not line or line.startswith("//"):
-            continue
-        m = re.match(r"#(?:highlight|rect)\(fill:\s*([#\w]+)\)\[(.*)\]$", line)
-        if m:
-            add(m.group(2), fill=m.group(1), h=12); continue
-        m = re.match(r"#align\((center|right|left)\)\[(.*)\]$", line)
-        if m:
-            add(m.group(2), align=m.group(1)); continue
-        m = re.match(r"#text\(size:\s*([0-9.]+)pt\)\[(.*)\]$", line)
-        if m:
-            add(m.group(2), font=float(m.group(1)), h=max(12, float(m.group(1)) * 0.55)); continue
-        m = re.match(r"#table\(columns:\s*(\d+),(.*)\)$", line)
-        if m:
-            cells = re.findall(r"\[([^\]]*)\]", m.group(2))
-            cols = max(1, int(m.group(1)))
-            rows = [" | ".join(cells[i:i+cols]) for i in range(0, len(cells), cols)]
-            add("\n".join(rows), kind="table", h=max(14, len(rows) * 8)); continue
-        if line.startswith("#footnote[") and line.endswith("]"):
-            add("1 " + line[10:-1], font=10); continue
-        if line.startswith("== "):
-            add(line[3:], font=20, bold=True, h=13); continue
-        if line.startswith("= "):
-            add(line[2:], font=28, bold=True, h=17); continue
-        if line.startswith("- "):
-            add("• " + line[2:]); continue
-        if line.startswith("+ "):
-            num += 1; add(f"{num}. {line[2:]}"); continue
-        add(line.replace("*", ""), bold="*" in line)
-    return layers
+    """统一指向中央内核 parse_code，再转 mm 字典图层。"""
+    layers,errors=K.parse_code(src)
+    for e in errors: print("明示跳过 / Skipped:",e,file=sys.stderr)
+    return K.layers_to_dicts(layers)
 
 def build(src_path, out_path, macro=None, attachments=(), font=None):
     ext = Path(out_path).suffix.lower()
@@ -142,7 +106,7 @@ def build(src_path, out_path, macro=None, attachments=(), font=None):
     for item in attachments:
         parts["attach/" + Path(item).name] = Path(item).read_bytes()
     parts[".sha256"] = "".join(
-        f"{hashlib.sha256(v).hexdigest()}  {k}\n" for k, v in parts.items()).encode()
+        f"{K.sha256_hex(v)}  {k}\n" for k, v in parts.items()).encode()
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():

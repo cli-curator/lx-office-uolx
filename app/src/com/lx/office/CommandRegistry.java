@@ -9,7 +9,7 @@ import java.util.Map;
 final class CommandRegistry {
     private CommandRegistry(){}
     static final String[][] TABLE={
-        {"save","开始","none"},{"bold","开始","none"},{"font-dec","开始","none"},{"font-inc","开始","none"},
+        {"bold","开始","none"},{"font-dec","开始","none"},{"font-inc","开始","none"},
         {"panel:color","设计","panel"},{"panel:font","开始","panel"},
         {"panel:design","设计","panel"},{"panel:size","开始","panel"},
         {"panel:fontsize","开始","panel"},{"panel:table","插入","panel"},

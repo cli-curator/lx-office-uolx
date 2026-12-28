@@ -2,7 +2,7 @@ package com.lx.office;
 
 /** 7.1 上标三选项的纯几何/编号逻辑(无 Android 依赖,可桌面单测)。
  *  三种上标:
- *  1) 数字标记:词语¹,自动编号 1-99 贴在底字右上角;
+ *  1) 数字标记:词语¹,自动编号 1-99 贴在底字左上角;
  *  2) 文字上标组合:一段文字缩小抬高,成为另一段文字的上标;
  *  3) 整段上标:整盒缩小抬高(由 fmt s=super 实现,不在此)。
  *  坐标单位与 IR 一致:1/100mm;字号 font=pt*10。 */
@@ -53,13 +53,16 @@ final class SuperLogic {
         return Math.max(900,(int)Math.ceil(bf/10.0*35.2778*1.35+420));
     }
 
-    /** 上标贴位 x:紧贴底字末尾右侧,夹在页内。 */
-    static int attachX(int baseEndX,int superW,int pageW){
-        return CoreLogic.clampI(baseEndX-100,0,Math.max(0,pageW-superW));
+    /** LX4.0 上标贴位 x:盒右缘贴底字左缘外侧,位于文字左上角,不压字。
+     *  左侧空间不足时贴页左缘,并由 attachY 抬到文字上方避让。 */
+    static int attachX(int baseX,int superW,int pageW){
+        return CoreLogic.clampI(baseX-superW+100,0,Math.max(0,pageW-superW));
     }
 
-    /** 上标贴位 y:与底字顶齐平略抬,夹在页内。 */
-    static int attachY(int baseY,int superH,int pageH){
-        return CoreLogic.clampI(baseY-200,0,Math.max(0,pageH-superH));
+    /** LX4.0 上标贴位 y:盒底贴底字顶边附近,斜贴左上角;左侧空间不足
+     *  (baseX<superW)时整盒抬到底字上方,仍不压字。夹在页内。 */
+    static int attachY(int baseX,int baseY,int superW,int superH,int pageH){
+        int y=(baseX-superW+100<0)?baseY-superH-100:baseY-superH+100;
+        return CoreLogic.clampI(y,0,Math.max(0,pageH-superH));
     }
 }

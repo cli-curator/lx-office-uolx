@@ -19,7 +19,7 @@ import java.util.*;
 import java.util.zip.*;
 import java.util.concurrent.*;
 
-/** LX Office 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬LX不重设计);上一版 1.5 照搬LX页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
+/** LX Office 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签小圆点丝带不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
  * 7.9: 表格网格线(外框+行线+列线,页内面板调开关/粗细/颜色/表头底色,
  *  随 IR/PDF矢量/XML 走,旧组表格默认补网格)+解锁模式/重置模式(三层锁一键解,
  *  封存只读密码不可绕过,常驻入口+锁定状态明示)
@@ -34,7 +34,7 @@ import java.util.concurrent.*;
  *  排版锁定/放大不拦,松手文字自动绕排不重叠;表格整组拖动、单元格文字
  *  排斥不重叠——行高自动让位),全部统一指向中央 WrapLogic 一处。
  *  7.1: 上标三选项(点「上标」在功能区正下面弹出页内面板:
- *  ①数字标记 词语¹ 自动编号1-99贴底字右上角 ②文字上标组合 一段文字缩小
+ *  ①数字标记 ¹词语 自动编号1-99贴底字左上角 ②文字上标组合 一段文字缩小
  *  抬高成为另一段文字的上标(输入新段贴选中段,或把本段变成别段的上标)
  *  ③整段上标 整盒缩小抬高开关)。
  *  所有颜色 CMYK ⇄ ARGB 互转(色板双标/自定义双向输入/旧ARGB读出CMYK/
@@ -56,12 +56,12 @@ import java.util.concurrent.*;
  *  6.4: 导出位置可选定(SAF 系统保存框选文件夹,记住上次位置;
  *  最近文件长按可导出到所选位置,取消/成功都明示)。
  *  6.3: 导出文件名可改(所有导出先弹改名,后缀固定)。
- *  6.2: 全部文件按内容魔数识别分流(标题无后缀/自定义后缀 / custom suffix 等不再误判暂无预览)。
+ *  6.2: 全部文件按内容魔数识别分流(标题无后缀/陌生后缀 等不再误判暂无预览)。
  *  6.1: 补 WPS 插入/页面功能(扫描文本/图标/形状/分页符/页眉页脚/脚注/超链接/书签/附件/签名/日期/页边距/方向/纸张/分栏/背景)。
  *  6.0: 整包 ZIP 全部文件导入(代码/文本/图片/文档/压缩包全进最近,代码等宽预览)。
  *  5.9: 360°平移惯性顺滑(OverScroller+橡皮筋回弹)+协议按钮预览修复(弹窗叠弹窗挡预览)。
  *  5.8: 内置协议字节同步编号统一后合订本(111页,三份逐字节一致)
- *  + manifest/关于/导出菜单编号标注(UOTX 10003-2 (1.3),UOTX/X=LX/X 10003-5,
+ *  + manifest/关于/导出菜单编号标注(UOTX 10003-2 (1.3),UOTX/X=UOTP/X 10003-5,
  *  .part 12007-3,.micb 12007-9)。5.6: UOTX/X 第一次分支两可选项,记住上次
  *  + 内置 WEIF 协议合订本三份离线文件(样本/关于/协议入口直接打开,不联网不下载).
  *  5.5: layout follows WPS reference screenshots (sidebar/recent/new/tabs+ribbon),
@@ -290,7 +290,7 @@ public class MainActivity extends Activity {
             if(n==null||n==0)drift++; else base.put(l,n-1); }
         for(Integer n:base.values())drift+=n; return drift; }
     boolean ro(){ if(doc!=null&&doc.readOnly){ msg("只读封存文档：输入密码解锁后才能编辑"); return true; } return false; }
-    static final int REQ_OPEN=1, REQ_SAVE=2, REQ_ZIP_OUT=3, REQ_ZIP_IN=4, REQ_PART_OUT=5, REQ_PART_IN=6, REQ_MICB_OUT=7, REQ_CONV_OUT=8, REQ_IMG=9, REQ_ICON=10, REQ_REPLACE=11, REQ_ATTACH=15, REQ_ATTACH_OUT=16, REQ_SCAN_IMG=17, REQ_SCAN_CAM=18, REQ_FILE_OUT=19; String pendingFileLoc=null,pendingFileName=null; String pendingAttachRef=null; boolean scanImport=false; int replaceTarget=-1; byte[] pendingConv=null; String pendingConvName=null;
+    static final int REQ_OPEN=1, REQ_SAVE=2, REQ_ZIP_OUT=3, REQ_ZIP_IN=4, REQ_PART_OUT=5, REQ_PART_IN=6, REQ_MICB_OUT=7, REQ_CONV_OUT=8, REQ_IMG=9, REQ_ICON=10, REQ_REPLACE=11, REQ_ATTACH=15, REQ_ATTACH_OUT=16, REQ_SCAN_IMG=17, REQ_SCAN_CAM=18, REQ_FILE_OUT=19, REQ_MICB_IN=20; String pendingFileLoc=null,pendingFileName=null; String pendingAttachRef=null; boolean scanImport=false; int replaceTarget=-1; byte[] pendingConv=null; String pendingConvName=null;
     static final int BLUE=0xFF2B579A, ACCENT=0xFF1B6AC9, GRAY_BG=0xFFF2F2F2, PAGE_BG=0xFFECECEC,
         GRAY_LINE=0xFFE0E0E0, DARK=0xFF222222, MID=0xFF777777, SEL_BG=0xFFE3EDFB;
 
@@ -322,6 +322,10 @@ public class MainActivity extends Activity {
      *  (fmt m=overlay),之后格式面板可切换。 */
     int pendingInsertMode=1; // LX1.6 零排斥恒叠加,不用排版不用流式
     int tableProbeX=2000;
+    // LX4.3 表格防堆叠:单页/全文档上限明示,连续点找空位或新页,不无限重叠崩画面
+    static final int MAX_TABLES_PER_PAGE=6;
+    static final int MAX_TABLES_DOC=60;
+    boolean tableInserting=false;
     boolean overlayMode(OfficeDual.Box b){ return b!=null; } // LX1.6 零排斥恒叠加
     /** 7.9 模式互斥中央判定:只认元素保存的 fmt m 一处,旧元素无标记默认排斥。 */
     int insertModeOf(OfficeDual.Box b){ return ModeLogic.OVERLAY; } // LX1.6
@@ -350,36 +354,40 @@ public class MainActivity extends Activity {
         getSharedPreferences("office",0).edit()
             .putString("uotxBranch",UotxTools.branchName(xml)).apply();
         if(doc!=null)doc.branch=UotxTools.branchName(xml); }
-    /** 先选分支再继续:UOTX 1.3(无XML,体积小)/UOTX/X 1.3(XML元素,透明可读)。
-     *  默认建议 UOTX/X;选过则记住上次并在选项上明示 ✓。取消则不导出。 */
+    /** 先选分支再继续:LX3.9 弹窗明示后缀编号能力——
+     *  .uotx UOTX/X 10031-3(XML完整说明,推荐)/.uotx UOTX 10031-1 (1.5)(无XML,体积小)。
+     *  这是兄弟格式 .uotx 双套,不是 .uolx 11031-7,不冒充。默认建议 UOTX/X。 */
     void chooseBranch(final String action,final BranchPick next){
         final String last=lastBranchPref();
-        final String cur=doc!=null?"LX 文档":"";
+        final String cur=doc!=null?UotxTools.branchLabelOf(doc.branch,doc.formatVersion):"";
         // 5.8:旧版 setMessage+setItems 同用,安卓把选项列表藏了只剩取消。
         // 改自定义视图:两个大按钮卡片,说人话,点哪个导出哪个。
         LinearLayout box=new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(20),dp(12),dp(20),dp(4));
-        TextView intro=label("导出成哪一种？点下面一个就行。",15,DARK,true);
+        TextView intro=label("导出成哪一种格式？点下面一个就行。",15,DARK,true);
         box.addView(intro);
-        TextView sub=label("两种都能用 LX Office 打开，内容一样。区别只在文件里多不多一份 XML 说明。",13,MID,false);
+        TextView sub=label((action.contains(".micb")
+            ?"外层是 .micb 12007-9 加密包；内含文件后缀都是 .uotx，选内含分支："
+            :"两个分支后缀都是 .uotx，内容一样，区别是编号与 XML 说明：")
+            +"UOTX/X 10031-3 完整说明，或 UOTX 10031-1 (1.5) 无 XML 体积小。",13,MID,false);
         sub.setPadding(0,dp(4),0,dp(12)); box.addView(sub);
         final AlertDialog[] dlg=new AlertDialog[1];
         // 卡片一:UOTX/X 推荐放前面
-        box.addView(branchCard("LX 文档（推荐）",
-            "LX 文档,结构说明齐全,体积稍大一点。",
+        box.addView(branchCard(UotxTools.branchCardTitle(true),
+            UotxTools.branchCardDesc(true),
             UotxTools.BRANCH_UOTXX.equals(last),
             new Runnable(){public void run(){ if(dlg[0]!=null)dlg[0].dismiss();
                 rememberBranch(true); next.run(true); }}));
         View gap=new View(this); gap.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(10)));
         box.addView(gap);
-        box.addView(branchCard("LX 文档（体积小）",
-            "LX 文档,文件更小。自己用、传文件选这个。",
+        box.addView(branchCard(UotxTools.branchCardTitle(false),
+            UotxTools.branchCardDesc(false),
             UotxTools.BRANCH_UOTX.equals(last),
             new Runnable(){public void run(){ if(dlg[0]!=null)dlg[0].dismiss();
                 rememberBranch(false); next.run(false); }}));
         String foot=(last==null?"第一次选，选完会记住，下次标出来。":"✓ 是你上次选的，可以改选。")
-            +(cur.length()>0?"\n当前文档是："+cur:"")
-            +"\nLX .uolx 家族,无XML无rels;真兄弟格式可检测可预览,旧文件都能打开。";
+            +(cur.length()>0?"\n当前文档分支："+cur:"")
+            +"\n这是兄弟格式 .uotx 双套，不是 .uolx 11031-7；要 .uolx/.uolm/.uolt/.uols 请回导出列表选对应后缀。";
         TextView f=label(foot,12,MID,false); f.setPadding(0,dp(12),0,0); box.addView(f);
         dlg[0]=dlg("选择导出分支 · "+action)
             .setView(box).setNegativeButton("取消",null).show(); }
@@ -461,6 +469,8 @@ public class MainActivity extends Activity {
                 ?"\n申报:纯文本无版式,只保文字阅读序,位置字号不保留。"
                 :action.contains("XLSX")?"\n申报:XLSX只保表格行列与列宽行高,非表格图层不进表。"
                 :action.contains("OFD")?"\nOFD矢量:固定坐标/对齐/换行/图层顺序/子集字体随包,WPS打开应与预览一致。"
+                :action.contains(".uols")?"\n.uols模板加宏:OPC部件/锚点图层坐标/模板字段随包,宏绝不自动执行,重开坐标图层文字核对一致。"
+                :action.contains("UOTX")?"\n兄弟格式双套:PDF套+UOTX套同一坐标树,重开图层文字核对一致。"
                 :action.contains("PDF")?"\nPDF矢量:固定坐标/对齐/图层顺序与预览一致。"
                 :"\n导出与预览同一坐标树,图层顺序/字号/对齐一致。";
             TextView tv=label(au.text+note,13,DARK,false); tv.setPadding(0,dp(10),0,0);
@@ -673,7 +683,7 @@ public class MainActivity extends Activity {
         sideBar.addView(sideItem("☆","星标","star"));
         sideBar.addView(sideItem("▤","样本","sample"));
         View sp=new View(this); sideBar.addView(sp,new LinearLayout.LayoutParams(-1,0,1));
-        TextView about=label("版本号 3.5",14,DARK,false);
+        TextView about=label("版本号 4.4",14,DARK,false);
         about.setPadding(dp(10),dp(10),dp(10),dp(10));
         about.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ showAbout(); }});
         sideBar.addView(about);
@@ -709,6 +719,9 @@ public class MainActivity extends Activity {
         Button zi=plainBtn("导入ZIP",Color.WHITE,DARK,rImportZipMenu());
         LinearLayout.LayoutParams zilp=new LinearLayout.LayoutParams(-2,-2); zilp.setMargins(dp(8),0,0,0);
         top.addView(zi,zilp);
+        Button mb=plainBtn("导入.micb",Color.WHITE,DARK,rMicbImport());
+        LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(-2,-2); mlp.setMargins(dp(8),0,0,0);
+        top.addView(mb,mlp);
         right.addView(top);
         TextView h=label("最近",20,DARK,true); h.setPadding(0,dp(16),0,dp(2)); right.addView(h);
         LinearLayout cols=new LinearLayout(this); cols.setPadding(0,dp(6),0,dp(6));
@@ -747,13 +760,13 @@ public class MainActivity extends Activity {
                 iv.setContentDescription("LX Office");
                 lay.addView(iv,new LinearLayout.LayoutParams(dp(240),-2)); }
         }catch(Throwable e){}
-        TextView t=label("LX Office 3.5 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
+        TextView t=label("LX Office 4.4 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
         t.setPadding(0,dp(12),0,dp(4)); lay.addView(t);
         String lastB=lastBranchPref();
         TextView s=label("LX Office · 锚点图层办公\n"
-            +".uolx 序列编号 11031-7（11 开头）· 定位办公绘画格式\n"
-            +".uolm 序列编号 11032-8（11 开头）· 定位办公绘画格式\n"
-            +".uolt 序列编号 11036-4（11 开头）· 定位办公绘画格式\n"
+            +LxFormat.serialLabel(".uolx")+"\n"
+            +LxFormat.serialLabel(".uolm")+"\n"
+            +LxFormat.serialLabel(".uolt")+"\n"
             +".uolx / .uolm / .uolt 三后缀家族 · 无XML无rels · 双层魔数 · 内置 .sha256 · 字体按用字子集\n"
             +"· .uolx 无宏无附件 · .uolm 只支持宏 · .uolt 只支持附件\n"
             +"· 真兄弟格式 .uotx 可检测可预览(兄弟格式检测保留)\n"
@@ -761,10 +774,17 @@ public class MainActivity extends Activity {
             + "7.9 表格整组锁定：表格每一格不许单独拖动，拖任一格整组移动网格同步，旧样本表格（无组标记）自动聚组同理；单击单元格直接编辑不移动。纸张横向两种模式切换时明确选：页面横向（内容不重排，默认，宽高互换尺寸字号不变）或内容重排（等比适配重新断行），模式明示可撤销。图片简单上下层：移动图片不排斥不推字，没排版更自由，长按图片出选项移动/定死/上下层/删除/调大小。文本单独一层：文本逻辑独立模块，浮动元素层独立，层间只走中央接口，形状图片不改文本坐标。7.8 批注去重与全界面按钮审计：批注只留审阅页签「新建批注」一个主入口（插入页重复批注已删），批注创建/判定统一指向中央 NoteLogic，编辑/删除/定死/上下层走通用中央逻辑；同类重复按钮一并去重（表格网格留插入、上标留开始、添加页与页眉页脚留页面、一致性检测留审阅、字数统计留查看、保存/导出/重置尺寸/解锁重置留顶栏常驻），真功能一个不删。7.7 表格网格线：新表格默认完整网格（外框+行线+列线），选中表格点「表格网格」页内面板调开关/外框/内线/粗细/边框颜色（CMYK ⇄ ARGB 双标）/表头底色，随文件保存，PDF 套真画矢量线；旧表格默认补网格，无组标记的旧表格可一键认领补网格。书签丝带：页面右上方垂挂丝带、底端燕尾缺口、丝带内竖排逐字堆叠书签名（中文一字一行，书签名最多三个字，旧长名截断显示前三字），多书签多条并排，单击丝带展开书签列表，长按或面板改名/删除/调颜色（CMYK ⇄ ARGB 双标），随文件保存，PDF 套画矢量丝带，旧书签自动升级丝带显示。解锁模式/重置模式：顶栏「解锁/重置」常驻入口，一键解排版锁定+全部定死盒子，重置恢复默认可编辑（内容不丢，可撤销）；封存只读是密码层，一键解锁不能绕过，须输入密码。插入直达锚点图层，不弹双选项；图片形状分简单上下层（上层覆盖文字，下层衬文字），移动不排斥不推字，纯图形不添加文字，要字用文本框叠在形状上，选中才移动。正文固定：正文文字默认定在原地，单指拖正文不移动，移动正文走长按四选项「移动文字」或解锁后双击拖动；图片/批注/文本框/表格/图标/形状才自由拖。空行选文本：点选页面空白行即在该行生成正文，左对齐页边距、行高对齐网格、固定不浮动，直接打字，下一空行继续点选。没排版更自由：元素拖动磁吸辅助线对齐，文字原位不动。\n"
             +"7.6 手势统一指向中央 GestureLogic：阈值只登记一处，单击/双击/长按/拖动/平移/捏合按元素与锁定状态查表判定，消灭单击死区与文字抖拖。7.5 开源办公参考优化：弹窗统一指向中央、错误提示统一指向中央（不再报 null）、消息线程安全；参考 ods_editor/OAF/WorkSuite/Android-Rich-text-Editor 等开源办公的中央服务模式自行实现，未复制代码，许可见第三方登记。7.4 历史/防抖统一指向中央 HistoryLogic（参考 canvas-editor MIT 模式），重复撤销步不再记。\n"
             +"7.3 逻辑中央化：元素种类/限度/颜色/绕排只在一处定义，各功能查表统一指向，行为不变。\n\n"
-            +"导出:.uolx（11031-7）/.uolm（11032-8）/.uolt（11036-4）三后缀,11 开头办公绘画格式,字体按用字子集瘦身,导出前预览核对,位置乱了当场发现。\n\n"
+            +"4.0 上标贴文字左上角：数字标记、文字上标、整段上标一致左上锚定，不压字。\n"
+            +"3.9 导出分支格式标注：弹窗与导出列表明示后缀、编号与能力，兄弟格式同样标注；调整面板紧凑覆盖不挤页面，页面保持可见位置。\n"
+            +"3.8 表格导出 MD 真表格：表头、分隔行、竖线转义，代码视图可粘贴 MD 表格往返。\n"
+            +"4.4 保存按钮合并：顶栏唯一「保存并退出」，保存当前页面、退出该页面；开始页签不再重复保存。\n"
+            +"4.3 添加表格防重叠：自动找空位，满页开新页，单页最多 6 张、全文档最多 60 张，连续点不堆叠。\n"
+            +"4.2 误触表格大范围修复：文字命中优先于表格，表格只边框拖柄选中整组，单元格文字直达编辑。\n"
+            +"3.7 代码简化大法：重复统一指向中央，不能统一表驱动xN，展开等价功能不变。导出齐全：UOTX/X、.uotx、.uolx、.uols、.uolm、.uolt、PDF，逐格式预览核对。\n"
+            +"导出:.uolx（"+LxFormat.serial(".uolx")+"）/.uolm（"+LxFormat.serial(".uolm")+"）/.uolt（"+LxFormat.serial(".uolt")+"）三后缀,11 开头办公绘画格式,字体按用字子集瘦身,导出前预览核对,位置乱了当场发现。\n\n"
             +"长按文字四选项：长按一段文字，在这段文字的左上角浮出「编辑文字 / 定死文字 / 移动文字 / 删除文字」四选项（已定死时第二项变「解锁文字」），点哪项做哪项。选「移动文字」后按住拖动即可 360° 平滑移动（排版锁定、放大时也能移），点一下不拖取消。\n"
             +"双击拖动移动文字：快速点同一段文字两次，第二次按下不要松手、直接拖动也可移动；只双击不拖仍是点文字直接编辑，拖空白仍是平移。已定死或封存只读的文字不能移，可按撤销恢复。长按图片出选项：移动图片/定死图片/上下层/删除图片/调大小。\n"
-            +"上标三选项：点开始页「上标」，在功能区正下面弹出三选项——①数字标记：如「词语¹」，自动编号 1–99 贴在选中文字右上角；②文字上标组合：一段文字缩小抬高，成为另一段文字的上标（可输入一段字贴到选中段右上角，也可把当前段变成别段的上标）；③整段上标：整段文字一起缩小抬高，再点取消。\n"
+            +"上标三选项：点开始页「上标」，在功能区正下面弹出三选项——①数字标记：如「¹词语」，自动编号 1–99 贴在选中文字左上角；②文字上标组合：一段文字缩小抬高，成为另一段文字的上标（可输入一段字贴到选中段左上角，也可把当前段变成别段的上标）；③整段上标：整段文字一起缩小抬高，再点取消。\n"
             +"颜色模式：新建选 ARGB 或 CMYK 创建定版单色板，不能转换。PPI 创建新文档时定版，之后不能再改。上传链接已合并到分享菜单。扫描文本与导入图标已去掉。代码排版保留。\n"
             +"字号参数：开始页「字号参数」可填 pt 数字、拉滑杆或点预设（6–72pt），改字号自动适配盒高，文字与上标不再截断。\n"
             +"导出文件名可改、位置可选：所有导出先改名，再开系统保存框选存放文件夹，记住上次位置；最近文件长按可导出到所选位置。\n"
@@ -938,7 +958,7 @@ public class MainActivity extends Activity {
         }catch(Throwable e){ return null; } }
     void openRecentEntry(String[] e){
         String loc=e.length>3?e[3]:"";
-        // 6.2:显示名常是文档标题(无后缀/自定义后缀 / custom suffix),按实际文件魔数判,不再误判暂无预览
+        // 6.2:显示名常是文档标题(无后缀/陌生后缀),按实际文件魔数判,不再误判暂无预览
         int k=kindOfEntry(e);
         if(k!=ZipFiles.DOC&&loc.length()>0&&!loc.startsWith("asset:")&&!loc.startsWith("content://")){
             File pf=new File(loc);
@@ -1173,7 +1193,7 @@ public class MainActivity extends Activity {
         LinearLayout bar=new LinearLayout(this); bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(8),dp(4),dp(8),dp(0));
         bar.addView(rbtn("‹","返回",new Runnable(){public void run(){showHome();}}));
-        bar.addView(rbtn("▣","保存",rSave()));
+        bar.addView(rbtn("▣","保存并退出",rSaveExit())); // LX4.4 唯一保存按钮:保存当前页面,退出该页面
         bar.addView(rbtn("↩","撤销",rUndo()));
         bar.addView(rbtn("↪","重做",rRedo()));
         titleBar=label("",13,MID,false); titleBar.setGravity(Gravity.CENTER);
@@ -1219,13 +1239,16 @@ public class MainActivity extends Activity {
         editPane.addView(webRibbon);
         fmtPanel=new LinearLayout(this); fmtPanel.setOrientation(LinearLayout.VERTICAL);
         fmtPanel.setBackground(flat(Color.WHITE,GRAY_LINE,6));
-        // LX1.8 面板限高不遮页面:最高150dp内滚动,页面始终可见
+        // LX3.9 调整面板紧凑覆盖不挤页面:面板是页面区顶部覆盖层,不进纵向布局,
+        // 打开/关闭不压矮页面区、不推页面到最下、不留大片空白;限高内滚动。
         fmtScroll=new ScrollView(this); fmtScroll.setFillViewport(false);
+        fmtScroll.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        fmtScroll.setElevation(dp(6));
         fmtScroll.addView(fmtPanel,new ScrollView.LayoutParams(-1,-2));
-        LinearLayout.LayoutParams fplp=new LinearLayout.LayoutParams(-1,dp(150));
-        fplp.setMargins(dp(8),0,dp(8),dp(6)); fmtScroll.setLayoutParams(fplp);
+        FrameLayout.LayoutParams fplp=new FrameLayout.LayoutParams(-1,dp(150),Gravity.TOP);
+        fplp.setMargins(dp(8),dp(6),dp(8),0); fmtScroll.setLayoutParams(fplp);
         fmtVis(false); fmtScroll.setVisibility(View.GONE);
-        fmtScroll.setTag("fmtScroll"); editPane.addView(fmtScroll);
+        fmtScroll.setTag("fmtScroll"); // 稍后挂到 pageHost 覆盖层,不占 editPane 布局高度
         buildTextBar(); editPane.addView(textBarScroll); // LX2.5 编辑文字时顶部一排简单实用工具栏
         pageHost=new FrameLayout(this);
         view=new EditView(this);
@@ -1266,6 +1289,7 @@ public class MainActivity extends Activity {
         longMenu.setElevation(dp(6));
         longMenu.setVisibility(View.GONE);
         pageHost.addView(longMenu,new FrameLayout.LayoutParams(-2,-2));
+        pageHost.addView(fmtScroll); // LX3.9 面板覆盖层:页面保持原位置原缩放
         // LX2.4 页面旁右侧侧边图层面板:横屏常驻可收起,竖屏抽屉不遮满页
         LinearLayout bodyRow=new LinearLayout(this); bodyRow.setOrientation(LinearLayout.HORIZONTAL);
         bodyRow.addView(pageHost,new LinearLayout.LayoutParams(0,-1,1));
@@ -1280,7 +1304,7 @@ public class MainActivity extends Activity {
         foot.addView(status,new LinearLayout.LayoutParams(0,-2,1));
         clockLabel=label("🕐 打开 --:--:-- · 编辑 00:00",11,ACCENT,false);
         clockLabel.setPadding(dp(8),0,dp(10),0); foot.addView(clockLabel);
-        foot.addView(label("LX Office 3.5",11,MID,false));
+        foot.addView(label("LX Office 4.4",11,MID,false));
         editPane.addView(foot);
         refreshTabs(); buildRibbon();
     }
@@ -1298,7 +1322,7 @@ public class MainActivity extends Activity {
             ribbon.addView(rbtn("pt","字号参数",rFmtPanel("fontsize")));
             // LX2.8 去掉旧编辑入口:点文字直接编辑,不再单独放按钮/模式层
             ribbon.addView(rbtn("字","字体",rFmtPanel("font")));
-            ribbon.addView(rbtn("x¹","上标",rSuperMenu()));
+            ribbon.addView(rbtn("¹x","上标",rSuperMenu()));
             ribbon.addView(rbtn("✓","完成编辑",rFinishInline()));
             // LX2.2 全选全文按钮去掉;剪切删除复制粘贴走系统选区菜单
             ribbon.addView(rbtn("≡","对齐",rAlignPanel())); // LX2.1 对齐统一合并一个按钮
@@ -1363,8 +1387,7 @@ public class MainActivity extends Activity {
         if("repel".equals(arg))pendingInsertMode=1; // LX1.6 旧命令映射零排斥
         else if("overlay".equals(arg))pendingInsertMode=1;
         Runnable r=null;
-        if(cmd.equals("save"))r=rSave();
-        else if(cmd.equals("bold"))r=rBold();
+        if(cmd.equals("bold"))r=rBold();
         else if(cmd.equals("font-dec"))r=rFont(-10);
         else if(cmd.equals("font-inc"))r=rFont(10);
         else if(cmd.startsWith("panel:"))r=rFmtPanel("size".equals(cmd.substring(6))?"fontsize":cmd.substring(6));
@@ -1550,6 +1573,28 @@ public class MainActivity extends Activity {
         if(!InsertGuardLogic.fits(b.w,b.h,p.w,p.h))return false;
         int[] d=InsertLogic.freeDelta(b.x,b.y,b.w,b.h,arr,p.w,p.h);
         if(d==null)return false; b.x+=d[0]; b.y+=d[1]; return true; }
+    // LX4.3 表格专用落位:零排斥也不能同坐标堆叠,强制与已有盒子零重叠找空位
+    int countTableGroups(OfficeDual.Page pg){
+        java.util.HashSet<String> gs=new java.util.HashSet<String>();
+        for(OfficeDual.Box x:pg.boxes)if(isTableCell(x))gs.add(tableGroup(x));
+        return gs.size(); }
+    int countTableGroupsDoc(){ int n=0; for(OfficeDual.Page pg:doc.pages)n+=countTableGroups(pg); return n; }
+    int[] findTableSpot(OfficeDual.Page pg,int w,int h){
+        if(w>pg.w-2000||h>pg.h-2000)return null;
+        int cx=Math.max(1000,(pg.w-w)/2);
+        int[] xs=new int[]{cx,1000,Math.max(1000,pg.w-w-1000)};
+        // 先试常用落点6000,再自上而下扫描;步长300足够避开已有表格整组
+        for(int pass=0;pass<2;pass++)
+        for(int y=pass==0?6000:1200;y+h<=pg.h-1000;y+=pass==0?pg.h:300){
+            if(pass==1&&y==6000)continue;
+            for(int x:xs){ boolean free=true;
+                for(OfficeDual.Box b:pg.boxes){ if(isBookmarkBox(b))continue;
+                    if(CoreLogic.refFlag(OfficeDual.refBase(b),CoreLogic.F_WRAP_X))continue;
+                    if(x<b.x+b.w+300&&x+w+300>b.x&&y<b.y+b.h+300&&y+h+300>b.y){free=false;break;} }
+                if(free)return new int[]{x,y}; } }
+        return null; }
+    String tableCapMsg(){ return "表格数量已达上限：单页最多 "+MAX_TABLES_PER_PAGE
+        +" 张、全文档最多 "+MAX_TABLES_DOC+" 张，已拒绝添加防重叠崩画面，请删旧表格或新建文档"; }
     void refresh(){ if(doc==null||doc.pages.isEmpty())return;
         pageIdx=CoreLogic.clampI(pageIdx,0,doc.pages.size()-1);
         OfficeDual.Page p=doc.pages.get(pageIdx);
@@ -1709,15 +1754,18 @@ public class MainActivity extends Activity {
     Runnable rOpen(){return new Runnable(){public void run(){
         Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*"); startActivityForResult(i,REQ_OPEN); }};}
+    /** LX4.4 合并保存:顶栏唯一按钮,保存当前页面后退出该页面回首页;
+     * 开始页签不再重复放保存。导出文件仍走导出面板选格式位置。 */
+    Runnable rSaveExit(){return new Runnable(){public void run(){ closeDocAutoSave(); }};}
     Runnable rSave(){return new Runnable(){public void run(){
-        showExportPreview("保存双套",new Runnable(){public void run(){
-        chooseBranch("保存双套",new BranchPick(){public void run(boolean xml){
+        showExportPreview("保存 .uotx 双套（下一步选分支编号）",new Runnable(){public void run(){
+        chooseBranch("保存 .uotx 双套",new BranchPick(){public void run(boolean xml){
             pendingSaveXml=xml;
-            askExportName("保存双套",doc.title+".uotx",new NamePick(){public void run(String fn){
+            askExportName("保存 "+UotxTools.branchLabel(xml),doc.title+".uotx",new NamePick(){public void run(String fn){
                 pendingSaveName=fn;
                 startCreateDoc("application/octet-stream",fn,REQ_SAVE); }}); }}); }}); }};}
 
-    // ---------- LX 1.6:页面照搬LX,内核锚点图层零排斥磁吸 ----------
+    // ---------- LX 1.6:页面照搬UOTP,内核锚点图层零排斥磁吸 ----------
     String lxStateJson(){ return CodeTools.irToJson(doc); } // LX2.7 全字段状态,不再丢字号样式ref
     java.util.Map<String,byte[]> lxMediaParts(){
         java.util.Map<String,byte[]> out=new LinkedHashMap<String,byte[]>();
@@ -1740,9 +1788,28 @@ public class MainActivity extends Activity {
         pendingConvName=doc.title+ext; final int n=pendingConv.length;
         postUi(new Runnable(){public void run(){
             msg("已导出 "+ext+" "+LxFormat.serial(ext)+" 办公绘画格式 字体按用字子集 双层魔数 "+n+" B，强校验通过，先确认导出文件名");
-            askNameThenCreate("导出 "+ext,pendingConvName,LxFormat.mime(ext),REQ_CONV_OUT); }});
+            askNameThenCreate("导出 "+ext+" "+LxFormat.serial(ext)+" · "+LxFormat.capability(ext),pendingConvName,LxFormat.mime(ext),REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("导出 "+ext+" 失败: "+CoreLogic.errText(e)); }}); } }}); }
+    /** 兄弟格式真导出:UOTX/X(XML双套)/.uotx(无XML双套),预览核对后选位置。 */
+    void exportUotx(final boolean xml){ submitBg(new Runnable(){public void run(){ try{
+        pendingConv=exportBytes(xml); pendingConvName=doc.title+".uotx";
+        final int n=pendingConv.length; final String label=UotxTools.branchLabel(xml);
+        postUi(new Runnable(){public void run(){
+            msg("已导出 "+label+" 兄弟格式双套 "+n+" B，先确认导出文件名");
+            askNameThenCreate("导出 "+label,pendingConvName,
+                "application/octet-stream",REQ_CONV_OUT); }});
+        }catch(final Throwable e){ postUi(new Runnable(){public void run(){
+            msg("导出兄弟格式失败: "+CoreLogic.errText(e)); }}); } }}); }
+    /** .uols 真导出:模板加宏 OPC,强校验通过才交付,预览核对后选位置。 */
+    void exportUols(){ submitBg(new Runnable(){public void run(){ try{
+        pendingConv=UolsExport.build(doc); pendingConvName=doc.title+".uols";
+        final int n=pendingConv.length;
+        postUi(new Runnable(){public void run(){
+            msg("已导出 .uols 模板加宏 OPC结构 强校验通过 宏绝不自动执行 "+n+" B，先确认导出文件名");
+            askNameThenCreate("导出 .uols · 编号预留 · 模板加宏",pendingConvName,UolsExport.MIME,REQ_CONV_OUT); }});
+        }catch(final Throwable e){ postUi(new Runnable(){public void run(){
+            msg("导出 .uols 失败: "+CoreLogic.errText(e)); }}); } }}); }
     // ---------- LX2.4 图层侧边拖动设计(画世界式:右侧面板/拖行重排/行内展开设置) ----------
     int layerPaneWidthDp(){ int w=widthDp();
         return w>=900?264:w>=720?232:Math.max(168,Math.min(204,(int)(w*0.62f))); }
@@ -2329,8 +2396,12 @@ public class MainActivity extends Activity {
     void showLxCanvas(){ showCanvasPanel(0); }
     void setFmtPanelHeight(int hDp){
         if(fmtScroll==null)return;
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(hDp));
-        lp.setMargins(dp(8),0,dp(8),dp(6)); fmtScroll.setLayoutParams(lp); }
+        // LX3.9 紧凑覆盖:最高220dp且不超过页面区38%,其余内滚动;页面不让位不下移
+        int hostH=pageHost!=null&&pageHost.getHeight()>0?pageHost.getHeight():dp(600);
+        int cap=Math.min(dp(220),Math.max(dp(120),(int)(hostH*0.38f)));
+        int h=Math.min(dp(hDp),cap);
+        FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,h,Gravity.TOP);
+        lp.setMargins(dp(8),dp(6),dp(8),0); fmtScroll.setLayoutParams(lp); }
     LinearLayout panelListRow(String icon,String name,String sub,final Runnable a){
         LinearLayout r=new LinearLayout(this); r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(dp(12),dp(10),dp(12),dp(10));
@@ -2358,7 +2429,7 @@ public class MainActivity extends Activity {
         return String.format(Locale.CHINA,"%.2f MB",n/1024f/1024f); }
     void showCanvasPanel(int tab){
         canvasTab=tab; fmtPanelMode="canvas"; fmtPanel.removeAllViews();
-        setFmtPanelHeight(400); fmtVis(true);
+        setFmtPanelHeight(220); fmtVis(true); // LX3.9 紧凑覆盖,原400dp挤页面已改
         OfficeDual.Page pg=doc.pages.get(pageIdx);
         LinearLayout tabs=new LinearLayout(this); tabs.setGravity(Gravity.CENTER_VERTICAL);
         String[] names={"画布","导出","设置"}; // 去掉云盘:无云盘无云同步
@@ -2375,8 +2446,8 @@ public class MainActivity extends Activity {
             hideFmtPanel(); msg("面板已关闭，文档还在编辑中"); }});
         close.setContentDescription("关闭面板，文档还在编辑中");
         tabs.addView(close); fmtPanel.addView(tabs);
-        fmtPanel.addView(panelListRow("⏻","关闭文档（自动保存）",
-            "自动保存草稿后回首页，修复草稿可恢复",
+        fmtPanel.addView(panelListRow("⏻","保存当前页面并退出",
+            "保存当前页面，退出该页面回首页，修复草稿可恢复",
             new Runnable(){public void run(){closeDocAutoSave();}}));
         if(tab==0){
             int strokes=0,layers=0,chars=0,hidden=0;
@@ -2403,8 +2474,8 @@ public class MainActivity extends Activity {
             fmtPanel.addView(infoRow("文件大小",fmtBytes(fileSize)
                 +"（IR+媒体估算）· 图层 "+layers+" · 字数 "+chars
                 +(hidden>0?" · 隐藏图层 "+hidden+" 不导出":"")));
-            fmtPanel.addView(panelListRow("▣","保存","保存双套，选位置",rSave()));
-            fmtPanel.addView(panelListRow("▤","另存为","另存副本，选位置",
+            fmtPanel.addView(panelListRow("▣","保存 .uotx 双套","后缀 .uotx · 下一步选 UOTX/X 10031-3 或 UOTX 10031-1，选位置",rSave()));
+            fmtPanel.addView(panelListRow("▤","另存为 .uotx 双套","后缀 .uotx · 另存副本，下一步选分支编号，选位置",
                 new Runnable(){public void run(){saveAsCopy();}}));
             fmtPanel.addView(panelListRow("↺","修复草稿","恢复本机未保存草稿，本地离线",
                 new Runnable(){public void run(){repairDraft();}}));
@@ -2435,33 +2506,38 @@ public class MainActivity extends Activity {
                 +(hidden>0?"隐藏图层 "+hidden+" 不导出 · ":"")
                 +(ref>0?"参考图层 "+ref+" 不导出 · ":"")
                 +"导出后明示大小，先确认文件名再选位置"));
-            fmtPanel.addView(panelListRow("🖼","导出为图片","当前页 PNG，保存选位置",
+            fmtPanel.addView(panelListRow("🖼","导出 .png 图片","后缀 .png · 当前页位图，保存选位置",
                 new Runnable(){public void run(){exportPageImage();}}));
-            fmtPanel.addView(panelListRow("📄","导出为PDF","PDF 套，保存选位置",
+            fmtPanel.addView(panelListRow("📄","导出 .pdf","后缀 .pdf · PDF套固定坐标矢量，保存选位置",
                 rUotxToPdf()));
-            fmtPanel.addView(panelListRow("⬒","导出 .uolx","11031-7 · 办公绘画格式 · 无宏无附件",
-                new Runnable(){public void run(){exportLx(".uolx");}}));
-            fmtPanel.addView(panelListRow("⬒","导出 .uolm","11032-8 · 办公绘画格式 · 只支持宏不支持附件",
-                new Runnable(){public void run(){exportLx(".uolm");}}));
-            fmtPanel.addView(panelListRow("⬒","导出 .uolt","11036-4 · 办公绘画格式 · 只支持附件不支持宏",
-                new Runnable(){public void run(){exportLx(".uolt");}}));
-            fmtPanel.addView(panelListRow("▤","导出长图","全部页竖向拼长图 PNG",
+            for(final boolean[] br:new boolean[][]{{true},{false}})
+              fmtPanel.addView(panelListRow("⬒","导出 "+UotxTools.branchCardTitle(br[0]),
+                UotxTools.branchCardDesc(br[0]),
+                new Runnable(){public void run(){exportUotx(br[0]);}}));
+            for(final String[] fr:LxFormat.ROWS)
+              fmtPanel.addView(panelListRow("⬒","导出 "+fr[0],LxFormat.exportLabel(fr[0]),
+                new Runnable(){public void run(){exportLx(fr[0]);}}));
+            fmtPanel.addView(panelListRow("⬒","导出 .uols","编号预留 · 模板加宏 · 支持附件 · 对标 dotm · OPC/ZIP+XML · 宏不自动执行",
+                new Runnable(){public void run(){exportUols();}}));
+            fmtPanel.addView(panelListRow("▤","导出 .png 长图","后缀 .png · 全部页竖向拼长图",
                 new Runnable(){public void run(){exportLongImage();}}));
-            fmtPanel.addView(panelListRow("▣","本地保存（选位置）","保存双套",rSave()));
-            fmtPanel.addView(panelListRow("▤","另存为","另存副本，选位置",
+            fmtPanel.addView(panelListRow("▣","本地保存 .uotx 双套（选位置）","后缀 .uotx · 下一步选分支编号",rSave()));
+            fmtPanel.addView(panelListRow("▤","另存为 .uotx 双套","后缀 .uotx · 另存副本，下一步选分支编号，选位置",
                 new Runnable(){public void run(){saveAsCopy();}}));
-            fmtPanel.addView(panelListRow("🔒","导出 .micb 加密包","加密封装，防逆向解析",
+            fmtPanel.addView(panelListRow("🔒","导出 .micb 加密包","编号 12007-9 · 内含 .uotx 双套 · 加密封装，防逆向解析",
                 rMicbExport()));
-            fmtPanel.addView(panelListRow("T","导出 TXT","纯文本检测",
+            fmtPanel.addView(panelListRow("🔓","导入 .micb 打开解压","选加密包 · 输口令校验 · 恢复文档",
+                rMicbImport()));
+            fmtPanel.addView(panelListRow("T","导出 .txt","后缀 .txt · 纯文本无版式",
                 new Runnable(){public void run(){exportText(false);}}));
-            fmtPanel.addView(panelListRow("M","导出 MD","纯文本检测",
+            fmtPanel.addView(panelListRow("M","导出 .md","后缀 .md · Markdown真表格",
                 new Runnable(){public void run(){exportText(true);}}));
-            fmtPanel.addView(panelListRow("▦","导出 XLSX","表格导出（真 OOXML）",
+            fmtPanel.addView(panelListRow("▦","导出 .xlsx","后缀 .xlsx · 表格真 OOXML",
                 new Runnable(){public void run(){exportXlsx();}}));
-            fmtPanel.addView(panelListRow("⬒","导出 OFD","ZIP+XML 矢量",
+            fmtPanel.addView(panelListRow("⬒","导出 .ofd","后缀 .ofd · ZIP+XML 矢量",
                 new Runnable(){public void run(){exportOfd();}}));
             if(pdfData!=null)fmtPanel.addView(panelListRow("⇄",
-                "PDF 转 LX 文档","零光栅矢量",rPdfToUotx()));
+                "PDF 转 .uotx 双套","后缀 .uotx · 零光栅矢量 · 下一步选分支编号",rPdfToUotx()));
             fmtPanel.addView(infoRow("申报","Word / PPT 导出未做，不放假按钮冒充；"
                 +"Excel 走上面 XLSX 真导出"));
         }else{
@@ -2481,12 +2557,12 @@ public class MainActivity extends Activity {
             fmtPanel.addView(panelListRow("◉","诊断行","显示/收起诊断信息",
                 new Runnable(){public void run(){showDiag=!showDiag;refresh();
                     msg(showDiag?"诊断行已显示":"诊断行已收起");}}));
-            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 3.5",
+            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 4.4",
                 new Runnable(){public void run(){showAbout();}}));
         }
         if(fmtScroll!=null)fmtScroll.post(new Runnable(){public void run(){
             fmtScroll.scrollTo(0,0); }}); }
-    /** LX3.5 关闭文档明确文字按钮:自动保存草稿后回首页,不弹未保存提示拦截;面板X只关闭面板。 */
+    /** LX4.4 保存当前页面退出该页面:保存草稿后回首页,不弹未保存提示拦截;面板X只关闭面板。 */
     void closeDocAutoSave(){
         exitBrushMode(); endInline(true); hideLongMenu(); moveModeBox=-1;
         boolean saved=false;
@@ -2496,13 +2572,13 @@ public class MainActivity extends Activity {
         hideFmtPanel(); setLayerPaneOpen(false);
         homePane.setVisibility(View.VISIBLE); editPane.setVisibility(View.GONE);
         stopClock(); refreshRecent();
-        msg(saved?"已自动保存草稿并关闭文档，回首页（修复草稿可恢复）"
-            :"已关闭文档回首页（只读或草稿过大，未写草稿）"); }
+        msg(saved?"已保存当前页面并退出该页面，回首页（修复草稿可恢复）"
+            :"已退出该页面回首页（只读或草稿过大，未写草稿）"); }
     void saveAsCopy(){
-        showExportPreview("另存为",new Runnable(){public void run(){
-        chooseBranch("另存为",new BranchPick(){public void run(boolean xml){
+        showExportPreview("另存为 .uotx 双套（下一步选分支编号）",new Runnable(){public void run(){
+        chooseBranch("另存为 .uotx 双套",new BranchPick(){public void run(boolean xml){
             pendingSaveXml=xml;
-            askExportName("另存为",doc.title+" 副本.uotx",new NamePick(){
+            askExportName("另存为 "+UotxTools.branchLabel(xml),doc.title+" 副本.uotx",new NamePick(){
                 public void run(String fn){ pendingSaveName=fn;
                     startCreateDoc("application/octet-stream",fn,REQ_SAVE); }}); }}); }}); }
     void repairDraft(){
@@ -2558,7 +2634,7 @@ public class MainActivity extends Activity {
             final int n=pendingConv.length;
             postUi(new Runnable(){public void run(){
                 msg("已导出为图片 PNG "+n+" B，先确认文件名再选保存位置");
-                askNameThenCreate("导出为图片",pendingConvName,"image/png",REQ_CONV_OUT);
+                askNameThenCreate("导出 .png 图片",pendingConvName,"image/png",REQ_CONV_OUT);
             }}); }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("导出图片失败: "+CoreLogic.errText(e)); }}); } }}); }
     void exportLongImage(){
@@ -2582,7 +2658,7 @@ public class MainActivity extends Activity {
             final int n=pendingConv.length,pc=pages.size();
             postUi(new Runnable(){public void run(){
                 msg("已导出长图（"+pc+" 页拼合）PNG "+n+" B，先确认文件名再选保存位置");
-                askNameThenCreate("导出长图",pendingConvName,"image/png",REQ_CONV_OUT);
+                askNameThenCreate("导出 .png 长图",pendingConvName,"image/png",REQ_CONV_OUT);
             }}); }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("导出长图失败: "+CoreLogic.errText(e)); }}); } }}); }
     Runnable rExport(){return new Runnable(){public void run(){
@@ -2600,7 +2676,7 @@ public class MainActivity extends Activity {
             final int n=pendingConv.length;
             postUi(new Runnable(){public void run(){
                 msg("已提取纯文本 "+n+" B，先确认导出文件名");
-                askNameThenCreate(md?"导出 MD":"导出 TXT",pendingConvName,
+                askNameThenCreate(md?"导出 .md · Markdown真表格":"导出 .txt · 纯文本",pendingConvName,
                     md?"text/markdown":"text/plain",REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("纯文本导出失败: "+CoreLogic.errText(e)); }}); } }}); }
@@ -2613,7 +2689,7 @@ public class MainActivity extends Activity {
             postUi(new Runnable(){public void run(){
                 msg(fnt>0?("已检测 "+fnt+" 张表格，导出 XLSX "+n+" B，先确认导出文件名")
                     :("未检测到表格，已回退全文字导出 XLSX "+n+" B，先确认导出文件名"));
-                askNameThenCreate("导出 XLSX",pendingConvName,
+                askNameThenCreate("导出 .xlsx · 表格",pendingConvName,
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("XLSX 导出失败: "+CoreLogic.errText(e)); }}); } }}); }
@@ -2623,7 +2699,7 @@ public class MainActivity extends Activity {
         if(pdfData==null){msg("先打开一个 PDF");return;}
         convertPdfToUotx(); }};}
     void convertPdfToUotx(){
-        chooseBranch("PDF 转 LX 文档",new BranchPick(){public void run(final boolean xml){
+        chooseBranch("PDF 转 .uotx 双套",new BranchPick(){public void run(final boolean xml){
         msg("正在零光栅转换 PDF→"+UotxTools.branchLabel(xml)+"（文字矢量）…");
         submitBg(new Runnable(){public void run(){ try{
             pendingConv=exportBytes(xml);
@@ -2631,10 +2707,10 @@ public class MainActivity extends Activity {
             final int n=pendingConv.length; final String st=VectorPdf.lastStats;
             postUi(new Runnable(){public void run(){
                 msg("已零光栅转双套 "+UotxTools.branchLabel(xml)+" "+n+" B（"+st+"），先确认导出文件名");
-                askNameThenCreate("PDF 转 LX 文档",pendingConvName,
+                askNameThenCreate("PDF 转 "+UotxTools.branchLabel(xml),pendingConvName,
                     "application/octet-stream",REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
-            msg("PDF 转 LX 文档失败: "+CoreLogic.errText(e)); }}); } }}); }}); }
+            msg("PDF 转 .uotx 双套失败: "+CoreLogic.errText(e)); }}); } }}); }}); }
     /** 导出OFD:ZIP+XML,TextObject矢量+图片原图。 */
     void exportOfd(){ submitBg(new Runnable(){public void run(){ try{
             pendingConv=OfdTools.exportOfd(doc,fontAsset());
@@ -2642,7 +2718,7 @@ public class MainActivity extends Activity {
             final int n=pendingConv.length; final String st=OfdTools.lastStats;
             postUi(new Runnable(){public void run(){
                 msg(st+" "+n+" B，先确认导出文件名");
-                askNameThenCreate("导出 OFD",pendingConvName,
+                askNameThenCreate("导出 .ofd · ZIP+XML矢量",pendingConvName,
                     "application/octet-stream",REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("OFD 导出失败: "+CoreLogic.errText(e)); }}); } }}); }
@@ -2658,13 +2734,13 @@ public class MainActivity extends Activity {
             final int n=pendingConv.length;
             postUi(new Runnable(){public void run(){
                 msg("已抽 PDF 套 "+n+" B，先确认导出文件名");
-                askNameThenCreate("LX 转 PDF",pendingConvName,
+                askNameThenCreate("导出 .pdf · PDF套",pendingConvName,
                     "application/pdf",REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
-            msg("LX 转 PDF 失败: "+CoreLogic.errText(e)); }}); } }}); }};}
+            msg("导出 .pdf 失败: "+CoreLogic.errText(e)); }}); } }}); }};}
     void confirmUpload(){
-        chooseBranch("上传双套获取链接",new BranchPick(){public void run(final boolean xml){
-        askExportName("上传双套获取链接",doc.title+".uotx",false,new NamePick(){public void run(final String fn){
+        chooseBranch("上传 .uotx 双套获取链接",new BranchPick(){public void run(final boolean xml){
+        askExportName("上传 "+UotxTools.branchLabel(xml)+" 获取链接",doc.title+".uotx",false,new NamePick(){public void run(final String fn){
         dlg("上传获取链接")
             .setMessage("将把「"+fn+"」（"+UotxTools.branchLabel(xml)+"）上传到临时文件服务 tmpfiles.org，生成下载链接。任何拿到链接的人都能下载该文件，链接为临时性质。请确认文档可以这样分享。")
             .setPositiveButton("确认上传",new DialogInterface.OnClickListener(){
@@ -2744,9 +2820,24 @@ public class MainActivity extends Activity {
         msg(pendingInsertMode==1?"已插入文本框（锚点图层，移动不排斥不推字）"
             :"已插入文本框（锚点图层"+wrapMsg(wrapped)+"）");
         editSel(); }};}
-    Runnable rTable(){return new Runnable(){public void run(){ if(ro())return; pushUndo();
-        OfficeDual.Page p=doc.pages.get(pageIdx); int y0=6000; { OfficeDual.Box probe=new OfficeDual.Box(2000,y0,16800,3300,"",120); if(!placeFree(probe)){msg(InsertLogic.rejectMsg("表格"));return;} y0=probe.y; tableProbeX=probe.x; }
-        String gid="table:"+System.currentTimeMillis()%100000000L+":";
+    Runnable rTable(){return new Runnable(){public void run(){ if(ro())return;
+        if(tableInserting){msg("表格正在添加，请勿连续点，防堆叠");return;}
+        if(countTableGroupsDoc()>=MAX_TABLES_DOC){msg(tableCapMsg());return;}
+        tableInserting=true;
+        try{
+        // LX4.3 当前页找空位 -> 后续页找空位 -> 开新页;单页上限先行,绝不同坐标堆叠
+        OfficeDual.Page p=null; int[] spot=null; boolean newPage=false;
+        for(int i=pageIdx;i<doc.pages.size();i++){ OfficeDual.Page pg=doc.pages.get(i);
+            if(countTableGroups(pg)>=MAX_TABLES_PER_PAGE)continue;
+            spot=findTableSpot(pg,16800,3300); if(spot!=null){p=pg;pageIdx=i;break;} }
+        if(p==null){ OfficeDual.Page cur=doc.pages.get(pageIdx);
+            p=new OfficeDual.Page(); p.w=cur.w; p.h=cur.h;
+            spot=findTableSpot(p,16800,3300);
+            if(spot==null){msg("页面尺寸放不下 3×3 表格，已拒绝添加不重叠");return;}
+            pushUndo(); doc.pages.add(p); pageIdx=doc.pages.size()-1; newPage=true;
+        } else pushUndo();
+        int y0=spot[1]; tableProbeX=spot[0];
+        String gid="table:"+System.currentTimeMillis()%100000000L+":"+countTableGroupsDoc()+":";
         for(int r=0;r<3;r++)for(int c=0;c<3;c++){
             OfficeDual.Box b=new OfficeDual.Box(tableProbeX+c*5600,y0+r*1100,5600,1100,"单元格",120);
             b.ref=gid+r+":"+c;
@@ -2754,10 +2845,10 @@ public class MainActivity extends Activity {
             applyInsertMode(b);
             p.boxes.add(b); }
         sel=p.boxes.size()-1;
-        int wrapped=wrapTextAroundBox(p.boxes.get(sel));
-        refresh(); msg("已插入 3×3 表格（完整网格线，整组可拖动"
-            +(pendingInsertMode==1?"，锚点图层上下层，移动不排斥不推字":wrapMsg(wrapped))
-            +"；选中点「表格网格」调样式）"); }};}
+        refresh(); msg("已插入 3×3 表格（防重叠落位"+(newPage?"：本页已满，已开新页第 "+(pageIdx+1)+" 页":"：已找空位不堆叠")
+            +"，本页 "+countTableGroups(p)+"/"+MAX_TABLES_PER_PAGE+" 张、全文档 "+countTableGroupsDoc()+"/"+MAX_TABLES_DOC
+            +" 张；完整网格线，整组可拖动，选中点「表格网格」调样式）");
+        }finally{ tableInserting=false; } }};}
     Runnable rImageBox(){return new Runnable(){public void run(){ if(ro())return; /*5.0 插入允许:排版锁定只防已有版式漂移,新增导入图片不挪旧盒子*/
         Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("image/*"); startActivityForResult(i,REQ_IMG); }};}
@@ -2791,6 +2882,18 @@ public class MainActivity extends Activity {
         &&(CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_TABLE)
             ||TableLogic.isLegacyCell(b.kind)); } // 7.9 旧样本 kind=3 也是表格单元格
     String tableGroup(OfficeDual.Box b){ return TableLogic.groupOf(OfficeDual.refBase(b)); }
+    /** LX4.2 普通文字盒:命中优先级最高,表格大范围不抢文字。 */
+    boolean isPlainTextBox(OfficeDual.Box b){ return b!=null&&b.kind!=1&&!isTableCell(b)
+        &&!isShapeBox(b)&&!isBookmarkBox(b)
+        &&!CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_PAGEBG); }
+    /** LX4.2 表格边框/网格线/左上拖柄命中:只有这里才选中整组拖动。 */
+    boolean tableBorderHit(OfficeDual.Box b,float mx,float my,float sx){
+        if(!isTableCell(b))return false;
+        float tol=Math.max(220f,dp(10)/Math.max(0.001f,sx));
+        if(Math.abs(mx-b.x)<=tol||Math.abs(mx-(b.x+b.w))<=tol
+            ||Math.abs(my-b.y)<=tol||Math.abs(my-(b.y+b.h))<=tol)return true;
+        int[] o=obstacleRect(b); float handle=Math.max(500f,dp(24)/Math.max(0.001f,sx));
+        return mx>=o[0]-tol&&mx<=o[0]+handle&&my>=o[1]-tol&&my<=o[1]+handle; }
     java.util.List<OfficeDual.Box> tableCells(OfficeDual.Box b){
         java.util.List<OfficeDual.Box> out=new java.util.ArrayList<OfficeDual.Box>();
         if(!isTableCell(b))return out;
@@ -3344,24 +3447,21 @@ public class MainActivity extends Activity {
         Paint[] tp=tlPaints(); Paint pf=tp[1],ps=tp[2],pt=tp[0];
         for(int i=0;i<idx.size();i++){
             OfficeDual.Box b=p.boxes.get(idx.get(i));
-            float cx=(p.w-900-i*1100)*sx, cy=900*sx, r=420*sx;
+            float cx=(p.w-300-i*420)*sx, cy=300*sx, r=140*sx;
             pf.setColor(ColorLogic.cmykToArgb(bookmarkCmyk(b)));
+            // LX4.1 小圆点+小丝带尾贴页边,不占页面不大圆不写大字
+            android.graphics.Path tail=new android.graphics.Path();
+            tail.moveTo(cx-90*sx,cy+80*sx); tail.lineTo(cx+90*sx,cy+80*sx);
+            tail.lineTo(cx+90*sx,cy+430*sx); tail.lineTo(cx,cy+320*sx);
+            tail.lineTo(cx-90*sx,cy+430*sx); tail.close(); c.drawPath(tail,pf);
             c.drawCircle(cx,cy,r,pf);
             ps.setStyle(Paint.Style.STROKE); ps.setColor(0xFFFFFFFF);
-            ps.setStrokeWidth(Math.max(1f,60*sx)); c.drawCircle(cx,cy,r,ps);
-            String nm=bookmarkName(b);
-            if(nm.length()>0){ pt.setColor(Color.WHITE); pt.setTextSize(480*sx);
-                pt.setTypeface(Typeface.DEFAULT_BOLD); pt.setFakeBoldText(true);
-                pt.setUnderlineText(false); pt.setTextSkewX(0f);
-                pt.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fm=pt.getFontMetrics();
-                c.drawText(nm.substring(0,1),cx,cy-(fm.ascent+fm.descent)/2f,pt);
-                pt.setTextAlign(Paint.Align.LEFT); pt.setFakeBoldText(false); } } }
+            ps.setStrokeWidth(Math.max(1f,35*sx)); c.drawCircle(cx,cy,r,ps); } }
     /** 丝带命中(页面坐标):返回盒子下标或 -1。 */
     int bookmarkRibbonHit(OfficeDual.Page p,float mx,float my){
         java.util.List<Integer> idx=bookmarkIdxOnPage(pageIdx);
         for(int i=0;i<idx.size();i++){
-            float cx=p.w-900-i*1100, cy=900;
+            float cx=p.w-300-i*420, cy=300;
             if(Math.hypot(mx-cx,my-cy)<=650)return idx.get(i).intValue(); }
         return -1; }
     void bookmarkJump(int pg,int idx){
@@ -4107,7 +4207,7 @@ public class MainActivity extends Activity {
             refresh(); msg("纸张已设为 "+names[w]+"mm"); }}); }};}
     // ---------- 7.1 上标三选项(点「上标」在功能区正下面弹出页内面板) ----------
     /** 上标三选项入口:面板就在功能区(上标按钮所在行)正下面,不弹窗。
-     *  ①数字标记 词语¹ ②文字上标组合 一段字成为另一段的上标 ③整段上标。 */
+     *  ①数字标记 ¹词语 ②文字上标组合 一段字成为另一段的上标 ③整段上标。 */
     Runnable rSuperMenu(){return new Runnable(){public void run(){ if(ro())return;
         if(fmtPanel.getVisibility()==View.VISIBLE&&"super".equals(fmtPanelMode)){
             hideFmtPanel(); return; }
@@ -4119,9 +4219,9 @@ public class MainActivity extends Activity {
         if(b==null){msg("先单击一段文字，再点整段上标");return;}
         if(boxLocked(b)){msg("已定死，长按选「解锁文字」后再改上标");return;}
         boolean on=!OfficeDual.isSuper(b);
-        fmtApply("s",on?"super":"","整段上标已"+(on?"开启 x¹（整段缩小抬高，不截断）":"取消"));
+        fmtApply("s",on?"super":"","整段上标已"+(on?"开启 ¹x（整段左上锚定缩小抬高，不压字）":"取消"));
         if(on&&ensureBoxHeight(b))refresh(); }};}
-    /** ①数字标记:自动编号 1-99,贴在选中文字末尾右上角,如「词语¹」;
+    /** ①数字标记:自动编号 1-99,贴在选中文字左上角,如「¹词语」;
      *  无选中放页眉下。可拖动移位,撤销可恢复。编号到 99 明示到顶。 */
     Runnable rSuperMark(){return new Runnable(){public void run(){ if(ro())return;
         int max=0;
@@ -4138,16 +4238,15 @@ public class MainActivity extends Activity {
         if(t!=null){
             bf=CoreLogic.clampSuperFont(t.font);
             int bw0=n>=10?1800:1400;
-            bx=SuperLogic.attachX(SuperLogic.baseEndX(t.x,t.w,t.text,t.font),bw0,p.w);
-            by=SuperLogic.attachY(t.y,SuperLogic.superBoxHeight(bf),p.h); }
+            bx=SuperLogic.attachX(t.x,bw0,p.w);
+            by=SuperLogic.attachY(t.x,t.y,bw0,SuperLogic.superBoxHeight(bf),p.h); }
         int bh=SuperLogic.superBoxHeight(bf); // 盒高随字号,上标不截断
         int bw=n>=10?1800:1400;
         bx=CoreLogic.clampI(bx,0,p.w-bw);
         OfficeDual.Box b=addNewBox(bx,by,bw,bh,String.valueOf(n),bf,"supermark:"+n);
         OfficeDual.setFmt(b,"s","super");
-        refresh(); msg("已添加数字标记 "+n+"：贴在文字右上角，如「词语"+n+"」（拖动移位，撤销可恢复）"); }};}
-    /** ②文字上标组合(输入新段):把输入的一段文字缩小抬高,贴到选中段
-     *  末尾右上角,成为选中段的上标,如「词语」+上标「注」。新段是独立盒子,
+        refresh(); msg("已添加数字标记 "+n+"：贴在文字左上角，如「"+n+"词语」（拖动移位，撤销可恢复）"); }};}
+    /** ②文字上标组合(输入新段):把输入的一段文字缩小抬高,贴到选中段左上角,成为选中段的上标,如「词语」+上标「注」。新段是独立盒子,
      *  可拖动/编辑/删除,随 IR/PDF/XML 保存(ref=supertext:)。 */
     void applySuperTextInput(){ if(ro())return;
         OfficeDual.Box base=fmtTarget();
@@ -4160,8 +4259,8 @@ public class MainActivity extends Activity {
         OfficeDual.Page p=doc.pages.get(pageIdx);
         int bf=CoreLogic.clampSuperFont(base.font);
         int bw=SuperLogic.superBoxWidth(txt,bf), bh=SuperLogic.superBoxHeight(bf);
-        int bx=SuperLogic.attachX(SuperLogic.baseEndX(base.x,base.w,base.text,base.font),bw,p.w);
-        int by=SuperLogic.attachY(base.y,bh,p.h);
+        int bx=SuperLogic.attachX(base.x,bw,p.w);
+        int by=SuperLogic.attachY(base.x,base.y,bw,bh,p.h);
         String baseSnippet=base.text==null?"":base.text.trim();
         if(baseSnippet.length()>12)baseSnippet=baseSnippet.substring(0,12);
         OfficeDual.Box b=addNewBox(bx,by,bw,bh,txt,bf,"supertext:"+baseSnippet);
@@ -4169,7 +4268,7 @@ public class MainActivity extends Activity {
         if(superEt!=null)superEt.setText("");
         refresh(); msg("文字上标组合完成：「"+txt+"」已缩小抬高，成为「"+baseSnippet+"」的上标（拖动移位，单击可编辑）"); }
     /** ②文字上标组合(本段变别段的上标):把当前选中的这一段文字缩小抬高,
-     *  移到本页另一段文字(优先它上方/左侧最近的一段)末尾右上角,
+     *  移到本页另一段文字(优先它上方/左侧最近的一段)左上角,
      *  成为那一段的上标。一段文字变成另一段文字的上标,撤销可恢复。 */
     void applySuperTextSelf(){ if(ro())return;
         OfficeDual.Page p=doc.pages.get(pageIdx);
@@ -4191,8 +4290,8 @@ public class MainActivity extends Activity {
         self.font=bf;
         self.w=SuperLogic.superBoxWidth(self.text,bf);
         self.h=SuperLogic.superBoxHeight(bf);
-        self.x=SuperLogic.attachX(SuperLogic.baseEndX(base.x,base.w,base.text,base.font),self.w,p.w);
-        self.y=SuperLogic.attachY(base.y,self.h,p.h);
+        self.x=SuperLogic.attachX(base.x,self.w,p.w);
+        self.y=SuperLogic.attachY(base.x,base.y,self.w,self.h,p.h);
         String baseSnippet=base.text.trim();
         if(baseSnippet.length()>12)baseSnippet=baseSnippet.substring(0,12);
         // 保留原 ref 的格式后缀,只换 ref 基名登记组合关系
@@ -4470,14 +4569,29 @@ public class MainActivity extends Activity {
     Runnable rCopyBox(){return new Runnable(){public void run(){ if(ro())return; if(layoutGuard("复制盒子"))return;
         OfficeDual.Page p=doc.pages.get(pageIdx);
         if(sel<0||sel>=p.boxes.size()){msg("先点选一个盒子");return;}
-        if(selLockedMsg())return; pushUndo();
+        if(selLockedMsg())return;
         OfficeDual.Box b=p.boxes.get(sel);
         if(isTableCell(b)){ // 复制整组不复制单格,新组独立组号,模式随元素保留
-            String gid="table:copy"+System.currentTimeMillis()%100000000L+":";
+            if(countTableGroupsDoc()>=MAX_TABLES_DOC){msg(tableCapMsg());return;}
+            java.util.List<OfficeDual.Box> srcCells=tableCells(b);
+            int bx0=Integer.MAX_VALUE,by0=Integer.MAX_VALUE,bx1=0,by1=0;
+            for(OfficeDual.Box cell:srcCells){bx0=Math.min(bx0,cell.x);by0=Math.min(by0,cell.y);
+                bx1=Math.max(bx1,cell.x+cell.w);by1=Math.max(by1,cell.y+cell.h);}
+            OfficeDual.Page tp=p; int[] tspot=null; boolean tNew=false;
+            for(int i=pageIdx;i<doc.pages.size();i++){OfficeDual.Page pg=doc.pages.get(i);
+                if(countTableGroups(pg)>=MAX_TABLES_PER_PAGE)continue;
+                tspot=findTableSpot(pg,bx1-bx0,by1-by0); if(tspot!=null){tp=pg;pageIdx=i;break;}}
+            if(tspot==null){tp=new OfficeDual.Page();tp.w=p.w;tp.h=p.h;
+                tspot=findTableSpot(tp,bx1-bx0,by1-by0);
+                if(tspot==null){msg("页面尺寸放不下复制的表格，已拒绝复制不重叠");return;}
+                pushUndo();doc.pages.add(tp);pageIdx=doc.pages.size()-1;tNew=true;}
+            else pushUndo();
+            p=tp;
+            String gid="table:copy"+System.currentTimeMillis()%100000000L+":"+countTableGroupsDoc()+":";
             OfficeDual.Box first=null;
-            for(OfficeDual.Box cell:tableCells(b)){
+            for(OfficeDual.Box cell:srcCells){
                 OfficeDual.Box c=new OfficeDual.Box(
-                    Math.min(p.w-cell.w,cell.x+600),Math.min(p.h-cell.h,cell.y+600),
+                    tspot[0]+cell.x-bx0,tspot[1]+cell.y-by0,
                     cell.w,cell.h,cell.text,cell.font);
                 c.kind=cell.kind; c.style=cell.style;
                 String fmt=cell.ref!=null&&cell.ref.contains("|fmt:")
@@ -4486,8 +4600,9 @@ public class MainActivity extends Activity {
                 int col=Math.max(0,TableLogic.colOf(OfficeDual.refBase(cell)));
                 c.ref=gid+r+":"+col+fmt; p.boxes.add(c); if(first==null)first=c; }
             sel=p.boxes.indexOf(first); refresh();
-            msg("表格已整组复制（"+ModeLogic.name(insertModeOf(b))+"随元素保留）");
+            msg("表格已整组复制（防重叠落位"+(tNew?"：已开新页":"：已找空位")+"，本页 "+countTableGroups(p)+"/"+MAX_TABLES_PER_PAGE+" 张、全文档 "+countTableGroupsDoc()+"/"+MAX_TABLES_DOC+" 张）");
             return; }
+        pushUndo();
         OfficeDual.Box c=new OfficeDual.Box(Math.min(p.w-b.w,b.x+600),Math.min(p.h-b.h,b.y+600),b.w,b.h,b.text,b.font);
         c.kind=b.kind; c.style=b.style; c.ref=b.ref; p.boxes.add(c); sel=p.boxes.size()-1;
         int wrapped=shouldWrap(c)?wrapTextAroundBox(c):0; refresh();
@@ -4712,7 +4827,7 @@ public class MainActivity extends Activity {
      *  其余二进制明示已保存暂无预览。 */
     void previewImportedFile(final String name,final File f){
         // 6.2 安全网:任何入口进来先按魔数识别,真文档直接进编辑器,
-        // 不因显示名是标题/后缀陌生(自定义后缀 / custom suffix/无后缀)就报暂无预览。
+        // 不因显示名是标题/后缀陌生(陌生后缀/无后缀)就报暂无预览。
         final int k=kindOfFile(name,f);
         if(k==ZipFiles.DOC){
             curPrivatePath=f.getAbsolutePath(); msg("按内容魔数识别为文档，正在打开…");
@@ -4849,7 +4964,7 @@ public class MainActivity extends Activity {
         .setItems(new String[]{"整包 ZIP（全部文件进 Office，代码可预览）",".part 分片（12007-3，选所在文件夹）",".micb 加密包（12007-9，输口令解密）"},
         new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int w){
             if(w==0)rZipIn().run();
-            else if(w==2)rOpen().run();
+            else if(w==2)rMicbImport().run();
             else { Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
                 startActivityForResult(i,REQ_PART_IN); } }})
         .setNegativeButton("取消",null).show(); }};}
@@ -4874,7 +4989,7 @@ public class MainActivity extends Activity {
         z.putNextEntry(new ZipEntry("recent.txt")); z.write(idx.toString().getBytes("UTF-8")); z.closeEntry();
         z.close(); return bos.toByteArray(); }
     /** Split backup ZIP into .part files + manifest with per-part size/CRC32 and whole-file SHA-256.
-     *  同类工具 / companion tool lesson: never trust written bytes; verify size+CRC on merge, reject damaged. */
+     *  gitdroid lesson: never trust written bytes; verify size+CRC on merge, reject damaged. */
     void exportParts(Uri tree) throws Exception {
         byte[] zip=buildBackupZip();
         int chunk=partSizeMb*1024*1024;
@@ -5030,7 +5145,7 @@ public class MainActivity extends Activity {
         inlineEt.setVisibility(View.VISIBLE);
         syncInlineStyle(); syncInlinePos();
         refreshTextBar();
-        status.setText("点文字直接编辑：原位原字号，文字编辑工具栏已出现：字号步进实时生效，粗斜下划删除高亮字色对齐一键切换。原位行编辑中 · 编辑文字不放大聚焦 · 原缩放原字号原位置一行编辑 · 退出：点开始页「✓完成编辑」/点页面空白/按返回键。整段连贯编辑光标上下行自由移动，页面滚动上下自由，编辑不放大，打下一行上文原位可见不卷，空行普通占位不折叠上下行始终可见，面板展开页面下移让位不遮挡正文。边打字边调加粗/字号/颜色/字体。");
+        status.setText("点文字直接编辑：原位原字号，文字编辑工具栏已出现：字号步进实时生效，粗斜下划删除高亮字色对齐一键切换。原位行编辑中 · 编辑文字不放大聚焦 · 原缩放原字号原位置一行编辑 · 退出：点开始页「✓完成编辑」/点页面空白/按返回键。整段连贯编辑光标上下行自由移动，页面滚动上下自由，编辑不放大，打下一行上文原位可见不卷，空行普通占位不折叠上下行始终可见，面板紧凑覆盖不挤页面，页面保持可见位置。边打字边调加粗/字号/颜色/字体。");
         focusInline();
         postUiDelayed(new Runnable(){public void run(){ syncInlinePos(); }},80);
         postUiDelayed(new Runnable(){public void run(){ syncInlinePos(); }},350); }
@@ -5128,8 +5243,8 @@ public class MainActivity extends Activity {
         Paint wp=new Paint(); wp.setTextSize(fpx); wp.setTypeface(typefaceForBox(inlineBox));
         int lineCount=Math.max(1,wrapLines(inlineBox,w,fpx,wp).size());
         float lineH=fpx*1.35f*lineMul(inlineBox);
-        int h=Math.max(Math.round(inlineBox.h*sx),
-            Math.round(lineCount*lineH)+dp(6));
+        // LX3.6 不要框不要范围:编辑区只贴实际文字行高(一行文字就一行),不按盒子全高撑大矩形
+        int h=Math.round(lineCount*lineH)+dp(6);
         float ox=view.ox(sx), oy=view.oy(sx);
         int x=Math.round(ox+inlineBox.x*sx), y=Math.round(oy+inlineBox.y*sx);
         // 键盘避让只最小上移平移(不缩放):编辑行被键盘盖住才上移刚好露出
@@ -5156,7 +5271,7 @@ public class MainActivity extends Activity {
         int def=CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_LINK)?ACCENT:0xFF1A1A1A;
         inlineEt.setTextColor(OfficeDual.fmtColor(b,def));
         inlineEt.setTypeface(typefaceForBox(b));
-        int align=(b.style&64)!=0?Gravity.CENTER_HORIZONTAL
+        int align=sup?Gravity.START:(b.style&64)!=0?Gravity.CENTER_HORIZONTAL
             :(b.style&128)!=0?Gravity.END:Gravity.START;
         inlineEt.setGravity(Gravity.TOP|align);
         int flags=inlineEt.getPaintFlags(); // LX2.5 下划线/删除线独立键可叠加,边打字边生效
@@ -5165,15 +5280,15 @@ public class MainActivity extends Activity {
         if(boxStrike(b))flags|=Paint.STRIKE_THRU_TEXT_FLAG;
         else flags&=~Paint.STRIKE_THRU_TEXT_FLAG;
         inlineEt.setPaintFlags(flags);
-        int hl=highlightColor(b); // LX2.5 高亮底色编辑中同步显示
-        if(hl!=0)inlineEt.setBackgroundColor(hl); else inlineEt.setBackground(null);
+        // LX3.6 编辑一行文字不用标光:编辑区永不铺高亮底色范围,只光标与文字本身
+        inlineEt.setBackground(null);
         if(android.os.Build.VERSION.SDK_INT>=26)try{ inlineEt.setJustificationMode(
-            (b.style&448)==192?android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
+            (!sup&&(b.style&448)==192)?android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
             :android.text.Layout.JUSTIFICATION_MODE_NONE); }catch(Throwable e){}
         // 8.7 无框行编辑:去框透明无边框无底色,仅光标与选区,不遮挡下方文字;
         // 正在编辑的盒子已从页缓存排除绘制(见 drawGuarded),透明不会与原字重影。
         // LX2.5 高亮时底色已在上面设置,这里不覆盖。
-        inlineEt.setHighlightColor(0x553B82F6); }
+        inlineEt.setHighlightColor(0x00000000); } // LX3.6 不要高亮范围标记,选区不标光
 
     // ---------- LX2.5 文字编辑工具栏:简单实用,不照搬对方外观,沿用LX现有按钮样式 ----------
     // 字号步进 - 数值 + 实时生效;粗斜下划删除高亮字色对齐一键切换;不占整屏不弹窗。
@@ -5232,9 +5347,9 @@ public class MainActivity extends Activity {
         textBar.addView(tbBtn("✓","完成编辑",rFinishInline()));
         textBarScroll=new HorizontalScrollView(this);
         textBarScroll.setHorizontalScrollBarEnabled(false);
-        textBarScroll.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        textBarScroll.setBackgroundColor(Color.WHITE); // LX3.6 工具栏无边框不留空框
         textBarScroll.addView(textBar);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2); // LX3.6 收紧贴内容,右侧不留大空框
         lp.setMargins(dp(8),0,dp(8),dp(6)); textBarScroll.setLayoutParams(lp);
         textBarScroll.setVisibility(View.GONE); }
     void syncSelToTarget(){ OfficeDual.Box b=fmtTarget(); if(b==null||doc==null)return;
@@ -5317,7 +5432,8 @@ public class MainActivity extends Activity {
         if(fmtPanel.getVisibility()==View.VISIBLE&&mode.equals(fmtPanelMode)){ hideFmtPanel(); return; }
         showFmtPanel(mode); }};}
     void fmtVis(boolean v){ if(fmtPanel!=null)fmtPanel.setVisibility(v?View.VISIBLE:View.GONE);
-        if(fmtScroll!=null)fmtScroll.setVisibility(v?View.VISIBLE:View.GONE); }
+        if(fmtScroll!=null){ fmtScroll.setVisibility(v?View.VISIBLE:View.GONE);
+            if(v)fmtScroll.bringToFront(); } } // LX3.9 覆盖层在页面之上,页面位置不动
     void hideFmtPanel(){ fmtPanelMode=""; setFmtPanelHeight(150);
         if(fmtPanel!=null)fmtVis(false);
         // 10.1 面板开关页面不消失:比例切换后钳制平移,页面推出屏幕则回正,重复开关始终可见
@@ -5446,7 +5562,7 @@ public class MainActivity extends Activity {
                 col.addView(row2); }
         }else if(mode.equals("super")){
             // 7.1 上标三选项面板:就在功能区(上标按钮所在行)正下面,页内不弹窗。
-            // ①数字标记 词语¹ ②文字上标组合 一段字成另一段上标 ③整段上标。
+            // ①数字标记 ¹词语 ②文字上标组合 一段字成另一段上标 ③整段上标。
             final OfficeDual.Box tb=fmtTarget();
             String baseTxt=tb==null||tb.text==null?"":tb.text.trim();
             if(baseTxt.length()>16)baseTxt=baseTxt.substring(0,16)+"…";
@@ -5465,7 +5581,7 @@ public class MainActivity extends Activity {
             LinearLayout row2=new LinearLayout(this); row2.setGravity(Gravity.CENTER_VERTICAL);
             row2.setPadding(dp(8),dp(2),dp(8),dp(2));
             String[][] opts={
-                {"① 数字标记\n词语¹ · 自动编号 1–99 贴右上角","mark"},
+                {"① 数字标记\n¹词语 · 自动编号 1–99 贴左上角","mark"},
                 {"② 文字上标组合\n一段文字成为另一段文字的上标","text"},
                 {"③ 整段上标\n整段缩小抬高 · 再点取消","whole"}};
             for(final String[] o:opts){ Button bt=plainBtn(o[0],SEL_BG,ACCENT,null);
@@ -5474,7 +5590,7 @@ public class MainActivity extends Activity {
                     try{
                         if(o[1].equals("mark"))rSuperMark().run();
                         else if(o[1].equals("whole")){ rSuperscript().run(); showFmtPanel("super"); }
-                        else { status.setText("文字上标组合：在下面输入一段字贴到选中段右上角，或把当前段变成别段的上标");
+                        else { status.setText("文字上标组合：在下面输入一段字贴到选中段左上角，或把当前段变成别段的上标");
                             if(superEt!=null){ superEt.requestFocus();
                                 InputMethodManager imm=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
                                 if(imm!=null)imm.showSoftInput(superEt,InputMethodManager.SHOW_IMPLICIT); } }
@@ -5490,7 +5606,7 @@ public class MainActivity extends Activity {
             superEt.setTextSize(14); superEt.setPadding(dp(8),dp(4),dp(8),dp(4));
             superEt.setLayoutParams(new LinearLayout.LayoutParams(dp(180),-2));
             row3.addView(superEt);
-            Button applyIn=plainBtn("贴到选中段右上角",Color.WHITE,ACCENT,null);
+            Button applyIn=plainBtn("贴到选中段左上角",Color.WHITE,ACCENT,null);
             applyIn.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                 try{ applySuperTextInput(); }catch(Throwable t){ guard("文字上标组合",t); } }});
             LinearLayout.LayoutParams alp=new LinearLayout.LayoutParams(-2,-2);
@@ -5582,7 +5698,7 @@ public class MainActivity extends Activity {
                     GradientDrawable g=new GradientDrawable();
                     g.setColor(ColorLogic.cmykToArgb(kf));
                     g.setStroke(dp(1),GRAY_LINE); g.setCornerRadius(dp(6)); sw.setBackground(g);
-                    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(32),dp(32));
+                    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(24),dp(24));
                     lp.setMargins(dp(5),0,dp(3),0); sw.setLayoutParams(lp);
                     sw.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                         try{ TableLogic.Style ns=st.copy();
@@ -5664,7 +5780,7 @@ public class MainActivity extends Activity {
             final int[] ftarget=target;
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(8),dp(6),dp(8),dp(2));
-            row.addView(label("书签小圆圈 · 共 "+all.size()+" 条"
+            row.addView(label("书签小圆点丝带 · 共 "+all.size()+" 条"
                 +(ftarget!=null?" · 颜色作用于「"
                     +bookmarkName(doc.pages.get(ftarget[0]).boxes.get(ftarget[1]))+"」":""),
                 12,MID,true));
@@ -5697,7 +5813,7 @@ public class MainActivity extends Activity {
                     GradientDrawable g=new GradientDrawable();
                     g.setColor(ColorLogic.cmykToArgb(k));
                     g.setStroke(dp(1),GRAY_LINE); g.setCornerRadius(dp(4)); sw.setBackground(g);
-                    sw.setLayoutParams(new LinearLayout.LayoutParams(dp(18),dp(28)));
+                    sw.setLayoutParams(new LinearLayout.LayoutParams(dp(14),dp(20)));
                     r.addView(sw);
                     TextView info=label("「"+nm+"」第"+(pos[0]+1)+"页",12,DARK,false);
                     info.setPadding(dp(6),0,dp(6),0); r.addView(info);
@@ -5726,7 +5842,7 @@ public class MainActivity extends Activity {
                     GradientDrawable g=new GradientDrawable();
                     g.setColor(ColorLogic.cmykToArgb(kf));
                     g.setStroke(dp(1),GRAY_LINE); g.setCornerRadius(dp(6)); sw.setBackground(g);
-                    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(32),dp(32));
+                    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(24),dp(24));
                     lp.setMargins(dp(5),0,dp(3),0); sw.setLayoutParams(lp);
                     sw.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                         try{ if(ro())return;
@@ -5958,7 +6074,7 @@ public class MainActivity extends Activity {
             col.addView(row);
         }else{
             String[][] ds={{"plain","普通"},{"italic","斜体"},{"underline","下划线"},
-                {"highlight","高亮底色"},{"super","上标 x¹"}};
+                {"highlight","高亮底色"},{"super","上标 ¹x"}};
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(8),dp(6),dp(8),dp(6));
             row.addView(label("设计（页内点选，不弹窗）",12,MID,true));
@@ -6026,6 +6142,7 @@ public class MainActivity extends Activity {
             }catch(final Throwable e){ postUi(new Runnable(){public void run(){
                 msg("导出失败: "+CoreLogic.errText(e)); }}); } }}); }
         if(req==REQ_OPEN) openUri(data.getData());
+        if(req==REQ_MICB_IN) openMicbUri(data.getData());
         if(req==REQ_ATTACH) importAttachment(data.getData());
         if(req==REQ_SCAN_IMG) importImage(data.getData(),false);
         if(req==REQ_SCAN_CAM){ try{ Bitmap bmp=(Bitmap)data.getExtras().get("data");
@@ -6124,7 +6241,7 @@ public class MainActivity extends Activity {
             InputStream in=getContentResolver().openInputStream(u);
             byte[] data=readAll(in); in.close();
             final String loc=persistImport(data,name);
-            // 6.2:读入后按内容魔数判,显示名无后缀/自定义后缀 / custom suffix/改后缀的真文档也进编辑器;
+            // 6.2:读入后按内容魔数判,显示名无后缀/陌生后缀/改后缀的真文档也进编辑器;
             // 真 ZIP(魔数 PK 且非文档容器)才整包导入,UOTX 改名 .zip 不再被当压缩包吞掉。
             int k2=loc!=null?kindOfFile(name,new File(loc)):ZipFiles.kind(name);
             if(k2==ZipFiles.ARCHIVE&&ZipFiles.isZipHead(data,Math.min(data.length,4))
@@ -6574,7 +6691,7 @@ public class MainActivity extends Activity {
         float padTop=Math.max(2f,fm.ascent-fm.top)+(sup?basePx*0.38f:0);
         float padBot=Math.max(2f,fm.bottom-fm.descent);
         c.save(); c.clipRect(x-padX,y-padTop,x+w+padX,y+h+padBot+lineH);
-        int alignMode=b.style&448; // LX2.5 对齐左/居中/右/两端/分散实时移动真渲染
+        int alignMode=sup?0:(b.style&448); // LX4.0 整段上标左上锚定; LX2.5 对齐左/居中/右/两端/分散实时移动真渲染
         for(int li=0;li<lines.size();li++){ String line=lines.get(li);
             if(ty+fm.top>y+h+padBot)break; // 行首已在盒下:整行不画,不留半截
             if(line.length()>0){ float lw=paint.measureText(line); float lx=x;
@@ -6690,14 +6807,13 @@ public class MainActivity extends Activity {
             if(isTableCell(b)){ String g=tableGroup(b);
                 if(emittedTable.contains(g))continue; emittedTable.add(g);
                 java.util.List<OfficeDual.Box> cells=tableCells(b);
-                java.util.Collections.sort(cells,new java.util.Comparator<OfficeDual.Box>(){
-                    public int compare(OfficeDual.Box a,OfficeDual.Box c){
-                        return a.y!=c.y?a.y-c.y:a.x-c.x; }});
-                int cols=1; java.util.Set<Integer> xs=new java.util.HashSet<Integer>();
-                for(OfficeDual.Box c:cells)xs.add(c.x); cols=Math.max(1,xs.size());
+                OfficeDual.Box[][] grid=OfficeDual.mdTableGrid(cells);
+                int cols=grid.length>0?grid[0].length:1;
                 sb.append("#table(columns: ").append(cols);
-                for(OfficeDual.Box c:cells)sb.append(", [")
-                    .append(c.text==null?"":c.text.replace("[","").replace("]","")).append("]");
+                for(OfficeDual.Box[] row:grid)for(OfficeDual.Box c:row)
+                    sb.append(", [").append(c==null||c.text==null?"":c.text.trim()
+                        .replace("\\","\\\\").replace("[","\\[").replace("]","\\]")
+                        .replace("\n"," ")).append("]");
                 sb.append(")\n\n"); continue; }
             for(String line:b.text.split("\n",-1)){
                 String t=line.trim(); if(t.length()==0){ sb.append("\n"); continue; }
@@ -6828,20 +6944,22 @@ public class MainActivity extends Activity {
             sb.append("\n"); }
         if(pg.boxes.isEmpty())sb.append("(本页暂无图层)\n");
         return sb.toString(); }
+    String lxStructureRows(){ // 表驱动 x3:三后缀结构行统一指向 LxFormat 中央表
+        StringBuilder b=new StringBuilder();
+        for(String[] r:LxFormat.ROWS)
+          b.append(r[0]).append("  ").append(r[1]).append(" ").append(r[6])
+           .append(" · 字体 ").append(r[4]).append(" · ").append(r[5]).append("\n       ")
+           .append(r[3]).append("\n");
+        return b.toString(); }
     String lxStructureText(){
-        return "// LX 结构（只读 · 不用编辑）· .uolx 序列编号 11031-7（11 开头）\n"
-            +"// .uolm 序列编号 11032-8（11 开头）· .uolt 序列编号 11036-4（11 开头）\n"
+        return "// LX 结构（只读 · 不用编辑）· "+LxFormat.serialLabel(".uolx")+"\n"
+            +"// "+LxFormat.serialLabel(".uolm")+" · "+LxFormat.serialLabel(".uolt")+"\n"
             +"// 定位:办公绘画格式,既办公又画布,锚点图层零排斥,字体按用字子集\n"
             +"// .uolx / .uolm / .uolt 三后缀\n"
             +"// 这是格式内部结构说明，看不懂没关系，平时不用打开不用改。\n"
             +"// 要改文档回第一页「当前页代码」，那页是给人看可编辑的。\n"
             +"// 无XML无rels,不冒充兄弟格式\n\n"
-            +".uolx  无宏无附件 · 字体 .otf · RGB/ARGB\n"
-            +"       application/vnd.uol.document+oxps\n"
-            +".uolm  11032-8 只支持宏不支持附件 · 字体 .ttf · sRGB + .icc\n"
-            +"       application/vnd.uol.macro-enabled+oxps\n"
-            +".uolt  11036-4 只支持附件不支持宏 · 字体 .otf · sRGB + .icc\n"
-            +"       application/vnd.uol.template+oxps\n\n"
+            +lxStructureRows()+"\n"
             +"容器:双层魔数(PDF兼容层+LX识别层) / 索引表 /\n"
             +"锚点图层树 / 资源仓 / 调色板 / 字体子集仓 /\n"
             +"宏仓(仅.uolm) / 模板附件仓(仅.uolt) / 内置 .sha256\n\n"
@@ -7118,15 +7236,15 @@ public class MainActivity extends Activity {
         return files; }
     String pendingMicbName=null;
     Runnable rMicbExport(){return new Runnable(){public void run(){
-        showExportPreview("导出 .micb 加密包",new Runnable(){public void run(){
+        showExportPreview("导出 .micb 12007-9 加密包（内含 .uotx 双套）",new Runnable(){public void run(){
         chooseBranch("导出 .micb 加密包（12007-9，内含双套）",new BranchPick(){public void run(final boolean xml){
         pendingMicbXml=xml;
-        askExportName("导出 .micb 加密包",doc.title+".micb",new NamePick(){public void run(String fn){
+        askExportName("导出 .micb 12007-9 加密包（内含 "+UotxTools.branchLabel(xml)+"）",doc.title+".micb",new NamePick(){public void run(String fn){
         pendingMicbName=fn;
         final EditText et=new EditText(MainActivity.this); et.setHint("设置 micb 口令(至少12位)");
         et.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
         dlg("导出 .micb 加密包（12007-9）").setView(et)
-        .setMessage("编号 12007-9（12007 压缩加密系）。内含双套分支："+UotxTools.branchLabel(xml)+"。与 同类工具 / companion tool .micb 同格式(AES-256-GCM+PBKDF2)。无口令只能看到包头与条目名,"
+        .setMessage("编号 12007-9（12007 压缩加密系）。内含双套分支："+UotxTools.branchLabel(xml)+"。与 gitdroid .micb 同格式(AES-256-GCM+PBKDF2)。无口令只能看到包头与条目名,"
             +"正文/IR 全在密文里,防逆向解析。"+(doc.readOnly?"当前文档已封存只读,封存状态随包保留。":"")
             +"口令忘了文件找不回。")
         .setPositiveButton("导出",new DialogInterface.OnClickListener(){
@@ -7136,11 +7254,30 @@ public class MainActivity extends Activity {
                 pendingMicbPass=pw;
                 startCreateDoc("application/octet-stream",pendingMicbName,REQ_MICB_OUT); }})
         .setNegativeButton("取消",null).show(); }}); }}); }}); }};}
+    Runnable rMicbImport(){return new Runnable(){public void run(){
+        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("*/*"); msg("选择 .micb 加密包，输口令校验后恢复文档");
+        startActivityForResult(i,REQ_MICB_IN); }};}
+    void openMicbUri(final Uri u){
+        msg("正在读取 .micb 加密包…");
+        submitBg(new Runnable(){public void run(){ try{
+            InputStream in=getContentResolver().openInputStream(u);
+            byte[] data=readAll(in); in.close();
+            if(!MicbTools.isMicb(data))throw new Exception("选的不是 .micb 加密包（魔数不符），请重新选择");
+            String dn=null;
+            try{ android.database.Cursor c=getContentResolver().query(u,
+                new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null);
+                if(c!=null){if(c.moveToFirst())dn=c.getString(0);c.close();} }catch(Throwable e){}
+            final String name=dn==null?"加密包.micb":ZipFiles.baseName(dn);
+            persistImport(data,name);
+            postUi(new Runnable(){public void run(){ promptMicbImport(data,name); }});
+        }catch(final Throwable e){ postUi(new Runnable(){public void run(){
+            msg(".micb 导入失败: "+CoreLogic.errText(e)); }}); } }}); }
     void promptMicbImport(final byte[] data,final String name){
         final EditText et=new EditText(this); et.setHint("输入 micb 口令");
         et.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        dlg(".micb 加密包").setView(et)
-        .setMessage("该文件是 .micb 加密包,输入口令解密打开。口令不对或文件被篡改会验签失败拒绝。")
+        dlg("导入 .micb 打开解压").setView(et)
+        .setMessage("文件："+name+"\n输入口令校验解密，恢复包内文档打开。口令不对或文件被篡改会验签失败拒绝，可重新输入。")
         .setPositiveButton("解密打开",new DialogInterface.OnClickListener(){
             public void onClick(DialogInterface d,int w){
                 msg("正在解密…");
@@ -7148,16 +7285,19 @@ public class MainActivity extends Activity {
                 startBg(new Runnable(){public void run(){
                     try{ LinkedHashMap<String,byte[]> files=MicbTools.unpack(data,pw);
                         String pick=null;
-                        for(String k:files.keySet())if(k.toLowerCase(Locale.US).endsWith(".uotx")){pick=k;break;}
+                        for(String ext:new String[]{".uotx",".uolx",".uolm",".uolt",".uols",".pdf",".docx",".ofd"})
+                            for(String k:files.keySet())
+                                if(k.toLowerCase(Locale.US).endsWith(ext)){pick=k;break;}
                         if(pick==null)pick=files.keySet().iterator().next();
                         final byte[] inner=files.get(pick); final String innerName=pick;
                         postUi(new Runnable(){public void run(){
                             try{ persistImport(inner,innerName);
                                 openBytesAsync(inner,innerName);
-                                msg("micb 解密成功: "+innerName);
+                                msg(".micb 口令校验通过，已解压恢复文档: "+innerName);
                             }catch(Throwable e){ msg("打开失败: "+CoreLogic.errText(e)); } }});
                     }catch(final Throwable e){ postUi(new Runnable(){
-                        public void run(){ msg("micb 解密失败: "+CoreLogic.errText(e)); }}); }
+                        public void run(){ msg(".micb 解密失败: "+CoreLogic.errText(e));
+                            promptMicbImport(data,name); }}); }
                 }}); }})
         .setNegativeButton("取消",null).show(); }
 
@@ -7196,12 +7336,13 @@ public class MainActivity extends Activity {
         // 不拖松手=普通单击(点文字直接编辑),按住不动=不触发长按定死,拖动中不平移不缩放。
         boolean doubleArmed=false,doubleMoving=false; int doubleBox=-1;
         boolean shapeDragArmed=false; // 形状选中才移动:未选中先点选
+        boolean tableDragArmed=false; // LX4.2 表格只边框/拖柄选中整组拖动,单元格内部只编辑文字
         boolean moveViaMenu=false; // 6.9 长按四选项「移动文字」武装的拖动(与双击共用移动机)
         float doubleDownViewX=0,doubleDownViewY=0; long doubleDownAt=0;
         int doubleStartBoxX=0,doubleStartBoxY=0;
         long inlineLastTapAt=0; float inlineLastTapX=0,inlineLastTapY=0; // 编辑中点一下放光标的时刻
         boolean doubleEligible(OfficeDual.Box b){
-            if(b==null||b.kind==1||doc.readOnly||groupLocked(b)||isBookmarkBox(b)||isShapeBox(b))return false;
+            if(b==null||b.kind==1||doc.readOnly||groupLocked(b)||isBookmarkBox(b)||isShapeBox(b)||isTableCell(b))return false; // LX4.2 表格内部不双击拖整组,防误触
             if(CoreLogic.refFlag(OfficeDual.refBase(b),CoreLogic.F_DBL_X))return false;
             // 7.7 正文定版:正文默认固定,双击拖动移动只在解锁模式下显式可用;
             // 排版锁定中移动正文走长按四选项「移动文字」(moveViaMenu)。
@@ -7581,20 +7722,7 @@ public class MainActivity extends Activity {
                     drawTableGridLines(c,gc,sx); }
                 else drawBox(c,eb,sx,null,false); }
             drawBookmarkRibbons(c,p,sx); // 7.7 丝带覆盖层(不进页缓存,单击命中另判)
-            // 8.7 当前行微示:仅光标所在行一层极淡底,多少行编辑那一行,不画框不遮下方;
-            // PDF 设计层底图原字在编辑行下,先以页白盖住该行再透出编辑文字。
-            if(inlineBox!=null&&inlinePage==pageIdx&&inlineEt!=null
-                    &&inlineEt.getVisibility()==View.VISIBLE&&inlineEt.getHeight()>0){
-                String tx=inlineEt.getText().toString();
-                int lines=FocusLogic.lineCount(tx,inlineBox.w,inlineBox.font);
-                int cur=LineEditLogic.currentLine(tx,inlineEt.getSelectionStart());
-                int[] band=LineEditLogic.lineBandPx(cur,lines,inlineEt.getHeight());
-                float bx=inlineEt.getLeft()-ox, by=inlineEt.getTop()-oy+band[0];
-                if(doc.pdfDesign){ paintFill.setColor(Color.WHITE);
-                    c.drawRect(bx,by,bx+inlineEt.getWidth(),by+(band[1]-band[0]),paintFill); }
-                paintFill.setColor(0x143B82F6);
-                c.drawRect(bx,by,bx+inlineEt.getWidth(),by+(band[1]-band[0]),paintFill);
-                if(isTableCell(inlineBox))drawTableGridLines(c,tableCells(inlineBox),sx); }
+            // LX3.6 不要框不要范围不要标光:不画当前行底色带,只光标文字本身
             if(sel>=0&&sel<p.boxes.size()&&p.boxes.get(sel)!=inlineBox
                     &&!isBookmarkBox(p.boxes.get(sel))){ // 8.7 编辑中不画选中框
                 OfficeDual.Box b=p.boxes.get(sel);
@@ -7795,20 +7923,28 @@ public class MainActivity extends Activity {
                 hideLongMenu(); // 点页面别处收起长按四选项(选项按钮本身不走这里)
                 boolean wasFlinging=!panScroller.isFinished();
                 stopPanMotion(); // 按住即停惯性,页面跟手
-                dragBox=-1; moved=false; tapMoved=wasFlinging; longFired=false;
+                dragBox=-1; tableDragArmed=false; moved=false; tapMoved=wasFlinging; longFired=false;
                 panVel=VelocityTracker.obtain(); panVel.addMovement(ev);
                 downAt=System.currentTimeMillis(); downViewX=ev.getX(); downViewY=ev.getY();
                 int ribbonHit=bookmarkRibbonHit(p,mx,my); // 7.7 丝带命中优先于盒子
                 if(ribbonHit>=0){ dragBox=-1; sel=ribbonHit; }
-                else { int prevSel=sel, bestRank=-1;
+                else { int prevSel=sel, textHit=-1, otherHit=-1, tableHit=-1;
+                    boolean tableBorder=false;
                     for(int i=p.boxes.size()-1;i>=0;i--){ OfficeDual.Box b=p.boxes.get(i);
                         if(LineEditLogic.shouldRemove(b.kind,OfficeDual.refBase(b),b.text))continue; // 8.7 空盒不可点进编辑
                         if(!layerVisible(b)||layerReference(b)||layerCleared(b))continue; // LX2.4 隐藏/参考/已清除图层不命中
                         if(CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_PAGEBG))continue;
                         if(isBookmarkBox(b))continue; // 书签只认丝带位置,不认旧标签盒子
                         float hm=(isBrushBox(b)&&i==prevSel)?dp(12)/sx:0f; // LX2.6 已选笔画拖动柄外半圆也可按住拖
-                        if(mx>=b.x-hm&&mx<=b.x+b.w+hm&&my>=b.y-hm&&my<=b.y+b.h+hm
-                            &&bestRank<0){ bestRank=1; dragBox=i; } } // LX2.4 顺序最上层优先命中
+                        if(mx<b.x-hm||mx>b.x+b.w+hm||my<b.y-hm||my>b.y+b.h+hm)continue;
+                        // LX4.2 文字命中优先于表格:想编辑文字不被表格大范围抢走;
+                        // 同类内仍最上层优先。表格内部命中只作单元格文字编辑。
+                        if(isTableCell(b)){ if(tableHit<0){ tableHit=i;
+                            tableBorder=tableBorderHit(b,mx,my,sx); } }
+                        else if(isPlainTextBox(b)){ if(textHit<0)textHit=i; }
+                        else if(otherHit<0)otherHit=i; }
+                    dragBox=textHit>=0?textHit:otherHit>=0?otherHit:tableHit;
+                    tableDragArmed=dragBox>=0&&dragBox==tableHit&&tableBorder;
                 sel=dragBox;
                 shapeDragArmed=dragBox>=0&&dragBox==prevSel
                     &&isShapeBox(p.boxes.get(dragBox)); } // 形状选中才移动
@@ -7871,6 +8007,7 @@ public class MainActivity extends Activity {
                 :isBrushBox(p.boxes.get(dragBox))?GestureLogic.EL_BRUSH // LX2.6 笔画直接拖,不再当图片平移页面
                 :p.boxes.get(dragBox).kind==1?GestureLogic.EL_IMAGE
                 :isShapeBox(p.boxes.get(dragBox))&&!shapeDragArmed?GestureLogic.EL_TEXT
+                :isTableCell(p.boxes.get(dragBox))&&!tableDragArmed?GestureLogic.EL_TEXT // LX4.2 单元格内部拖动不拖整组,只编辑/平移
                 :isFreeMoveBox(p.boxes.get(dragBox))?GestureLogic.EL_FREE:GestureLogic.EL_TEXT;
             int dragOwn=GestureLogic.dragOwner(dragElem,
                 dragBox>=0&&dragBox<p.boxes.size()&&groupLocked(p.boxes.get(dragBox)),
@@ -7994,6 +8131,8 @@ public class MainActivity extends Activity {
                     int tapAct=GestureLogic.tapAction(tapElem,groupLocked(tb),doc.readOnly);
                     if(isBrushBox(tb)){ refresh(); hideKeyboardNow();
                         msg("画笔笔画已选中（笔画拖动柄在左上角；长按笔画出四选项，按住直接拖动移动，点选笔画不弹键盘，不能直接调大小改已画）"); }
+                    else if(isTableCell(tb)&&tableDragArmed){ refresh();
+                        msg("表格只边框拖柄选中：已选中整组，拖边框或左上拖柄移动；单元格文字直达编辑，点格内文字改字"); }
                     else if(isShapeBox(tb)){ refresh(); showFmtPanel("shape");
                         msg("形状已选中（纯图形不添加文字；再按住拖动移动，面板可调上下层/透明度/排斥叠加）"); }
                     else if(isBookmarkBox(tb)){ showFmtPanel("bookmark");

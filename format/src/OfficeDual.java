@@ -152,8 +152,74 @@ final class OfficeDual {
     static boolean exportSkipped(Box b){
         return (b.style&16)!=0||"0".equals(fmtVal(b,"v"))
          ||"1".equals(fmtVal(b,"rf"))||"1".equals(fmtVal(b,"clr")); }
-    /** 纯文本提取 LX2.7:按阅读序(y/x)不按图层序,跳隐藏/参考/形状/背景/书签/笔画,
-     *  图片只占位不漏媒体路径;MD带粗斜下划删除高亮标记。纯文本无版式,预览明示。 */
+    /** LX3.8 MD表格:单元格转义竖线/反斜线,换行用<br>,表头分隔行真GFM语法。 */
+    static String mdCell(Box b){
+        String t=b==null||b.text==null?"":b.text.trim();
+        t=t.replace("\\","\\\\").replace("|","\\|")
+           .replace("\r\n","<br>").replace("\n","<br>").replace("\r","<br>");
+        if(b!=null){
+            if((b.style&3)==1&&t.length()>0)t="**"+t+"**";
+            if("1".equals(fmtVal(b,"it"))||"italic".equals(fmtVal(b,"d")))t="*"+t+"*";
+            if("1".equals(fmtVal(b,"st")))t="~~"+t+"~~";
+            if("1".equals(fmtVal(b,"ul"))||"underline".equals(fmtVal(b,"d")))t="<u>"+t+"</u>";
+            if(fmtVal(b,"hl").length()>0&&t.length()>0)t="=="+t+"==";
+        }
+        return t; }
+    static boolean isMdTableCell(Box b){
+        return b!=null&&b.kind!=1&&(CoreLogic.isRef(refBase(b),CoreLogic.RK_TABLE)
+            ||TableLogic.isLegacyCell(b.kind)); }
+    static String mdTableKey(Page pg,Box b){
+        if(CoreLogic.isRef(refBase(b),CoreLogic.RK_TABLE))
+            return "g:"+TableLogic.groupOf(refBase(b));
+        int[][] arr=new int[pg.boxes.size()][5]; int sel=-1;
+        for(int i=0;i<pg.boxes.size();i++){Box x=pg.boxes.get(i);
+            arr[i]=new int[]{x.x,x.y,x.w,x.h,x.kind}; if(x==b)sel=i;}
+        int[] g=TableLogic.legacyGroupIndices(arr,sel);
+        return "legacy:"+(g.length>0?g[0]:sel); }
+    static List<Box> mdTableCells(Page pg,Box b){
+        List<Box> out=new ArrayList<Box>(); String key=mdTableKey(pg,b);
+        for(Box x:pg.boxes)if(isMdTableCell(x)&&!exportSkipped(x)
+            &&mdTableKey(pg,x).equals(key))out.add(x);
+        if(out.isEmpty())out.add(b); return out; }
+    /** 表格组 -> 行列网格:显式ref行列优先,缺失/旧表按坐标聚行列,空格补齐不丢列。 */
+    static Box[][] mdTableGrid(List<Box> cells){
+        int maxR=-1,maxC=-1; boolean explicit=true;
+        for(Box b:cells){int r=TableLogic.rowOf(refBase(b)),c=TableLogic.colOf(refBase(b));
+            if(r<0||c<0)explicit=false; else {maxR=Math.max(maxR,r);maxC=Math.max(maxC,c);}}
+        if(explicit&&maxR>=0&&maxC>=0){
+            Box[][] g=new Box[maxR+1][maxC+1];
+            for(Box b:cells)g[TableLogic.rowOf(refBase(b))][TableLogic.colOf(refBase(b))]=b;
+            return g; }
+        List<Box> sorted=new ArrayList<Box>(cells);
+        Collections.sort(sorted,new Comparator<Box>(){public int compare(Box a,Box b){
+            return a.y!=b.y?a.y-b.y:a.x-b.x;}});
+        List<List<Box>> rows=new ArrayList<List<Box>>();
+        for(Box b:sorted){List<Box> row=null;
+            for(List<Box> r:rows)if(Math.abs(r.get(0).y-b.y)<=300){row=r;break;}
+            if(row==null){row=new ArrayList<Box>();rows.add(row);} row.add(b);}
+        int cols=1; for(List<Box> r:rows){Collections.sort(r,new Comparator<Box>(){
+            public int compare(Box a,Box b){return a.x-b.x;}}); cols=Math.max(cols,r.size());}
+        Box[][] g=new Box[rows.size()][cols];
+        for(int r=0;r<rows.size();r++)for(int c=0;c<rows.get(r).size();c++)g[r][c]=rows.get(r).get(c);
+        return g; }
+    static String mdTable(Page pg,Box first,boolean md){
+        Box[][] g=mdTableGrid(mdTableCells(pg,first)); if(g.length==0)return "";
+        StringBuilder sb=new StringBuilder();
+        for(int r=0;r<g.length;r++){
+            if(md)sb.append("|");
+            for(int c=0;c<g[r].length;c++){
+                if(md)sb.append(" ").append(mdCell(g[r][c])).append(" |");
+                else {if(c>0)sb.append("\t");
+                    sb.append(g[r][c]==null||g[r][c].text==null?"":g[r][c].text.trim()
+                        .replace("\n"," "));}}
+            sb.append("\n");
+            if(md&&r==0){sb.append("|");
+                for(int c=0;c<g[r].length;c++){Box h=g[r][c];
+                    sb.append(h!=null&&(h.style&64)!=0?" :---: |"
+                        :h!=null&&(h.style&128)!=0?" ---: |":" --- |");}
+                sb.append("\n");}}
+        sb.append("\n"); return sb.toString(); }
+    /** 纯文本提取:阅读序,表格组整组输出真MD表格(表头+分隔行+转义),不逐格散段。 */
     static String extractText(Doc doc,boolean md){
         StringBuilder sb=new StringBuilder();
         if(md)sb.append("# ").append(doc.title).append("\n\n");
@@ -164,12 +230,16 @@ final class OfficeDual {
             List<Box> sorted=new ArrayList<Box>(pg.boxes);
             Collections.sort(sorted,new Comparator<Box>(){public int compare(Box a,Box b){
                 if(Math.abs(a.y-b.y)>300)return a.y-b.y; return a.x-b.x; }});
+            java.util.Set<String> emitted=new java.util.HashSet<String>();
             for(Box b:sorted){
                 if(exportSkipped(b))continue;
                 String rb=refBase(b);
                 if(CoreLogic.isRef(rb,CoreLogic.RK_SHAPE)
                     ||CoreLogic.isRef(rb,CoreLogic.RK_PAGEBG)
                     ||CoreLogic.isRef(rb,CoreLogic.RK_BOOKMARK))continue;
+                if(isMdTableCell(b)){String key=mdTableKey(pg,b);
+                    if(emitted.contains(key))continue; emitted.add(key);
+                    sb.append(mdTable(pg,b,md)); continue;}
                 if(b.kind==1){ if(rb.contains("brush-"))continue;
                     sb.append(md?"![图片]\n\n":"[图片]\n\n"); continue; }
                 String t=b.text==null?"":b.text.trim(); if(t.length()==0)continue;

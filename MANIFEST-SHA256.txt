@@ -1,109 +1,132 @@
-a05846da01d12153e49362c1c80527e5019198d324f6110ecd9086a39ef79fe2  ./.gitignore
-35e9f5d600f13eed07edbcbb37f8653bbde61023750e73cc806f0dacf27e694d  ./LICENSE
-096af80fff71669c19c31dcef76bfbe0ef90e5a7740e0b10a55636d9f71c8af7  ./README.md
-2f343b71df3fb454b97155e2825c0dbb383ca8f39bd9447c1f1dc57d1b85699b  ./app/build-lx-apk.sh
-15f546fcbf49ee34ed781aadb72bcb495656796449823773752b4827e9724d47  ./app/decoded/AndroidManifest.xml
-54f668411d7572d2e172000982e9b70d1b4df436197b3c0f578bb8ec37dd0ee5  ./app/decoded/apktool.yml
-4e09b5549edaff8a229e385306215991481b7d70f02d3ed891cfcd78f196e359  ./app/decoded/assets/color/srgb.icc
-849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b  ./app/decoded/assets/fonts/Noto-LICENSE.txt
-b5d5f51a1cdf7f2b01bf9b45294493e96a9dabe478135a05a6889578a8442157  ./app/decoded/assets/fonts/lx-subset.otf
-7f31c626001eaa1051f8f8358959f40569963a5e162cfd8705e6544a4095f07f  ./app/decoded/assets/fonts/lx-subset.ttf
-c75cace36ba7b0282f9fece956e1451cadc46446a5f7732645ff5d619e4cd9e6  ./app/decoded/assets/fonts/uotx-cjk.ttf
-1f686cb0ffc0544f97ac05f8d7847267114eb53397fb9d7bf8e76cc19da14bb6  ./app/decoded/assets/third-party/NOTICE.txt
-97bcb2c924b7b6b542c1fe2326cc0ea22919f52a6a9cb34c769380002e49f199  ./app/decoded/assets/uotx/design-dual.uotx
-87903da24f665bfb3ff68edfd768713aca40cade2c44dae5160fd2c43d0baa65  ./app/decoded/assets/uotx/design-light.uotx
-da33e83c1ea37b706d7eb98542971fd43ce5c155912c685c9dcdb19775705222  ./app/decoded/assets/uotx/fusion-head-3b.uotx
-694ba0c76a262e5dce8d5bc5f7f0b422b74cbddd271340717babb43d30eb74ee  ./app/decoded/assets/uotx/fusion-light.uotx
-d848a6941d063280b0ee4652318798baeef89fb24094a84314ed1996c4e37b19  ./app/decoded/assets/uotx/repaired-archive.uotx
-38636608dd8f7508a695829c6885507d5012339fb8359b54e256f32cc28cca18  ./app/decoded/assets/uotx/srgb.icc
-dd24927a1f63e133dd84e04da9be08afef78a70015f5c4d98245bc4fde21609c  ./app/decoded/assets/webui/index.html
-e9ac0689e11a9efc86d1eed2b4d32436e540c851447a01268e2bb984a74e4f2c  ./app/decoded/assets/weif/weif-logo-colour.png
-0745f087e00b0620a8c94525a5a48fa6ec9fb595f07db3e9e435658f2476163d  ./app/decoded/res/mipmap-hdpi/ic_launcher.png
-d57962eb473575fd5b98fe97f216c2b90d9100845ac96d296fdce84bad11e443  ./app/decoded/res/mipmap-mdpi/ic_launcher.png
-591905c14b717151fea9a93c3fe08580f8fb1a9856e14f6646ffa8123bec09f2  ./app/decoded/res/mipmap-xhdpi/ic_launcher.png
-e02dde262b44441d0f01385aa81a34e5ee65a2a50b34408493c46c363d24404a  ./app/decoded/res/mipmap-xxhdpi/ic_launcher.png
-7a60924b7d978d6ea34d6c275bc9e7de4f70f28957c86fb93da18331da90074d  ./app/decoded/res/mipmap-xxxhdpi/ic_launcher.png
-c337284493bff006d90a36285d4d40ec9489529b6dd4afd4dd91cebee2a8813d  ./app/decoded/res/values/public.xml
-0b6d75073ff9fb300ade8ba35e8926e8c73de03724b7d751e5dd04a9dbf07822  ./app/decoded/res/values/styles.xml
-9f40c132f858eb245ced612b61da439ee8a714da869f178be324cba7b62421a3  ./app/decoded/smali/com/uotx/office/Stub.smali
-db1d423ced1ceaa9c1e8cbf3a95399a2bb9b08d8fb8f6b25906dea28c589aaa6  ./app/lx-icon-master.png
-9752e4cec35cbfecda6b700d2a58c82e025ad8227fb3a7b1da7bc32b470603a1  ./app/src/com/lx/office/AdaptiveLogic.java
-1b2b1aa19435dcff917b08b6c4f9ca531cca0192b573d4be2dd09f163032e01d  ./app/src/com/lx/office/AnchorLogic.java
-8cc97297131676d8c26c2eceade77a730d391430b4a45a0d39e19208796dd2a9  ./app/src/com/lx/office/BatchScript.java
-921d9e92da48547cbdbcb8b0fdd803af600fdab265af5e6324e2f32e5cf82c98  ./app/src/com/lx/office/ButtonAuditLogic.java
-1d5e21b4559ef816942fa1005ad63e9f9c1aca8046b0773ce035287ec427fdf1  ./app/src/com/lx/office/CodeTools.java
-75998aa312de8a91151b1d43e5348103795e4d11a083ebf80d8ac512a8300caf  ./app/src/com/lx/office/ColorLogic.java
-3cc23a2d671046adcedb7095cef756cae9568f06c76e93774b1859f812605d19  ./app/src/com/lx/office/CommandRegistry.java
-2dd87c8285b4f8d56294a5f8c51cce6b11f64ac5612a01f60c1799df73bf301a  ./app/src/com/lx/office/CoreLogic.java
-d50446ed645558a3b5eab456a1878e3ed98f2aec0b5490200959b545597163cd  ./app/src/com/lx/office/DenseLogic.java
-f40870ee84369a2d0834087b0e35aecdc422f9da9b4308dd135ab6ef907ea7ae  ./app/src/com/lx/office/DocxBridgeLogic.java
-217257dbf2dad7f5998b8d4dcb1cfe04967b5bc8efc62cb9a66805df3c83a8b5  ./app/src/com/lx/office/DocxTools.java
-a99587496cfe9b3dfcd0b3926f86600a3847215a127197e693bf6661a44c7549  ./app/src/com/lx/office/DraftLogic.java
-b2f63ca7b9afc35d3cd096bcc723635d39bcec5019307b58ea513f56217c11a0  ./app/src/com/lx/office/EditFlowLogic.java
-ab4daf5bd0466b49233642ffb01002071a31ad1c9aba63917ced9ba7c61bf557  ./app/src/com/lx/office/ExportCheckLogic.java
-021708dd192a72ccc8cef7750145f4129574590711a31ed233e42bc34c142f08  ./app/src/com/lx/office/FinalCheckLogic.java
-1dbdb8967febfea68f74369b74f05156963c560c8a1aecdb6b413bffdce2dd63  ./app/src/com/lx/office/FocusLogic.java
-aeb60a2156f13b87d01a33543dae13a2f38e7b2b8d63c22e451686e46aa9fd4c  ./app/src/com/lx/office/GestureGuardLogic.java
-b903cb4e788a2b32ff265b900261037fdbf4d5150c80d3c5e189d56808982deb  ./app/src/com/lx/office/GestureLogic.java
-bbac314d77dde7dab52c5683313ab271694649a8838b4f681168c86d485c6e26  ./app/src/com/lx/office/HistoryLogic.java
-9f8b366f90e92e8a55d97119a954432ab20a06096b1b71cb17eec894f06f8839  ./app/src/com/lx/office/HomeLogic.java
-bdf856175baeb0dee8f2ecbfe3fcd94e1945f2002325bfd62a8852c1d337b54b  ./app/src/com/lx/office/HybridLayoutLogic.java
-08e471d51de4b052d32a9c63a5831cb915b53e5e2ec82cee82ec00f49e5bc5b9  ./app/src/com/lx/office/InsertGuardLogic.java
-5963afad59391162b78e25514840edb48124d1df508a984e8ef67aa1eed1824a  ./app/src/com/lx/office/JpegEnc.java
-e7e795ef24aa8b116a50375744931009081519d2fba6fafe1265fbafcccc660a  ./app/src/com/lx/office/LxFormat.java
-21996a25b6b73abba585a0c26fd803c658dafcaccb10c541fc4b27c4f1a12527  ./app/src/com/lx/office/MainActivity.java
-9236fac4caa1132c62b35965ff6952c6a2a136dc58f4039a1067865b214c3c16  ./app/src/com/lx/office/MicbTools.java
-9827f7c37175d579575843b92653308572179134d497cc48c8e289a261ee4a62  ./app/src/com/lx/office/ModeLogic.java
-9524b2543ee24454e657273ad1023f1bf43e1b07bf412868968c86f238ffa293  ./app/src/com/lx/office/OfdTools.java
-48a38e22cf8d27582adb05ea23a495e7e293497bf7f483ae34a45272b98689b7  ./app/src/com/lx/office/OfficeDual.java
-ae0f5612f4bb098d60aa8d3ccc69aed8297583ebc1eef058d24047b2c4090d1d  ./app/src/com/lx/office/OrientLogic.java
-ce2710d3b573018f34833a9586d70b089e93390b90aa63b51d95fbad9f627827  ./app/src/com/lx/office/PainterExport.java
-7c2c5284ef18573ddc56b5c859212f4b9eccdde03221ed7a27f1bf50837ee43e  ./app/src/com/lx/office/PdfTextTools.java
-58725fa3f6ad83b755110468115e9405ed857fafee5de5598393c45207f91551  ./app/src/com/lx/office/PerfLogic.java
-205b362cff4fd14c917fea5d2ba32b47c83c53857b232b55e7afc57006b38219  ./app/src/com/lx/office/PinChainLogic.java
-625d17004c01989c382bdf052101bf2b7abcd924e79e28035872319ac11b9cf2  ./app/src/com/lx/office/PinLogic.java
-b211656be8e6f419047ca64b9b2bb90573004196a49baeb4f72ddaad864095ef  ./app/src/com/lx/office/ProtocolDesignLogic.java
-d9e2d75c9551438684b72d20b652676667c3e363d0c0e93d86bf9af3ab836d4a  ./app/src/com/lx/office/RoundTripLogic.java
-5417a1dce260acc4d52de4b4e1f017143c4250c00720b58c79d93f82de1a31ed  ./app/src/com/lx/office/ShareProvider.java
-4558259391d411cb7714dd4189cbe674937952ca55c24d3f5cceae26a2225db4  ./app/src/com/lx/office/SimplifyLogic.java
-ee390f6a1be7373832de41da81cf7b53e6745ec2b7423aea5880a3b04da13c2d  ./app/src/com/lx/office/TypstCore.java
-486b7ae1447c9d09fd28f1fda9fddb6e8f1faf6673f185cd5097734411633b83  ./app/src/com/lx/office/UotxTools.java
-c2cae72b7bc5c5866519ae4bddacc864818580dc7c48535b47d9aa810517165e  ./app/src/com/lx/office/VectorPdf.java
-899f969bfe81ff3cb83c274cbb936b8a203b8b2be26b6d5bfd1a06c2d12318f4  ./app/src/com/lx/office/WrapLogic.java
-231ca5f67ad03c240efb1c80c46dab307b340c1803fc6e3a63502cebcfd1cf41  ./app/src/com/lx/office/ZipFiles.java
-d3703d36b1ae2d5bdade232936e2c8a0c267b813e588f5cf7698cc9a81a8b77a  ./app/src/com/lx/office/bookmark/BookmarkLogic.java
-5fc363cf82516e598027cfe0f43b1ffcda985a1c45ec25f3807db60192b72c56  ./app/src/com/lx/office/core/LogLogic.java
-4f54dc3bc1633f6ccae263c2a7774effd53cb060e1ab8534dfe09cead030a5a5  ./app/src/com/lx/office/core/Strings.java
-a87d40d798b49ddcd0925ccbb6c42d37caf2bc2f61598cc0dd5740400fc63768  ./app/src/com/lx/office/gesture/PageTurnLogic.java
-09b0aecc00fa6a232394fac268c045bf6712713cd7225e2f819c7621b80226bb  ./app/src/com/lx/office/image/ImageLogic.java
-dfd2d8c9bca4547ddb2c8922eecd13dcadf955f98118e87858bfc866afee3476  ./app/src/com/lx/office/image/ImageWrapLogic.java
-672c929a835f9e3ddd8e05263c542698575735475c6701030a078cc0f3749bcd  ./app/src/com/lx/office/insert/InsertLogic.java
-f2b7e6302a5742eec2aa2c61eff1a2eacba07f26d583ef77bb577ef1556b3c3c  ./app/src/com/lx/office/note/NoteLogic.java
-ccb71f65b24bc8bc94ccaf3c70321cfc2e482e745b73db0f1e3acfb3394bff4f  ./app/src/com/lx/office/page/PageLayoutLogic.java
-8a568495ab179c484c6a14a870994065859a8e54343b8097324fa1f8381c56f6  ./app/src/com/lx/office/page/VerticalFlowLogic.java
-0ce021500b6c6ecd077c8b524b2b3caf4654214c7c8b413a51e8dbf12dedfe6b  ./app/src/com/lx/office/shape/ShapeLogic.java
-e186da4a5ffd5ff32acc6090d68c4897b3b783bc689df6851d50bc2af8250bee  ./app/src/com/lx/office/table/TableLogic.java
-07af81fa7b067cdce359cdfc4434361ec0c54a8f5f480ff36a07f6ae84080cc7  ./app/src/com/lx/office/text/FlowChainLogic.java
-5a2f579b26ca6ca3872f367e3115ad87fef6cd20bcfb38dfe5b1077a546ed29c  ./app/src/com/lx/office/text/LineEditLogic.java
-c2a10172bbc8bf26109132e06d7d2aa34abf2a7dba7dd34309b62f9f6fade057  ./app/src/com/lx/office/text/ParagraphLogic.java
-2127ed0dffc9585938ad8fd082f6ddf43f31706b0ba5c428a50a6143f92e2575  ./app/src/com/lx/office/text/SuperLogic.java
-79aa01c26189140fb1b644ad98c0117a503ef75d6863c93ccef16d5fd5578575  ./app/src/com/lx/office/text/TextLogic.java
-cbfd32044d674382e89aeebebd683ce295eb7d3c082c5108d2d6713469015dbf  ./docs/BUILD.md
-13009489f9f3da133b6f9ba3e6711ba05db736720ee597d87eb39ff5a3153a8b  ./format/FORMAT.md
-91a2b357b9e8a04bd59b9ece351350611ea6528050d5d058b16045dd1c4078fc  ./format/parser/uolx_parse.py
-b27aede932394447fa7e15a424a583b0ee59c6b17cc82f13163b9b2a4f80c330  ./format/samples/generate_samples.py
-9653a5fd4c7789af3a4f900c7f6e5118aa0cf9c5e055e86f607c760b0103a146  ./format/samples/sample.uolm
-c1471cf458ba510d75a791e5b43f0620332c6566b372fb97febaf36345517b27  ./format/samples/sample.uolt
-273d9e0e8f73bdab59ad12b41320ca0b71074ae746097b0d1b559dbb441e122c  ./format/samples/sample.uolx
-12be5b169c989afdcf9bbd23121afe85ed0fdae39cda1d00a281e6a12bae1c13  ./format/samples/sdk-demo/demo.html
-18e60a8a8a03baab52ccc413c72d63486c13901c54e3eca08549a5e29b5cd61b  ./format/samples/sdk-demo/demo.png
-fa0cf4d96006a58f9ae5bf064b332cfb90a42eae0384dcb3eadabcdd0f7a8c6a  ./format/samples/sdk-demo/demo.uolx
-45fdb9ec46f84a86721a99665cfe7922bc8847e41b6b3bddc808e9800b41bae9  ./format/samples/sdk-demo/demo.uolx-code
-a45408d3b46c4e88f2a706f4ce540000057230e2de549cd33ecbeca09488dcc3  ./format/sdk/README.md
-fe6b32f47d7b43a28095e4ab2275b7b556bcd6b232b01a32338aca62f66f1bd2  ./format/sdk/uolx_build.py
-f51692aeb50ec4bcb94533234e537473c66182e6efbcf72af25531f40d21aa27  ./format/sdk/uolx_preview.py
-e7e795ef24aa8b116a50375744931009081519d2fba6fafe1265fbafcccc660a  ./format/src/LxFormat.java
-9524b2543ee24454e657273ad1023f1bf43e1b07bf412868968c86f238ffa293  ./format/src/OfdTools.java
-48a38e22cf8d27582adb05ea23a495e7e293497bf7f483ae34a45272b98689b7  ./format/src/OfficeDual.java
-ce2710d3b573018f34833a9586d70b089e93390b90aa63b51d95fbad9f627827  ./format/src/PainterExport.java
-ee390f6a1be7373832de41da81cf7b53e6745ec2b7423aea5880a3b04da13c2d  ./format/src/TypstCore.java
+a05846da01d12153e49362c1c80527e5019198d324f6110ecd9086a39ef79fe2  220  .gitignore
+35e9f5d600f13eed07edbcbb37f8653bbde61023750e73cc806f0dacf27e694d  1310  LICENSE
+aa652cd13f796046d81f976b6323c6b4f084e9f6c12f269ea36cc038c38dcc98  4385  README.md
+2f343b71df3fb454b97155e2825c0dbb383ca8f39bd9447c1f1dc57d1b85699b  1706  app/build-lx-apk.sh
+15f546fcbf49ee34ed781aadb72bcb495656796449823773752b4827e9724d47  2248  app/decoded/AndroidManifest.xml
+ed42282211bc188baf764b26e32738791c4444c314e2a4561a0bf785c140c35b  243  app/decoded/apktool.yml
+4e09b5549edaff8a229e385306215991481b7d70f02d3ed891cfcd78f196e359  12840  app/decoded/assets/color/srgb.icc
+849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b  14712  app/decoded/assets/fonts/Noto-LICENSE.txt
+b5d5f51a1cdf7f2b01bf9b45294493e96a9dabe478135a05a6889578a8442157  146364  app/decoded/assets/fonts/lx-subset.otf
+7f31c626001eaa1051f8f8358959f40569963a5e162cfd8705e6544a4095f07f  42060  app/decoded/assets/fonts/lx-subset.ttf
+c75cace36ba7b0282f9fece956e1451cadc46446a5f7732645ff5d619e4cd9e6  2059120  app/decoded/assets/fonts/uotx-cjk.ttf
+c483fd39e67a83d4bc5b64c987dbd27cd138372df250f8e10ffcfaf1bb079422  2806  app/decoded/assets/third-party/NOTICE.txt
+97bcb2c924b7b6b542c1fe2326cc0ea22919f52a6a9cb34c769380002e49f199  117125  app/decoded/assets/uotx/design-dual.uotx
+87903da24f665bfb3ff68edfd768713aca40cade2c44dae5160fd2c43d0baa65  84769  app/decoded/assets/uotx/design-light.uotx
+da33e83c1ea37b706d7eb98542971fd43ce5c155912c685c9dcdb19775705222  18108  app/decoded/assets/uotx/fusion-head-3b.uotx
+694ba0c76a262e5dce8d5bc5f7f0b422b74cbddd271340717babb43d30eb74ee  11382  app/decoded/assets/uotx/fusion-light.uotx
+d848a6941d063280b0ee4652318798baeef89fb24094a84314ed1996c4e37b19  18474  app/decoded/assets/uotx/repaired-archive.uotx
+38636608dd8f7508a695829c6885507d5012339fb8359b54e256f32cc28cca18  588  app/decoded/assets/uotx/srgb.icc
+aa51eb8fb16346d21da79240185371a4c43be10c45a4238d690e931e581ddb42  4751  app/decoded/assets/webui/index.html
+e9ac0689e11a9efc86d1eed2b4d32436e540c851447a01268e2bb984a74e4f2c  29540  app/decoded/assets/weif/weif-logo-colour.png
+0745f087e00b0620a8c94525a5a48fa6ec9fb595f07db3e9e435658f2476163d  5115  app/decoded/res/mipmap-hdpi/ic_launcher.png
+d57962eb473575fd5b98fe97f216c2b90d9100845ac96d296fdce84bad11e443  3068  app/decoded/res/mipmap-mdpi/ic_launcher.png
+591905c14b717151fea9a93c3fe08580f8fb1a9856e14f6646ffa8123bec09f2  7223  app/decoded/res/mipmap-xhdpi/ic_launcher.png
+e02dde262b44441d0f01385aa81a34e5ee65a2a50b34408493c46c363d24404a  11861  app/decoded/res/mipmap-xxhdpi/ic_launcher.png
+7a60924b7d978d6ea34d6c275bc9e7de4f70f28957c86fb93da18331da90074d  16757  app/decoded/res/mipmap-xxxhdpi/ic_launcher.png
+c337284493bff006d90a36285d4d40ec9489529b6dd4afd4dd91cebee2a8813d  128  app/decoded/res/values/public.xml
+0b6d75073ff9fb300ade8ba35e8926e8c73de03724b7d751e5dd04a9dbf07822  1069  app/decoded/res/values/styles.xml
+9f40c132f858eb245ced612b61da439ee8a714da869f178be324cba7b62421a3  199  app/decoded/smali/com/uotx/office/Stub.smali
+db1d423ced1ceaa9c1e8cbf3a95399a2bb9b08d8fb8f6b25906dea28c589aaa6  58665  app/lx-icon-master.png
+9752e4cec35cbfecda6b700d2a58c82e025ad8227fb3a7b1da7bc32b470603a1  872  app/src/com/lx/office/AdaptiveLogic.java
+1b2b1aa19435dcff917b08b6c4f9ca531cca0192b573d4be2dd09f163032e01d  6394  app/src/com/lx/office/AnchorLogic.java
+8cc97297131676d8c26c2eceade77a730d391430b4a45a0d39e19208796dd2a9  1875  app/src/com/lx/office/BatchScript.java
+921d9e92da48547cbdbcb8b0fdd803af600fdab265af5e6324e2f32e5cf82c98  871  app/src/com/lx/office/ButtonAuditLogic.java
+1cdd1883db72b91db11338a4ecb8fbda038810a8ccc4fdd714507f9bdf8b542c  22112  app/src/com/lx/office/CodeTools.java
+75998aa312de8a91151b1d43e5348103795e4d11a083ebf80d8ac512a8300caf  3256  app/src/com/lx/office/ColorLogic.java
+5f400da357fbe5585e56aa6220be139ff61c313321c4752f75aa34a310107e36  3294  app/src/com/lx/office/CommandRegistry.java
+2dd87c8285b4f8d56294a5f8c51cce6b11f64ac5612a01f60c1799df73bf301a  11100  app/src/com/lx/office/CoreLogic.java
+d50446ed645558a3b5eab456a1878e3ed98f2aec0b5490200959b545597163cd  919  app/src/com/lx/office/DenseLogic.java
+f40870ee84369a2d0834087b0e35aecdc422f9da9b4308dd135ab6ef907ea7ae  1534  app/src/com/lx/office/DocxBridgeLogic.java
+c44339e7db9d47acd7c4cf519565b52ab48d531003e2403fd1dc610b698410ef  28140  app/src/com/lx/office/DocxTools.java
+a99587496cfe9b3dfcd0b3926f86600a3847215a127197e693bf6661a44c7549  933  app/src/com/lx/office/DraftLogic.java
+b2f63ca7b9afc35d3cd096bcc723635d39bcec5019307b58ea513f56217c11a0  917  app/src/com/lx/office/EditFlowLogic.java
+ab4daf5bd0466b49233642ffb01002071a31ad1c9aba63917ced9ba7c61bf557  5362  app/src/com/lx/office/ExportCheckLogic.java
+021708dd192a72ccc8cef7750145f4129574590711a31ed233e42bc34c142f08  821  app/src/com/lx/office/FinalCheckLogic.java
+1dbdb8967febfea68f74369b74f05156963c560c8a1aecdb6b413bffdce2dd63  4574  app/src/com/lx/office/FocusLogic.java
+aeb60a2156f13b87d01a33543dae13a2f38e7b2b8d63c22e451686e46aa9fd4c  940  app/src/com/lx/office/GestureGuardLogic.java
+b903cb4e788a2b32ff265b900261037fdbf4d5150c80d3c5e189d56808982deb  7613  app/src/com/lx/office/GestureLogic.java
+bbac314d77dde7dab52c5683313ab271694649a8838b4f681168c86d485c6e26  2350  app/src/com/lx/office/HistoryLogic.java
+9f8b366f90e92e8a55d97119a954432ab20a06096b1b71cb17eec894f06f8839  912  app/src/com/lx/office/HomeLogic.java
+bdf856175baeb0dee8f2ecbfe3fcd94e1945f2002325bfd62a8852c1d337b54b  5749  app/src/com/lx/office/HybridLayoutLogic.java
+08e471d51de4b052d32a9c63a5831cb915b53e5e2ec82cee82ec00f49e5bc5b9  877  app/src/com/lx/office/InsertGuardLogic.java
+5963afad59391162b78e25514840edb48124d1df508a984e8ef67aa1eed1824a  11016  app/src/com/lx/office/JpegEnc.java
+cd51878b29945ee81ac2c735a10d4561ee109f09487c304e9980b3d2adb53ffd  14213  app/src/com/lx/office/LxFormat.java
+b04c5f66e045d76ddf505ec425e48aacc33f91142ce976a3e662082a20aca265  601402  app/src/com/lx/office/MainActivity.java
+d37f2ea9cad371782217b4062884b0c05b7d05b64ae4745e032fda5222acee1f  10233  app/src/com/lx/office/MicbTools.java
+9827f7c37175d579575843b92653308572179134d497cc48c8e289a261ee4a62  1288  app/src/com/lx/office/ModeLogic.java
+ee9077a5942cdf9133f6ff5fff02d63220c2fa0c60031018aa49ed232ab88fb0  39806  app/src/com/lx/office/OfdTools.java
+d73f6b3c5afc87527bd98223080dc5a28a312823ab26adef9a99a626348a0616  28064  app/src/com/lx/office/OfficeDual.java
+ae0f5612f4bb098d60aa8d3ccc69aed8297583ebc1eef058d24047b2c4090d1d  1376  app/src/com/lx/office/OrientLogic.java
+ce2710d3b573018f34833a9586d70b089e93390b90aa63b51d95fbad9f627827  3484  app/src/com/lx/office/PainterExport.java
+a0bd78cff29d890d162dcb1bb0faaf155d081a16994dfbbaed90971f95a26b6b  28824  app/src/com/lx/office/PdfTextTools.java
+58725fa3f6ad83b755110468115e9405ed857fafee5de5598393c45207f91551  978  app/src/com/lx/office/PerfLogic.java
+205b362cff4fd14c917fea5d2ba32b47c83c53857b232b55e7afc57006b38219  891  app/src/com/lx/office/PinChainLogic.java
+625d17004c01989c382bdf052101bf2b7abcd924e79e28035872319ac11b9cf2  2526  app/src/com/lx/office/PinLogic.java
+b211656be8e6f419047ca64b9b2bb90573004196a49baeb4f72ddaad864095ef  1304  app/src/com/lx/office/ProtocolDesignLogic.java
+d9e2d75c9551438684b72d20b652676667c3e363d0c0e93d86bf9af3ab836d4a  876  app/src/com/lx/office/RoundTripLogic.java
+5417a1dce260acc4d52de4b4e1f017143c4250c00720b58c79d93f82de1a31ed  1144  app/src/com/lx/office/ShareProvider.java
+28b21347bfa0e2f89427ab299143cf4cdd8691220f50255e7455bbc3b2dc2092  780  app/src/com/lx/office/SimplifyLogic.java
+319d2e984ab7fc33e000643f1bf6f873f6967e690eb9de35b37848160fc92c39  9388  app/src/com/lx/office/TypstCore.java
+245b16aae155b22e158a478fdaa2d6ba5bdb787ea207bc394e0d7ea56e9c4108  7858  app/src/com/lx/office/UolsExport.java
+155cdbf845efe0cb27218c491bc29aa313329892c5cd6cc86971f4298427363d  50695  app/src/com/lx/office/UotxTools.java
+0faaf04f61c54cca1f7a1845276844f509933013f76c9919d746f9a9fd18496b  41762  app/src/com/lx/office/VectorPdf.java
+899f969bfe81ff3cb83c274cbb936b8a203b8b2be26b6d5bfd1a06c2d12318f4  6696  app/src/com/lx/office/WrapLogic.java
+e050efa2310556d3a21a77f0a7fd64da86c6f13c168024b929e9d32fe20796c3  13119  app/src/com/lx/office/ZipFiles.java
+d3703d36b1ae2d5bdade232936e2c8a0c267b813e588f5cf7698cc9a81a8b77a  3514  app/src/com/lx/office/bookmark/BookmarkLogic.java
+5fc363cf82516e598027cfe0f43b1ffcda985a1c45ec25f3807db60192b72c56  286  app/src/com/lx/office/core/LogLogic.java
+4f54dc3bc1633f6ccae263c2a7774effd53cb060e1ab8534dfe09cead030a5a5  174  app/src/com/lx/office/core/Strings.java
+a87d40d798b49ddcd0925ccbb6c42d37caf2bc2f61598cc0dd5740400fc63768  508  app/src/com/lx/office/gesture/PageTurnLogic.java
+09b0aecc00fa6a232394fac268c045bf6712713cd7225e2f819c7621b80226bb  189  app/src/com/lx/office/image/ImageLogic.java
+dfd2d8c9bca4547ddb2c8922eecd13dcadf955f98118e87858bfc866afee3476  1273  app/src/com/lx/office/image/ImageWrapLogic.java
+672c929a835f9e3ddd8e05263c542698575735475c6701030a078cc0f3749bcd  767  app/src/com/lx/office/insert/InsertLogic.java
+f2b7e6302a5742eec2aa2c61eff1a2eacba07f26d583ef77bb577ef1556b3c3c  1467  app/src/com/lx/office/note/NoteLogic.java
+ccb71f65b24bc8bc94ccaf3c70321cfc2e482e745b73db0f1e3acfb3394bff4f  493  app/src/com/lx/office/page/PageLayoutLogic.java
+8a568495ab179c484c6a14a870994065859a8e54343b8097324fa1f8381c56f6  1074  app/src/com/lx/office/page/VerticalFlowLogic.java
+0ce021500b6c6ecd077c8b524b2b3caf4654214c7c8b413a51e8dbf12dedfe6b  196  app/src/com/lx/office/shape/ShapeLogic.java
+e186da4a5ffd5ff32acc6090d68c4897b3b783bc689df6851d50bc2af8250bee  8515  app/src/com/lx/office/table/TableLogic.java
+07af81fa7b067cdce359cdfc4434361ec0c54a8f5f480ff36a07f6ae84080cc7  948  app/src/com/lx/office/text/FlowChainLogic.java
+5a2f579b26ca6ca3872f367e3115ad87fef6cd20bcfb38dfe5b1077a546ed29c  2297  app/src/com/lx/office/text/LineEditLogic.java
+c2a10172bbc8bf26109132e06d7d2aa34abf2a7dba7dd34309b62f9f6fade057  2070  app/src/com/lx/office/text/ParagraphLogic.java
+ba932a06dc874f989b770b6083736d3680d88a1ef157e8dcd07f3f0ce2acd5ba  3048  app/src/com/lx/office/text/SuperLogic.java
+79aa01c26189140fb1b644ad98c0117a503ef75d6863c93ccef16d5fd5578575  2294  app/src/com/lx/office/text/TextLogic.java
+cbfd32044d674382e89aeebebd683ce295eb7d3c082c5108d2d6713469015dbf  1576  docs/BUILD.md
+13009489f9f3da133b6f9ba3e6711ba05db736720ee597d87eb39ff5a3153a8b  4530  format/FORMAT.md
+e5cf5e0a4816bbb593cf178c1aaa2f803586ef0c9cc9d7f595804c280da08ee6  1859  format/parser/uolx_parse.py
+cb643c19e522569334ee40503d95413c0e15242e7bd1073dc0b25596a82334ed  2023  format/samples/generate_samples.py
+9653a5fd4c7789af3a4f900c7f6e5118aa0cf9c5e055e86f607c760b0103a146  1757  format/samples/sample.uolm
+c1471cf458ba510d75a791e5b43f0620332c6566b372fb97febaf36345517b27  1720  format/samples/sample.uolt
+273d9e0e8f73bdab59ad12b41320ca0b71074ae746097b0d1b559dbb441e122c  1306  format/samples/sample.uolx
+12be5b169c989afdcf9bbd23121afe85ed0fdae39cda1d00a281e6a12bae1c13  3738  format/samples/sdk-demo/demo.html
+18e60a8a8a03baab52ccc413c72d63486c13901c54e3eca08549a5e29b5cd61b  19527  format/samples/sdk-demo/demo.png
+fa0cf4d96006a58f9ae5bf064b332cfb90a42eae0384dcb3eadabcdd0f7a8c6a  2940  format/samples/sdk-demo/demo.uolx
+45fdb9ec46f84a86721a99665cfe7922bc8847e41b6b3bddc808e9800b41bae9  576  format/samples/sdk-demo/demo.uolx-code
+a45408d3b46c4e88f2a706f4ce540000057230e2de549cd33ecbeca09488dcc3  2930  format/sdk/README.md
+8cf5f3ce4fe8d2fbdc635ae331f7e5e513c653d0d5a0d68745d69135b823b366  6207  format/sdk/uolx_build.py
+09c1957966342dd2da5cfa9210792c8c3312bd5933eb67131462d6cb9d687f92  3618  format/sdk/uolx_preview.py
+cd51878b29945ee81ac2c735a10d4561ee109f09487c304e9980b3d2adb53ffd  14213  format/src/LxFormat.java
+ee9077a5942cdf9133f6ff5fff02d63220c2fa0c60031018aa49ed232ab88fb0  39806  format/src/OfdTools.java
+d73f6b3c5afc87527bd98223080dc5a28a312823ab26adef9a99a626348a0616  28064  format/src/OfficeDual.java
+ce2710d3b573018f34833a9586d70b089e93390b90aa63b51d95fbad9f627827  3484  format/src/PainterExport.java
+319d2e984ab7fc33e000643f1bf6f873f6967e690eb9de35b37848160fc92c39  9388  format/src/TypstCore.java
+245b16aae155b22e158a478fdaa2d6ba5bdb787ea207bc394e0d7ea56e9c4108  7858  format/src/UolsExport.java
+80ab40e8a51cf5bd321f98664fa2c4d100a1cb25a4c36105c7de13fa14ad040f  3179  kernel/README.md
+91c510d968706b85dadbb455b3de58b87c8153b8df7ad93e4feba68ee4cf2b91  15903  kernel/lx_kernel.py
+5e143b36aa95eecfcf25fe03ca389aaeb7b604b75a2876a03d1e3c330221cb3e  1652  kernel/samples/demo.html
+3838d0e90e87c7fad4d0264a6c125d5fbf7e9fedec22408f8a641ab6631bc7de  2650  kernel/samples/demo.json
+d9e11789e4182d518bb170373e90595be483c6437cd57732be575d6de94ac6e9  1323  kernel/samples/demo.svg
+1edd71dbe11827011f986c9b66fb7c43d49b99b15bf5927ff0b2a88001bfb5a4  1334  kernel/samples/demo_kernel.py
+1b0bfbb15eb7803c2070287122cb7b8f797c81f71fd85c760fc688864432dbe8  925  uols-branch/README.md
+f2223eb4e9645f158bc12fb3825cbbca7bf0e37ac5664ca52f16ddbfc77954dd  3941  uols-branch/docs/FORMAT-UOLS.md
+80ab40e8a51cf5bd321f98664fa2c4d100a1cb25a4c36105c7de13fa14ad040f  3179  uols-branch/kernel/README.md
+91c510d968706b85dadbb455b3de58b87c8153b8df7ad93e4feba68ee4cf2b91  15903  uols-branch/kernel/lx_kernel.py
+5e143b36aa95eecfcf25fe03ca389aaeb7b604b75a2876a03d1e3c330221cb3e  1652  uols-branch/kernel/samples/demo.html
+3838d0e90e87c7fad4d0264a6c125d5fbf7e9fedec22408f8a641ab6631bc7de  2650  uols-branch/kernel/samples/demo.json
+d9e11789e4182d518bb170373e90595be483c6437cd57732be575d6de94ac6e9  1323  uols-branch/kernel/samples/demo.svg
+1edd71dbe11827011f986c9b66fb7c43d49b99b15bf5927ff0b2a88001bfb5a4  1334  uols-branch/kernel/samples/demo_kernel.py
+c2b1d8142b33c16337a40064e75368fe1269217a72c67c22fdb63b8acafd3257  139  uols-branch/samples/batch.uolmacro
+e550876f073b712742a824620bf87ad9f894ede5290a6387522586aa674dfd52  1499  uols-branch/samples/demo.html
+2ac5cff14fe17e53ee3d4b158f640f08424407cb4e7af6e543663f188daec221  7224  uols-branch/samples/demo.png
+b452ece13d8dc35c2fd69230e2b47f2085229051931da95494ee3a89dd221766  3844  uols-branch/samples/demo.uols
+16560faaaebf1b403877b055a3658c99d8f1584efa96440cb1944130e79c8db3  306  uols-branch/samples/demo.uols-code
+d1a30feb58d450aac2c43723e5b1b46157460cfc6a9fbada3325ecff63f8b7f6  33  uols-branch/samples/readme.txt
+c7f6ddf3d073cec846ab354dc2a46a250050bb0b472a41ac647be03dc323c897  10461  uols-branch/sdk/uols.py

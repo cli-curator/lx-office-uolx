@@ -317,7 +317,7 @@ final class OfdTools {
             double widthMm=b.w/100.0;
             List<String> lines=wrapMm(b.text,widthMm,drawSize,font);
             double lineH=drawSize*1.35*lineMul(b);
-            int align=b.style&448;
+            int align=sup?0:(b.style&448); // LX4.0 整段上标左上锚定
             for(int i=0;i<lines.size();i++){String line=lines.get(i);
                 double lw=textWidthMm(line,drawSize,font);
                 double x=0,extra=0;
@@ -349,7 +349,7 @@ final class OfdTools {
                 for(int i=0;i<lines.size();i++){String line=lines.get(i);
                     if(line.length()==0)continue;
                     double lw=Math.min(widthMm,textWidthMm(line,drawSize,font));
-                    double x=0; int align2=b.style&448;
+                    double x=0; int align2=sup?0:(b.style&448);
                     if(align2==64)x=Math.max(0,(widthMm-lw)/2);
                     else if(align2==128)x=Math.max(0,widthMm-lw);
                     else if(align2==256||align2==192)lw=widthMm;

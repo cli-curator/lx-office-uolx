@@ -433,7 +433,7 @@ final class VectorPdf {
                     if(baseline< y-lineH)break; // 7.0 多一行整行画完,不半截
                     if(line.length()>0){
                         double lw=lineWidth(line,font,fontPt), lx=x;
-                        int am=b.style&448; // LX2.5 对齐五种导出一致
+                        int am=sup?0:(b.style&448); // LX4.0 整段上标左上锚定 // LX2.5 对齐五种导出一致
                         if(am==64)lx=x+Math.max(0,(w-lw)/2);
                         else if(am==128)lx=x+Math.max(0,w-lw);
                         boolean spread=(am==256)||(am==192&&baseline-lineH>=y-lineH&&line!=lines.get(lines.size()-1));

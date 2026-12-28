@@ -9,27 +9,28 @@ import java.util.zip.*;
  *  双层魔数：PDF 魔数在前 + 新家族魔数信标，载荷 ZIP 压缩，内置 .sha256。 */
 public final class LxFormat {
   public static final String NS = "xmlns:uol=\"http://uol.org\" 命名空间隔离";
-  /** 序列编号中央表（11 开头办公绘画系，用户定版）：关于/代码视图/导出说明统一指向这里。 */
-  public static String serial(String ext){
-    if(".uolm".equals(ext)) return "11032-8";
-    if(".uolt".equals(ext)) return "11036-4";
-    return "11031-7";
-  }
+  /** 中央表 x3（统一指向）：后缀/编号/信标/MIME/字体/颜色/能力，只登记一处。
+   *  Central table x3: ext/serial/tag/mime/font/colors/capability, one place only. */
+  public static final String[][] ROWS={
+    {".uolx","11031-7","UOLX","application/vnd.uol.document+oxps",".otf","RGB/ARGB","无宏无附件"},
+    {".uolm","11032-8","UOLM","application/vnd.uol.macro-enabled+oxps",".ttf","RGB/ARGB+sRGB","只支持宏不支持附件"},
+    {".uolt","11036-4","UOLT","application/vnd.uol.template+oxps",".otf","RGB/ARGB+sRGB","只支持附件不支持宏"}};
+  public static String[] row(String ext){
+    for(String[] r:ROWS) if(r[0].equals(ext)) return r; return ROWS[0]; }
+  public static String serial(String ext){ return row(ext)[1]; }
   public static String serialLabel(String ext){
-    return ext+" 序列编号 "+serial(ext)+"（11 开头）· 定位办公绘画格式";
-  }
-  public static String mime(String ext){
-    if(".uolm".equals(ext)) return "application/vnd.uol.macro-enabled+oxps";
-    if(".uolt".equals(ext)) return "application/vnd.uol.template+oxps";
-    return "application/vnd.uol.document+oxps";
-  }
-  public static String fontExt(String ext){ return ".uolm".equals(ext) ? ".ttf" : ".otf"; }
-  public static String colorSpaces(String ext){
-    return ".uolx".equals(ext) ? "RGB/ARGB" : "RGB/ARGB+sRGB";
-  }
+    return ext+" 序列编号 "+serial(ext)+"（11 开头）· 定位办公绘画格式"; }
+  public static String mime(String ext){ return row(ext)[3]; }
+  public static String fontExt(String ext){ return row(ext)[4]; }
+  public static String colorSpaces(String ext){ return row(ext)[5]; }
+  public static String capability(String ext){ return row(ext)[6]; }
+  public static boolean allowsMacro(String ext){ return ".uolm".equals(ext); }
+  public static boolean allowsAttach(String ext){ return ".uolt".equals(ext); }
+  public static String exportLabel(String ext){
+    return "编号 "+serial(ext)+" · 办公绘画格式 · "+capability(ext)
+      +" · 字体 "+fontExt(ext)+" · "+colorSpaces(ext); }
   public static byte[] beacon(String ext){
-    String tag = ".uolm".equals(ext)?"UOLM":(".uolt".equals(ext)?"UOLT":"UOLX");
-    return ("\n%"+tag+"-LX1.5-WEIF-OXPS "+mime(ext)+" "+colorSpaces(ext)+" "+serial(ext)+"\n").getBytes(StandardCharsets.US_ASCII);
+    return ("\n%"+row(ext)[2]+"-LX1.5-WEIF-OXPS "+mime(ext)+" "+colorSpaces(ext)+" "+serial(ext)+"\n").getBytes(StandardCharsets.US_ASCII);
   }
   /** 强校验后缀与内容一致：uolx 发现宏/附件部件直接拒绝，防改名绕过。 */
   public static String validate(String ext, Collection<String> entries){
@@ -75,8 +76,8 @@ public final class LxFormat {
       ("深度子集字体 ZIP压缩 源轮廓不强转 "+fontExt(ext)+"\n").getBytes(StandardCharsets.UTF_8));
     if(!".uolx".equals(ext)&&iccBytes!=null&&iccBytes.length>0)
       parts.put("color/srgb.icc",iccBytes);
-    if(".uolm".equals(ext)) parts.put("macro/batch.uolmacro",(macro==null?"":macro).getBytes(StandardCharsets.UTF_8));
-    if(".uolt".equals(ext)&&attachName!=null&&attachName.length()>0)
+    if(allowsMacro(ext)) parts.put("macro/batch.uolmacro",(macro==null?"":macro).getBytes(StandardCharsets.UTF_8));
+    if(allowsAttach(ext)&&attachName!=null&&attachName.length()>0)
       parts.put("attach/"+attachName,attachBytes!=null&&attachBytes.length>0?attachBytes:
         "附件仅.uolt申报".getBytes(StandardCharsets.UTF_8));
     if(extraParts!=null)for(Map.Entry<String,byte[]> e:extraParts.entrySet())
