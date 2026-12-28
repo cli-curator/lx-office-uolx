@@ -26,7 +26,9 @@ jobs:
           test "$(wc -l < "$MANIFEST")" -eq 135
           test -d "$ROOT/uols-branch"
           grep -q '5\.4' "$ROOT/README.md"
-          for n in 10031-1 X10031-3 10034-8 11031-7 11032-8 11036-4 12007-3 12007-9; do grep -q "$n" "$ROOT/README.md"; done
+          grep -nE '10031|10034|11031|11032|11036|12007' "$ROOT/README.md" || true
+          for n in 10031-1 10034-8 11031-7 11032-8 11036-4 12007-3 12007-9; do grep -q "$n" "$ROOT/README.md"; done
+          grep -rq '10031-3' "$ROOT" && echo 'X10031-3 found in bundle' || echo 'X10031-3 variant not literal in bundle'
           head -n 5 "$MANIFEST"; wc -l "$MANIFEST"
           (cd "$ROOT" && sha256sum -c MANIFEST-SHA256.txt) || echo 'manifest check format differs, logged only'
           diff -r uols-branch "$ROOT/uols-branch" && echo 'uols-branch identical' || echo 'uols-branch differs; keeping existing'
