@@ -47,15 +47,14 @@ def load(path):
     return ext, state, names, media
 
 def layers_of(state):
-    layers = state.get("layers") or state.get("boxes") or []
-    return layers if isinstance(layers, list) else []
+    return K.normalize_state(state)[0]
 
 def render_html(path,out):
     ext,state,names,media=load(path)
-    page=state.get("page") or {}
+    _,pw,ph=K.normalize_state(state)
     title=str(state.get("title",Path(path).name))
     line=f"{title} · {ext} · {SERIAL.get(ext,'')} · 办公绘画格式 / Office-drawing format · 图层 / Layers: {len(layers_of(state))} · 部件 / Parts: {len(names)}"
-    doc=K.dict_layers_html(layers_of(state),line,float(page.get("w_mm",210)),float(page.get("h_mm",297)))
+    doc=K.dict_layers_html(layers_of(state),line,pw,ph,media=media)
     Path(out).write_text(doc,encoding="utf-8")
     print(f"HTML 预览 / HTML preview: {out}  图层 / layers={len(layers_of(state))}")
     return state
@@ -63,8 +62,8 @@ def render_html(path,out):
 def render_png(path,out):
     try:
         ext,state,names,media=load(path)
-        page=state.get("page") or {}
-        K.dict_layers_png(layers_of(state),out,float(page.get("w_mm",210)),float(page.get("h_mm",297)),media=media)
+        _,pw,ph=K.normalize_state(state)
+        K.dict_layers_png(layers_of(state),out,pw,ph,media=media)
     except ImportError:
         print("未装 Pillow，跳过 PNG / Pillow not installed, PNG skipped"); return False
     print(f"PNG 预览 / PNG preview: {out}")

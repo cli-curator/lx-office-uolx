@@ -19,7 +19,7 @@ import java.util.*;
 import java.util.zip.*;
 import java.util.concurrent.*;
 
-/** LX Office 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签小圆点丝带不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
+/** LX Office 4.7 批量选择删除移除文件+图片全格式预览(SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF真渲染,HEIC/AVIF系统解码,解不了明示)+.uolt附件挂载(附件选择导出/重开主副文件选择/附件列表打开提取);批量选择(首页多选模式全选反选/批量移除进移除站可恢复/批量彻底删除二次确认不可恢复/外部原文件样本不动);上一版 4.6 DOCX导出锚定保留画作+导入白名单(未知格式明确拒绝不假装打开/支持清单明示)+.uols导入;上一版 4.5 画笔顺畅平滑+移除站(移除不是删除:图层/页/文件进移除站可恢复,站内才彻底删除);历史采样点去抖/保角弧长加权平滑/中点二次贝塞尔,直线不凹凸曲扭不吃细节);上一版 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签小圆点丝带不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
  * 7.9: 表格网格线(外框+行线+列线,页内面板调开关/粗细/颜色/表头底色,
  *  随 IR/PDF矢量/XML 走,旧组表格默认补网格)+解锁模式/重置模式(三层锁一键解,
  *  封存只读密码不可绕过,常驻入口+锁定状态明示)
@@ -56,7 +56,7 @@ import java.util.concurrent.*;
  *  6.4: 导出位置可选定(SAF 系统保存框选文件夹,记住上次位置;
  *  最近文件长按可导出到所选位置,取消/成功都明示)。
  *  6.3: 导出文件名可改(所有导出先弹改名,后缀固定)。
- *  6.2: 全部文件按内容魔数识别分流(标题无后缀/陌生后缀 等不再误判暂无预览)。
+ *  6.2: 全部文件按内容魔数识别分流(标题无后缀/.SynPA 等不再误判暂无预览)。
  *  6.1: 补 WPS 插入/页面功能(扫描文本/图标/形状/分页符/页眉页脚/脚注/超链接/书签/附件/签名/日期/页边距/方向/纸张/分栏/背景)。
  *  6.0: 整包 ZIP 全部文件导入(代码/文本/图片/文档/压缩包全进最近,代码等宽预览)。
  *  5.9: 360°平移惯性顺滑(OverScroller+橡皮筋回弹)+协议按钮预览修复(弹窗叠弹窗挡预览)。
@@ -86,6 +86,9 @@ public class MainActivity extends Activity {
     static int renderPpi(float rsx){ return Math.round(rsx*2540f); }
     static float clampZoom(float z){ return CoreLogic.clampZoom(z); }
     String homeFilter="recent", query="";
+    // LX4.7 批量选择:首页多选模式,选中集按 名字+路径 记,筛选/搜索只影响可见范围
+    boolean batchMode=false; final LinkedHashSet<String> batchSel=new LinkedHashSet<String>();
+    LinearLayout batchBar; TextView batchCount;
     TextView status, titleBar, wordCount, clockLabel; long openAt=0; Object clockDoc=null; Runnable clockTask=null; EditView view;
     LinearLayout root, homePane, editPane, recentList, ribbon, tabRow, sideBar, homeDash;
     WebView webRibbon; // 8.1 WebView 界面层(assets/webui),每按钮独立组件只发命令
@@ -193,7 +196,10 @@ public class MainActivity extends Activity {
         Bitmap hit=imgCache.get(key); if(hit!=null&&!hit.isRecycled())return hit;
         BitmapFactory.Options o=new BitmapFactory.Options(); o.inJustDecodeBounds=true;
         try{ BitmapFactory.decodeByteArray(data,0,data.length,o); }catch(OutOfMemoryError e){ trimBitmapCaches(); return null; }
-        if(o.outWidth<=0||o.outHeight<=0)return null;
+        if(o.outWidth<=0||o.outHeight<=0){ // LX4.7 SVG/TIFF 等系统解不了的走自研解码
+            ImageCodecs.Result cr=ImageCodecs.decode(ref,data,Math.max(256,bucket));
+            if(cr.bmp!=null){ imgCache.put(key,cr.bmp); return cr.bmp; }
+            return null; }
         int capW=Math.min(4096,Math.max(64,wantW));
         int sample=1; while(sample<64&&o.outWidth/(sample*2)>=capW)sample*=2;
         while(sample<64&&(long)(o.outWidth/sample)*(o.outHeight/sample)>MAX_IMAGE_PIXELS
@@ -536,11 +542,12 @@ public class MainActivity extends Activity {
     void recentEntryMenu(final String[] e){
         final String loc=e.length>3?e[3]:"";
         dlg(e[0])
-            .setItems(new String[]{"导出到…（选位置）","分享到 Drive / 其他应用","删除文件 / 移除记录"},
+            .setItems(new String[]{"导出到…（选位置）","分享到 Drive / 其他应用","移除到移除站","批量选择"},
             new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int w){
                 if(w==0)exportRecentEntry(e);
                 else if(w==1)shareRecentEntry(e);
-                else confirmDeleteRecent(e); }})
+                else if(w==2)confirmRemoveRecent(e);
+                else enterBatch(e); }})
             .setNegativeButton("取消",null).show(); }
     String recentExportDefaultName(String[] e){
         String loc=e.length>3?e[3]:"";
@@ -682,8 +689,9 @@ public class MainActivity extends Activity {
         sideBar.addView(sideItem("◷","最近","recent"));
         sideBar.addView(sideItem("☆","星标","star"));
         sideBar.addView(sideItem("▤","样本","sample"));
+        sideBar.addView(sideItem("♻","移除站","recycle"));
         View sp=new View(this); sideBar.addView(sp,new LinearLayout.LayoutParams(-1,0,1));
-        TextView about=label("版本号 4.4",14,DARK,false);
+        TextView about=label("版本号 4.7",14,DARK,false);
         about.setPadding(dp(10),dp(10),dp(10),dp(10));
         about.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ showAbout(); }});
         sideBar.addView(about);
@@ -722,12 +730,35 @@ public class MainActivity extends Activity {
         Button mb=plainBtn("导入.micb",Color.WHITE,DARK,rMicbImport());
         LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(-2,-2); mlp.setMargins(dp(8),0,0,0);
         top.addView(mb,mlp);
+        Button bb=plainBtn("批量选择",Color.WHITE,DARK,new Runnable(){public void run(){
+            if(batchMode)exitBatch(); else enterBatch(null); }});
+        LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(-2,-2); blp.setMargins(dp(8),0,0,0);
+        top.addView(bb,blp);
         right.addView(top);
         TextView h=label("最近",20,DARK,true); h.setPadding(0,dp(16),0,dp(2)); right.addView(h);
         LinearLayout cols=new LinearLayout(this); cols.setPadding(0,dp(6),0,dp(6));
         cols.addView(label("本周",12,MID,false),new LinearLayout.LayoutParams(0,-2,1));
         cols.addView(label("最近修改",12,MID,false));
         right.addView(cols); right.addView(divider());
+        // LX4.7 批量选择操作条:多选模式才显示,全选/反选只作用当前可见(筛选+搜索后)
+        batchBar=new LinearLayout(this); batchBar.setGravity(Gravity.CENTER_VERTICAL);
+        batchBar.setPadding(0,dp(8),0,dp(8)); batchBar.setVisibility(View.GONE);
+        batchCount=label("已选 0 个",13,DARK,true);
+        batchBar.addView(batchCount,new LinearLayout.LayoutParams(0,-2,1));
+        batchBar.addView(plainBtn("全选",Color.WHITE,DARK,new Runnable(){public void run(){
+            for(String[] e:visibleRecent())batchSel.add(batchKey(e));
+            refreshRecent(); msg("全选完成：当前可见 "+batchSel.size()+" 个文件"); }}));
+        batchBar.addView(plainBtn("反选",Color.WHITE,DARK,new Runnable(){public void run(){
+            for(String[] e:visibleRecent()){ String k=batchKey(e);
+                if(batchSel.contains(k))batchSel.remove(k); else batchSel.add(k); }
+            refreshRecent(); msg("已反选，当前已选 "+batchSel.size()+" 个文件"); }}));
+        batchBar.addView(plainBtn("批量移除",ACCENT,Color.WHITE,new Runnable(){public void run(){
+            confirmBatchRemove(); }}));
+        batchBar.addView(plainBtn("批量彻底删除",0xFFB3261E,Color.WHITE,new Runnable(){public void run(){
+            confirmBatchPermanentDelete(); }}));
+        batchBar.addView(plainBtn("完成",Color.WHITE,DARK,new Runnable(){public void run(){
+            exitBatch(); }}));
+        right.addView(batchBar);
         ScrollView sv=new ScrollView(this); recentList=new LinearLayout(this);
         recentList.setOrientation(LinearLayout.VERTICAL); sv.addView(recentList);
         right.addView(sv,new LinearLayout.LayoutParams(-1,0,1));
@@ -746,6 +777,7 @@ public class MainActivity extends Activity {
         r.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
             if(key.equals("local")){ rOpen().run(); return; }
             if(key.equals("sample")){ rSamplePage().run(); return; }
+            if(key.equals("recycle")){ showRemovalStation(); return; }
             if(key.equals("protocol")){ showProtocol(); return; }
             homeFilter=key; rebuildSide(); refreshRecent(); }});
         return r; }
@@ -760,7 +792,7 @@ public class MainActivity extends Activity {
                 iv.setContentDescription("LX Office");
                 lay.addView(iv,new LinearLayout.LayoutParams(dp(240),-2)); }
         }catch(Throwable e){}
-        TextView t=label("LX Office 4.4 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
+        TextView t=label("LX Office 4.7 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
         t.setPadding(0,dp(12),0,dp(4)); lay.addView(t);
         String lastB=lastBranchPref();
         TextView s=label("LX Office · 锚点图层办公\n"
@@ -777,6 +809,11 @@ public class MainActivity extends Activity {
             +"4.0 上标贴文字左上角：数字标记、文字上标、整段上标一致左上锚定，不压字。\n"
             +"3.9 导出分支格式标注：弹窗与导出列表明示后缀、编号与能力，兄弟格式同样标注；调整面板紧凑覆盖不挤页面，页面保持可见位置。\n"
             +"3.8 表格导出 MD 真表格：表头、分隔行、竖线转义，代码视图可粘贴 MD 表格往返。\n"
+            +"4.7 图片全格式预览：PNG/JPG/WEBP/GIF/BMP/HEIC/HEIF/AVIF 系统解码，SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF 自研真渲染，WMF/JPEG2000/JXL 等解不了明示不假装。.uolt 附件挂载：导出 .uolt 可选附件文件挂进文件，重开先选打开主文件还是副文件，附件列表可打开可提取。\n"
+            +"4.7 批量选择：首页点「批量选择」或长按文件进入多选，可全选、反选；批量移除进移除站可恢复，批量彻底删除二次确认、不可恢复。\n"
+            +"4.6 DOCX 导出：能导入就能导出，文字锚定文本框、表格浮动真表格、图片与画笔笔画锚定图片原图保留，导出 DOCX 仍是 DOCX，画作还在；导出 PDF 同样保留画作（笔画图片层入 PDF 套）。导入白名单：未知格式明确拒绝不假装打开，支持清单在导入时明示；.uols 也能导入重开，宏绝不自动执行。\n"
+            +"4.5 移除站：移除不是删除，图层、页、文件移除后进移除站，可恢复，站内才彻底删除。\n"
+            +"4.5 画笔顺畅平滑：历史采样点去抖，保角弧长加权平滑，中点二次贝塞尔插值，直线不凹凸曲扭，尖角细节保留。\n"
             +"4.4 保存按钮合并：顶栏唯一「保存并退出」，保存当前页面、退出该页面；开始页签不再重复保存。\n"
             +"4.3 添加表格防重叠：自动找空位，满页开新页，单页最多 6 张、全文档最多 60 张，连续点不堆叠。\n"
             +"4.2 误触表格大范围修复：文字命中优先于表格，表格只边框拖柄选中整组，单元格文字直达编辑。\n"
@@ -819,8 +856,8 @@ public class MainActivity extends Activity {
                         .putBoolean("noticeSeen",true).apply(); }})
             .setCancelable(!first).show(); }
     void rebuildSide(){ // refresh selected pill (first four items only; About sits below the spacer)
-        for(int i=1;i<=4;i++){ View c=sideBar.getChildAt(i);
-            if(c instanceof LinearLayout){ String[] keys={"recent","star","sample","protocol"};
+        for(int i=1;i<=3;i++){ View c=sideBar.getChildAt(i);
+            if(c instanceof LinearLayout){ String[] keys={"recent","star","sample"};
                 boolean on=keys[i-1].equals(homeFilter);
                 c.setBackground(flat(on?SEL_BG:0xFFF7F7F7,0,6)); } } }
     // recent entries: name|millis|star
@@ -851,53 +888,292 @@ public class MainActivity extends Activity {
         try{ String base=new File(getFilesDir(),"docs").getCanonicalPath();
             return new File(loc).getCanonicalPath().startsWith(base+File.separator);
         }catch(Throwable e){ return false; } }
-    void deleteRecentEntry(String[] e,boolean deleteFile){
+    // LX4.5 移除站/回收站:移除不是删除。图层/页/文件进站持久保存,可恢复;
+    // 只有在移除站内点「彻底删除」才真删。站存应用私有目录,不进文档导出。
+    static final class RemovalEntry{ File file; String type="",name="",docTitle="",origLoc="",star="0";
+        int pageIdx=0,pageW=21000,pageH=29700,insertIdx=-1; long time=0;
+        java.util.List<OfficeDual.Box> boxes=new ArrayList<OfficeDual.Box>();
+        java.util.Map<String,byte[]> media=new java.util.LinkedHashMap<String,byte[]>();
+        byte[] payload=null; }
+    File removalDir(){ File d=new File(getFilesDir(),"removal-station"); d.mkdirs(); return d; }
+    byte[] removalBoxesBlob(java.util.List<OfficeDual.Box> boxes) throws Exception{
+        ByteArrayOutputStream bos=new ByteArrayOutputStream();
+        DataOutputStream o=new DataOutputStream(bos);
+        o.writeInt(boxes==null?0:boxes.size());
+        if(boxes!=null)for(OfficeDual.Box b:boxes){
+            o.writeInt(b.x);o.writeInt(b.y);o.writeInt(b.w);o.writeInt(b.h);
+            o.writeInt(b.kind);o.writeInt(b.style);o.writeInt(b.font);
+            o.writeUTF(b.text==null?"":b.text);o.writeUTF(b.ref==null?"":b.ref); }
+        o.flush(); return bos.toByteArray(); }
+    byte[] removalMediaBlob(java.util.List<OfficeDual.Box> boxes) throws Exception{
+        java.util.Map<String,byte[]> keep=new java.util.LinkedHashMap<String,byte[]>();
+        if(boxes!=null&&doc!=null)for(OfficeDual.Box b:boxes){
+            String key=OfficeDual.refBase(b);
+            byte[] d=doc.media.get(key);
+            if(d==null)d=CoreLogic.mediaBytes(doc.media,b.ref);
+            if(d!=null&&key.length()>0)keep.put(key,d); }
+        ByteArrayOutputStream bos=new ByteArrayOutputStream();
+        DataOutputStream o=new DataOutputStream(bos); o.writeInt(keep.size());
+        for(java.util.Map.Entry<String,byte[]> e:keep.entrySet()){
+            o.writeUTF(e.getKey()); o.writeInt(e.getValue().length); o.write(e.getValue()); }
+        o.flush(); return bos.toByteArray(); }
+    boolean writeRemoval(String type,String name,int pgIdx,int pgW,int pgH,int insertIdx,
+            java.util.List<OfficeDual.Box> boxes,byte[] payload,String origLoc,String star){
+        try{ byte[] bb=removalBoxesBlob(boxes), mb=removalMediaBlob(boxes);
+            File f=new File(removalDir(),System.currentTimeMillis()+"-"
+                +Math.abs((name+type).hashCode())+"-"+(int)(Math.random()*100000)+".lxremove");
+            DataOutputStream o=new DataOutputStream(new FileOutputStream(f));
+            o.writeUTF("LXREMOVE1"); o.writeUTF(type); o.writeUTF(name==null?"未命名":name);
+            o.writeUTF(doc==null?"":doc.title); o.writeInt(pgIdx); o.writeInt(pgW); o.writeInt(pgH);
+            o.writeInt(insertIdx); o.writeLong(System.currentTimeMillis());
+            o.writeUTF(origLoc==null?"":origLoc); o.writeUTF(star==null?"0":star);
+            o.writeInt(bb.length); o.write(bb); o.writeInt(mb.length); o.write(mb);
+            o.writeInt(payload==null?-1:payload.length);
+            if(payload!=null)o.write(payload);
+            o.close(); return true;
+        }catch(Throwable e){ msg("进移除站失败，已取消移除："+CoreLogic.errText(e)); return false; } }
+    RemovalEntry readRemoval(File f,boolean full){
+        try{ DataInputStream in=new DataInputStream(new FileInputStream(f));
+            if(!"LXREMOVE1".equals(in.readUTF())){ in.close(); return null; }
+            RemovalEntry e=new RemovalEntry(); e.file=f; e.type=in.readUTF(); e.name=in.readUTF();
+            e.docTitle=in.readUTF(); e.pageIdx=in.readInt(); e.pageW=in.readInt(); e.pageH=in.readInt();
+            e.insertIdx=in.readInt(); e.time=in.readLong(); e.origLoc=in.readUTF(); e.star=in.readUTF();
+            int bl=in.readInt(); byte[] bb=new byte[bl]; in.readFully(bb);
+            int ml=in.readInt(); byte[] mb=new byte[ml]; in.readFully(mb);
+            int pl=in.readInt();
+            if(full&&pl>=0){ e.payload=new byte[pl]; in.readFully(e.payload); }
+            in.close();
+            if(full){ DataInputStream bo=new DataInputStream(new ByteArrayInputStream(bb));
+                int nb=bo.readInt();
+                for(int i=0;i<nb;i++){ OfficeDual.Box b=new OfficeDual.Box();
+                    b.x=bo.readInt();b.y=bo.readInt();b.w=bo.readInt();b.h=bo.readInt();
+                    b.kind=bo.readInt();b.style=bo.readInt();b.font=bo.readInt();
+                    b.text=bo.readUTF();b.ref=bo.readUTF(); e.boxes.add(b); }
+                DataInputStream mo=new DataInputStream(new ByteArrayInputStream(mb));
+                int nm=mo.readInt();
+                for(int i=0;i<nm;i++){ String k=mo.readUTF(); int len=mo.readInt();
+                    byte[] d=new byte[len]; mo.readFully(d); e.media.put(k,d); } }
+            return e;
+        }catch(Throwable ex){ return null; } }
+    java.util.List<RemovalEntry> removalEntries(){
+        java.util.List<RemovalEntry> out=new ArrayList<RemovalEntry>();
+        File[] fs=removalDir().listFiles();
+        if(fs!=null)for(File f:fs)if(f.getName().endsWith(".lxremove")){
+            RemovalEntry e=readRemoval(f,false); if(e!=null)out.add(e); }
+        java.util.Collections.sort(out,new java.util.Comparator<RemovalEntry>(){
+            public int compare(RemovalEntry a,RemovalEntry b){
+                return a.time<b.time?1:(a.time>b.time?-1:0); } });
+        return out; }
+    boolean removeBoxesToStation(OfficeDual.Page pg,java.util.List<OfficeDual.Box> entry,String name){
+        if(pg==null||entry==null||entry.isEmpty())return false;
+        int at=pg.boxes.indexOf(entry.get(0));
+        if(!writeRemoval("layer",name,pageIdx,pg.w,pg.h,at,entry,null,"","0"))return false;
+        pg.boxes.removeAll(entry); sel=-1; moveModeBox=-1; hideLongMenu();
+        if(expandedBox!=null&&entry.contains(expandedBox))expandedBox=null;
+        lineCache.clear(); cachedChars=-1; docVersion++; refresh();
+        msg("已移除到移除站："+name+"（移除不是删除，可在移除站恢复）");
+        return true; }
+    void showRemovalStation(){
+        final java.util.List<RemovalEntry> list=removalEntries();
+        LinearLayout lay=new LinearLayout(this); lay.setOrientation(LinearLayout.VERTICAL);
+        lay.setPadding(dp(14),dp(8),dp(14),dp(8));
+        lay.addView(label(list.isEmpty()?"移除站是空的。移除的图层、页、文件会先到这里，可恢复。"
+            :"移除不是删除：点「恢复」放回原处；只有「彻底删除」才真删，不可恢复。",12,MID,false));
+        for(final RemovalEntry e:list){
+            LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0,dp(8),0,dp(8));
+            String kind="layer".equals(e.type)?"图层":"page".equals(e.type)?"页":"文件";
+            String when=new SimpleDateFormat("MM-dd HH:mm",Locale.CHINA).format(new Date(e.time));
+            TextView t=label(kind+" · "+e.name+"\n"+when
+                +(e.docTitle.length()>0?" · "+e.docTitle:""),13,DARK,false);
+            row.addView(t,new LinearLayout.LayoutParams(0,-2,1));
+            row.addView(smallLayerBtn("恢复",new Runnable(){public void run(){
+                restoreRemoval(e); }}));
+            row.addView(smallLayerBtn("彻底删除",new Runnable(){public void run(){
+                confirmPermanentDeleteRemoval(e); }}));
+            lay.addView(row); lay.addView(divider()); }
+        ScrollView sv=new ScrollView(this); sv.addView(lay);
+        AlertDialog.Builder b=dlg("移除站 / 回收站").setView(sv)
+            .setNegativeButton("关闭",null);
+        if(!list.isEmpty())b.setNeutralButton("清空移除站",new DialogInterface.OnClickListener(){
+            public void onClick(DialogInterface d,int w){ confirmClearRemovalStation(); }});
+        b.show(); }
+    void confirmPermanentDeleteRemoval(final RemovalEntry e){
+        dlg("彻底删除").setMessage("彻底删除「"+e.name+"」吗？\n\n这一步才是真删除，删了不能恢复。")
+            .setPositiveButton("彻底删除",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    if(e.file!=null)e.file.delete();
+                    msg("已彻底删除："+e.name); showRemovalStation(); }})
+            .setNegativeButton("取消",null).show(); }
+    void confirmClearRemovalStation(){
+        dlg("清空移除站").setMessage("清空移除站全部内容吗？\n\n清空是彻底删除，全部不能恢复。")
+            .setPositiveButton("清空彻底删除",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    for(RemovalEntry e:removalEntries())if(e.file!=null)e.file.delete();
+                    msg("移除站已清空"); showRemovalStation(); }})
+            .setNegativeButton("取消",null).show(); }
+    void restoreRemoval(RemovalEntry head){
+        RemovalEntry e=readRemoval(head.file,true);
+        if(e==null){ msg("移除站条目读不出来，未恢复"); return; }
+        try{
+            if("layer".equals(e.type)||"page".equals(e.type)){
+                if(doc==null||doc.pages.isEmpty()){ msg("先打开一个文档，再恢复图层/页"); return; }
+                if(doc.readOnly){ msg("封存只读：先解锁文档再恢复"); return; }
+                pushUndo(); doc.media.putAll(e.media); curMedia=doc.media;
+                if("page".equals(e.type)){ OfficeDual.Page pg=new OfficeDual.Page();
+                    pg.w=e.pageW; pg.h=e.pageH; pg.boxes.addAll(e.boxes);
+                    int at=CoreLogic.clampI(e.pageIdx,0,doc.pages.size());
+                    doc.pages.add(at,pg); pageIdx=at; }
+                else { int at=CoreLogic.clampI(e.pageIdx,0,doc.pages.size()-1);
+                    OfficeDual.Page pg=doc.pages.get(at); pageIdx=at;
+                    int ins=e.insertIdx<0?pg.boxes.size()
+                        :CoreLogic.clampI(e.insertIdx,0,pg.boxes.size());
+                    pg.boxes.addAll(ins,e.boxes); }
+                sel=-1; lineCache.clear(); cachedChars=-1; docVersion++;
+                e.file.delete(); showEditor(); refresh();
+                msg("已从移除站恢复："+e.name); return; }
+            // 文件恢复:有载荷写回原私有路径(无原路径写回应用内文档目录),再回最近列表
+            String loc=e.origLoc;
+            if(e.payload!=null){
+                if(!isPrivateDocPath(loc)){
+                    File dir=new File(getFilesDir(),"docs"); dir.mkdirs();
+                    String fn=e.name; if(fn.indexOf('.')<0)fn=fn+".uotx";
+                    loc=new File(dir,fn).getAbsolutePath(); }
+                File out=new File(loc); if(out.getParentFile()!=null)out.getParentFile().mkdirs();
+                FileOutputStream o=new FileOutputStream(out); o.write(e.payload); o.close(); }
+            java.util.List<String[]> list=recentEntries();
+            for(Iterator<String[]> it=list.iterator();it.hasNext();)
+                if(it.next()[0].equals(e.name))it.remove();
+            list.add(0,new String[]{e.name,String.valueOf(System.currentTimeMillis()),e.star,loc});
+            saveRecent(list); e.file.delete(); refreshRecent();
+            msg("已从移除站恢复文件："+e.name);
+        }catch(Throwable ex){ msg("恢复失败，条目仍在移除站："+CoreLogic.errText(ex)); } }
+    void removeRecentToStation(String[] e){ removeRecentToStation(e,false); }
+    boolean removeRecentToStation(String[] e,boolean quiet){
         String loc=e.length>3?e[3]:"";
-        List<String[]> list=recentEntries(); boolean shared=false;
+        byte[] payload=null; boolean shared=false;
+        java.util.List<String[]> list=recentEntries();
+        for(String[] x:list)if(loc.length()>0&&x.length>3&&loc.equals(x[3])
+                &&!x[0].equals(e[0]))shared=true;
+        if(isPrivateDocPath(loc)){ File f=new File(loc);
+            if(f.exists())try{ payload=java.nio.file.Files.readAllBytes(f.toPath()); }
+                catch(Throwable ex){ if(!quiet)msg("读文件失败，已取消移除"); return false; } }
+        if(!writeRemoval("file",e[0],0,0,0,-1,null,payload,loc,e.length>2?e[2]:"0"))return false;
         for(Iterator<String[]> it=list.iterator();it.hasNext();){ String[] x=it.next();
-            if(x[0].equals(e[0])&&(x.length<=3||loc.equals(x[3])))it.remove();
-            else if(loc.length()>0&&x.length>3&&loc.equals(x[3]))shared=true; }
+            if(x[0].equals(e[0])&&(x.length<=3||loc.equals(x[3])))it.remove(); }
         saveRecent(list);
-        boolean gone=false;
-        if(deleteFile&&!shared&&isPrivateDocPath(loc)){
-            File f=new File(loc); gone=!f.exists()||f.delete();
+        if(payload!=null&&!shared){ new File(loc).delete();
             if(loc.equals(curPrivatePath))curPrivatePath=null; }
+        if(!quiet){ refreshRecent();
+            msg("已移除到移除站："+e[0]+"（移除不是删除，可恢复）"); }
+        return true; }
+    // ---------- LX4.7 批量选择删除/移除文件 ----------
+    String batchKey(String[] e){ return e[0]+"\u0001"+(e.length>3?e[3]:""); }
+    List<String[]> visibleRecent(){ List<String[]> out=new ArrayList<String[]>();
+        for(String[] e:recentEntries()){
+            if(homeFilter.equals("star")&&!"1".equals(e[2]))continue;
+            if(query.length()>0&&!e[0].contains(query))continue;
+            out.add(e); } return out; }
+    List<String[]> batchSelectedEntries(){ List<String[]> out=new ArrayList<String[]>();
+        for(String[] e:recentEntries())if(batchSel.contains(batchKey(e)))out.add(e);
+        return out; }
+    void enterBatch(String[] first){ batchMode=true; batchSel.clear();
+        if(first!=null)batchSel.add(batchKey(first));
         refreshRecent();
-        msg(deleteFile?(gone?"已删除文件："+e[0]:"已移除记录（应用内副本不存在或为外部/样本文件）："+e[0])
-                       :"已从最近移除："+e[0]); }
-    void confirmDeleteRecent(final String[] e){
-        String loc=e.length>3?e[3]:"";
-        boolean priv=isPrivateDocPath(loc);
-        String note=priv?"将删除应用内副本并从最近列表移除，不可撤销。手机其他位置的原文件不受影响。"
-            :(loc.startsWith("asset:")?"这是内置样本，样本本身不能删除；只从最近列表移除记录。"
-            :"原文件不在应用私有目录，只从最近列表移除记录，不删除外部原文件。");
-        dlg("删除文件")
-            .setMessage("确定删除「"+e[0]+"」吗？\n\n"+note)
-            .setPositiveButton(priv?"删除文件":"移除记录",new DialogInterface.OnClickListener(){
-                public void onClick(DialogInterface d,int w){ deleteRecentEntry(e,true); }})
-            .setNeutralButton("仅移除记录",new DialogInterface.OnClickListener(){
-                public void onClick(DialogInterface d,int w){ deleteRecentEntry(e,false); }})
+        msg("批量选择模式：点文件勾选，可全选/反选，批量移除进移除站可恢复"); }
+    void exitBatch(){ batchMode=false; batchSel.clear(); refreshRecent(); }
+    void toggleBatch(String[] e){ String k=batchKey(e);
+        if(batchSel.contains(k))batchSel.remove(k); else batchSel.add(k);
+        refreshRecent(); }
+    void updateBatchBar(){ if(batchBar==null)return;
+        batchBar.setVisibility(batchMode?View.VISIBLE:View.GONE);
+        if(batchCount!=null)batchCount.setText("已选 "+batchSel.size()+" 个"); }
+    void confirmBatchRemove(){
+        final List<String[]> sel=batchSelectedEntries();
+        if(sel.isEmpty()){ msg("还没选文件：先点文件勾选，或点全选"); return; }
+        dlg("批量移除到移除站")
+            .setMessage("批量移除已选 "+sel.size()+" 个文件吗？\n\n移除不是删除，全部进移除站，可逐个恢复；站内彻底删除才真删。外部原文件与内置样本不动，只移记录。")
+            .setPositiveButton("批量移除",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    int ok=0,fail=0;
+                    for(String[] e:sel){ if(removeRecentToStation(e,true)){ ok++;
+                            batchSel.remove(batchKey(e)); } else fail++; }
+                    if(fail==0){ batchMode=false; batchSel.clear(); }
+                    refreshRecent();
+                    msg(fail==0?("已批量移除 "+ok+" 个文件到移除站（移除不是删除，可恢复）")
+                        :("批量移除完成 "+ok+" 个，失败 "+fail+" 个仍在列表，未移除")); }})
+            .setNegativeButton("取消",null).show(); }
+    void confirmBatchPermanentDelete(){
+        final List<String[]> sel=batchSelectedEntries();
+        if(sel.isEmpty()){ msg("还没选文件：先点文件勾选，或点全选"); return; }
+        StringBuilder names=new StringBuilder();
+        for(int i=0;i<Math.min(5,sel.size());i++)names.append("\n· ").append(sel.get(i)[0]);
+        if(sel.size()>5)names.append("\n· 等共 ").append(sel.size()).append(" 个");
+        dlg("批量彻底删除")
+            .setMessage("批量彻底删除已选 "+sel.size()+" 个文件吗？"+names
+                +"\n\n彻底删除不进移除站，删了不能恢复。应用内副本真删；外部原文件与内置样本不动，只删记录。")
+            .setPositiveButton("继续",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    // 二次确认:再问一遍才真删,防误触
+                    dlg("再次确认批量彻底删除")
+                        .setMessage("再次确认：彻底删除 "+sel.size()+" 个文件，不可恢复。确定吗？")
+                        .setPositiveButton("彻底删除",new DialogInterface.OnClickListener(){
+                            public void onClick(DialogInterface d2,int w2){
+                                batchPermanentDelete(sel); }})
+                        .setNegativeButton("取消",null).show(); }})
+            .setNegativeButton("取消",null).show(); }
+    void batchPermanentDelete(List<String[]> sel){
+        HashSet<String> keys=new HashSet<String>();
+        for(String[] e:sel)keys.add(batchKey(e));
+        List<String[]> list=recentEntries();
+        HashSet<String> keepLoc=new HashSet<String>();
+        for(String[] x:list)if(!keys.contains(batchKey(x))&&x.length>3&&x[3].length()>0)
+            keepLoc.add(x[3]);
+        int done=0;
+        for(Iterator<String[]> it=list.iterator();it.hasNext();){ String[] x=it.next();
+            if(!keys.contains(batchKey(x)))continue;
+            String loc=x.length>3?x[3]:"";
+            if(isPrivateDocPath(loc)&&!keepLoc.contains(loc)){
+                new File(loc).delete();
+                if(loc.equals(curPrivatePath))curPrivatePath=null; }
+            it.remove(); done++; }
+        saveRecent(list); batchMode=false; batchSel.clear(); refreshRecent();
+        msg("已批量彻底删除 "+done+" 个文件（不可恢复，外部原文件与样本未动）"); }
+    void confirmRemoveRecent(final String[] e){
+        String loc=e.length>3?e[3]:""; boolean priv=isPrivateDocPath(loc);
+        String note=priv?"应用内副本将移入移除站，可恢复；站内彻底删除才真删。手机其他位置原文件不受影响。"
+            :(loc.startsWith("asset:")?"内置样本本身不动，只把记录移入移除站，可恢复。"
+            :"外部原文件不动，只把记录移入移除站，可恢复。");
+        dlg("移除到移除站")
+            .setMessage("移除「"+e[0]+"」吗？\n\n移除不是删除。"+note)
+            .setPositiveButton("移除到移除站",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){ removeRecentToStation(e); }})
             .setNegativeButton("取消",null).show(); }
     Runnable rDeleteCurrentFile(){return new Runnable(){public void run(){
         final String title=doc==null?"未命名文档":doc.title;
         final String loc=curPrivatePath==null?"":curPrivatePath;
         boolean priv=isPrivateDocPath(loc);
-        String note=priv?"将删除应用内副本、从最近列表移除并关闭当前文档，不可撤销。手机其他位置的原文件不受影响。"
-            :"当前文档没有应用内副本（未保存或外部文件），将关闭当前文档并移除对应最近记录，不删除外部原文件。未保存修改会丢失。";
-        dlg("删除文件")
-            .setMessage("确定删除「"+title+"」吗？\n\n"+note)
-            .setPositiveButton("删除文件",new DialogInterface.OnClickListener(){
+        String note=priv?"应用内副本将移入移除站并关闭当前文档，可恢复；站内彻底删除才真删。"
+            :"当前文档将打包移入移除站并关闭，可恢复；外部原文件不动。";
+        dlg("移除到移除站")
+            .setMessage("移除「"+title+"」吗？\n\n移除不是删除。"+note)
+            .setPositiveButton("移除到移除站",new DialogInterface.OnClickListener(){
                 public void onClick(DialogInterface d,int w){
-                    List<String[]> list=recentEntries(); boolean shared=false,removed=false;
+                    byte[] payload=null; boolean shared=false;
+                    java.util.List<String[]> list=recentEntries();
+                    for(String[] x:list)if(loc.length()>0&&x.length>3&&loc.equals(x[3])
+                            &&!x[0].equals(title))shared=true;
+                    try{ if(priv&&new File(loc).exists())
+                            payload=java.nio.file.Files.readAllBytes(new File(loc).toPath());
+                        else payload=exportBytes();
+                    }catch(Throwable ex){ msg("打包进移除站失败，已取消移除"); return; }
+                    if(!writeRemoval("file",title,0,0,0,-1,null,payload,loc,"0"))return;
                     for(Iterator<String[]> it=list.iterator();it.hasNext();){ String[] x=it.next();
-                        boolean match=loc.length()>0&&x.length>3&&loc.equals(x[3]);
-                        if(match){ it.remove(); removed=true; } }
-                    if(!removed)for(Iterator<String[]> it=list.iterator();it.hasNext();){
-                        if(it.next()[0].equals(title)){ it.remove(); break; } }
-                    for(String[] x:list)if(loc.length()>0&&x.length>3&&loc.equals(x[3]))shared=true;
+                        if((loc.length()>0&&x.length>3&&loc.equals(x[3]))||x[0].equals(title))it.remove(); }
                     saveRecent(list);
                     if(priv&&!shared)new File(loc).delete();
-                    curPrivatePath=null; newDoc(); showHome(); msg("已删除文件："+title); }})
+                    curPrivatePath=null; newDoc(); showHome();
+                    msg("已移除到移除站："+title+"（可恢复）"); }})
             .setNegativeButton("取消",null).show(); }};}
     // ---------- 6.2 按内容魔数识别:显示名/标题/后缀都不可靠,文件头说了算 ----------
     final HashMap<String,Integer> kindCache=new HashMap<String,Integer>();
@@ -958,7 +1234,7 @@ public class MainActivity extends Activity {
         }catch(Throwable e){ return null; } }
     void openRecentEntry(String[] e){
         String loc=e.length>3?e[3]:"";
-        // 6.2:显示名常是文档标题(无后缀/陌生后缀),按实际文件魔数判,不再误判暂无预览
+        // 6.2:显示名常是文档标题(无后缀/.SynPA),按实际文件魔数判,不再误判暂无预览
         int k=kindOfEntry(e);
         if(k!=ZipFiles.DOC&&loc.length()>0&&!loc.startsWith("asset:")&&!loc.startsWith("content://")){
             File pf=new File(loc);
@@ -985,6 +1261,10 @@ public class MainActivity extends Activity {
             shown++;
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(2),dp(9),dp(2),dp(9));
+            if(batchMode){ boolean on=batchSel.contains(batchKey(e));
+                if(on)row.setBackground(flat(SEL_BG,0,6));
+                TextView cb=label(on?"☑":"☐",20,on?ACCENT:MID,false);
+                cb.setPadding(dp(4),0,dp(8),0); row.addView(cb); }
             int rk=kindOfEntry(e); // 6.2 魔数识别,标题无后缀也显示文档徽标
             TextView badge=label(ZipFiles.badge(rk),rk==ZipFiles.ARCHIVE?9:13,Color.WHITE,true); badge.setGravity(Gravity.CENTER);
             badge.setBackground(flat(BLUE,0,4));
@@ -1001,17 +1281,19 @@ public class MainActivity extends Activity {
             final TextView star=label("1".equals(e[2])?"★":"☆",17,"1".equals(e[2])?ACCENT:MID,false);
             star.setPadding(dp(14),0,dp(4),0);
             star.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                if(batchMode){ toggleBatch(e); return; }
                 List<String[]> list=recentEntries();
                 for(String[] x:list) if(x[0].equals(e[0])) x[2]="1".equals(x[2])?"0":"1";
                 saveRecent(list); refreshRecent(); }});
             row.addView(star);
             row.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
-                openRecentEntry(e); }});
+                if(batchMode)toggleBatch(e); else openRecentEntry(e); }});
             row.setOnLongClickListener(new View.OnLongClickListener(){public boolean onLongClick(View v){
-                recentEntryMenu(e); return true; }});
+                if(batchMode)toggleBatch(e); else recentEntryMenu(e); return true; }});
             recentList.addView(row); recentList.addView(divider()); }
-        if(shown==0){ TextView t=label(homeFilter.equals("star")?"暂无星标文档":"暂无最近文件，点右上「导入文件」打开 .uolx/PDF/DOCX/代码，或「导入ZIP」整包全部导入，或「新建」开始",13,MID,false);
-            t.setPadding(0,dp(14),0,dp(8)); recentList.addView(t); } }
+        if(shown==0){ TextView t=label(homeFilter.equals("star")?"暂无星标文档":"暂无最近文件，点右上「导入文件」打开白名单格式（.uolx/.uolm/.uolt/.uols/.uotx/PDF/DOCX/OFD/代码/图片），未知格式明确拒绝，或「导入ZIP」整包导入，或「新建」开始",13,MID,false);
+            t.setPadding(0,dp(14),0,dp(8)); recentList.addView(t); }
+        updateBatchBar(); }
 
 
     /** 4.4: use home blank area — stats + quick entries + recent preview cards. */
@@ -1032,13 +1314,14 @@ public class MainActivity extends Activity {
                 TextView badge=label(ZipFiles.badge(ck),ck==ZipFiles.ARCHIVE?10:16,Color.WHITE,true); badge.setGravity(Gravity.CENTER);
                 badge.setBackground(flat(BLUE,0,4));
                 c.addView(badge,new LinearLayout.LayoutParams(dp(38),dp(38)));
-                TextView nm=label(e[0],13,DARK,true); nm.setMaxLines(2); nm.setPadding(0,dp(8),0,dp(2)); c.addView(nm);
+                TextView nm=label(batchMode?((batchSel.contains(batchKey(e))?"☑ ":"☐ ")+e[0]):e[0],13,DARK,true); nm.setMaxLines(2); nm.setPadding(0,dp(8),0,dp(2)); c.addView(nm);
                 String date=""; try{ long t=Long.parseLong(e[1]);
                     if(t>0)date=new SimpleDateFormat("yyyy-MM-dd",Locale.CHINA).format(new Date(t)); }catch(Throwable ex){}
                 c.addView(label("本设备 · "+date+("1".equals(e[2])?" · ★":""),11,MID,false));
-                c.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ openRecentEntry(e); }});
+                c.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                    if(batchMode)toggleBatch(e); else openRecentEntry(e); }});
                 c.setOnLongClickListener(new View.OnLongClickListener(){public boolean onLongClick(View v){
-                    recentEntryMenu(e); return true; }});
+                    if(batchMode)toggleBatch(e); else recentEntryMenu(e); return true; }});
                 cards.addView(c); }
             homeDash.addView(cards); }
     }
@@ -1304,7 +1587,7 @@ public class MainActivity extends Activity {
         foot.addView(status,new LinearLayout.LayoutParams(0,-2,1));
         clockLabel=label("🕐 打开 --:--:-- · 编辑 00:00",11,ACCENT,false);
         clockLabel.setPadding(dp(8),0,dp(10),0); foot.addView(clockLabel);
-        foot.addView(label("LX Office 4.4",11,MID,false));
+        foot.addView(label("LX Office 4.7",11,MID,false));
         editPane.addView(foot);
         refreshTabs(); buildRibbon();
     }
@@ -1338,7 +1621,7 @@ public class MainActivity extends Activity {
         } else if(tab==2){ // 页面
             ribbon.addView(rbtn("＋","添加页",rAddPage()));
             ribbon.addView(rbtn("⧉","复制页",rDupPage()));
-            ribbon.addView(rbtn("🗑","删除页",rDelPage()));
+            ribbon.addView(rbtn("🗑","移除页",rDelPage()));
             ribbon.addView(rbtn("↑","页上移",rMovePage(-1)));
             ribbon.addView(rbtn("↓","页下移",rMovePage(1)));
             ribbon.addView(rbtn("⇕","纵向连续滑动",new Runnable(){public void run(){
@@ -1362,7 +1645,7 @@ public class MainActivity extends Activity {
             ribbon.addView(rbtn("🔒","封存只读",rSeal()));
             ribbon.addView(rbtn("🔓","解锁编辑",rUnseal()));
             ribbon.addView(rbtn("◎","漂移检测",rDriftCheck()));
-            ribbon.addView(rbtn("🗑","删除文件",rDeleteCurrentFile()));
+            ribbon.addView(rbtn("🗑","移除文件",rDeleteCurrentFile()));
         } else { // 设计 LX2.0 代码排版颜色挪入+画笔
             ribbon.addView(rbtn("🖌","画笔",rBrush()));
             ribbon.addView(rbtn("🎨","画笔颜色",rBrushPanel("color")));
@@ -1752,8 +2035,20 @@ public class MainActivity extends Activity {
         sel=-1; cachedChars=-1; captureLayoutBaseline(); showEditor(); refresh();
         msg("已按模板新建："+doc.title+" · 颜色模式"+(doc.cmykMode?"CMYK":"ARGB")+"单色板创建定版（点文字直接编辑不漂移）"); }};}
     Runnable rOpen(){return new Runnable(){public void run(){
-        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("*/*"); startActivityForResult(i,REQ_OPEN); }};}
+        // LX4.6 导入白名单明示:先说清支持什么,未知格式选了明确拒绝不假装打开
+        dlg("导入文件 · 白名单").setMessage(ZipFiles.SUPPORTED_IMPORT_LIST)
+            .setPositiveButton("选择文件",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{
+                        "application/pdf",
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        "application/zip","text/*","image/*",
+                        "application/octet-stream"});
+                    startActivityForResult(i,REQ_OPEN); }})
+            .setNegativeButton("取消",null).show(); }};}
     /** LX4.4 合并保存:顶栏唯一按钮,保存当前页面后退出该页面回首页;
      * 开始页签不再重复放保存。导出文件仍走导出面板选格式位置。 */
     Runnable rSaveExit(){return new Runnable(){public void run(){ closeDocAutoSave(); }};}
@@ -1773,6 +2068,32 @@ public class MainActivity extends Activity {
             String r=OfficeDual.refBase(b); byte[] d=CoreLogic.mediaBytes(doc.media,b.ref);
             if(d!=null&&r.length()>0)out.put(r.startsWith("media/")?r:"media/"+r.substring(r.lastIndexOf('/')+1),d); }
         return out; }
+    boolean pendingUoltExport=false;
+    /** LX4.7 .uolt 附件挂载:收集文档内附件(附件盒+media attachments/),名字->字节。 */
+    java.util.Map<String,byte[]> lxAttachments(){
+        java.util.Map<String,byte[]> out=new LinkedHashMap<String,byte[]>();
+        if(doc==null)return out;
+        for(Map.Entry<String,byte[]> e:doc.media.entrySet()){
+            String k=e.getKey();
+            if(k.startsWith("attachments/")&&e.getValue()!=null)
+                out.put(k.substring("attachments/".length()),e.getValue()); }
+        for(OfficeDual.Page pg:doc.pages)for(OfficeDual.Box b:pg.boxes){
+            String r=OfficeDual.refBase(b);
+            if(r.startsWith("attach:")){ String ref=r.substring(7);
+                byte[] d=CoreLogic.mediaBytes(doc.media,ref);
+                if(d!=null)out.put(ZipFiles.baseName(ref),d); } }
+        return out; }
+    /** 导出 .uolt:没挂附件先问选附件文件挂载,还是无附件直接导出。 */
+    void exportUoltAsk(){
+        if(!lxAttachments().isEmpty()){ exportLx(".uolt"); return; }
+        dlg("导出 .uolt · 附件挂载")
+            .setMessage(".uolt 只支持附件不支持宏(编号 11036-4)。当前文档还没挂附件。\n\n选一个文件挂进 .uolt 里面,重开时可先打开副文件或提取附件;也可以无附件直接导出。")
+            .setPositiveButton("选择附件文件挂载",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    pendingUoltExport=true; rAttachment().run(); }})
+            .setNeutralButton("无附件直接导出",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){ exportLx(".uolt"); }})
+            .setNegativeButton("取消",null).show(); }
     void exportLx(final String ext){ submitBg(new Runnable(){public void run(){ try{
         byte[] dual=exportBytes(); int off=findPayload(dual);
         byte[] pdf=off>0?java.util.Arrays.copyOf(dual,off):dual;
@@ -1783,11 +2104,20 @@ public class MainActivity extends Activity {
             if(b.text!=null)usedText.append(b.text);
         font=LxFormat.subsetFont(ext,font,usedText.toString()); // 字体按用字子集瘦身
         try{ icc=readAll(getAssets().open("color/srgb.icc")); }catch(Throwable e){}
+        java.util.Map<String,byte[]> extra=lxMediaParts();
+        java.util.Map<String,byte[]> atts=lxAttachments();
+        final int attCount=atts.size();
+        if(".uolt".equals(ext)) // LX4.7 附件真挂进 attach/ 部件,重开可提取
+            for(Map.Entry<String,byte[]> e:atts.entrySet())
+                extra.put("attach/"+e.getKey(),e.getValue());
         pendingConv=LxFormat.dual(pdf,ext,lxStateJson(),
-            ".uolm".equals(ext)?"batch grid 3x3 // 批量脚本宏":"",null,null,font,icc,lxMediaParts());
+            ".uolm".equals(ext)?"batch grid 3x3 // 批量脚本宏":"",null,null,font,icc,extra);
         pendingConvName=doc.title+ext; final int n=pendingConv.length;
         postUi(new Runnable(){public void run(){
-            msg("已导出 "+ext+" "+LxFormat.serial(ext)+" 办公绘画格式 字体按用字子集 双层魔数 "+n+" B，强校验通过，先确认导出文件名");
+            msg("已导出 "+ext+" "+LxFormat.serial(ext)+" 办公绘画格式 字体按用字子集 双层魔数 "+n+" B，强校验通过"
+                +(".uolt".equals(ext)?(attCount>0?"，已挂载附件 "+attCount+" 个进文件":"，无附件")
+                    :(attCount>0?"，申报:"+ext+" 不支持附件,附件 "+attCount+" 个未随文件走,要挂附件请导出 .uolt":""))
+                +"，先确认导出文件名");
             askNameThenCreate("导出 "+ext+" "+LxFormat.serial(ext)+" · "+LxFormat.capability(ext),pendingConvName,LxFormat.mime(ext),REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("导出 "+ext+" 失败: "+CoreLogic.errText(e)); }}); } }}); }
@@ -1829,7 +2159,7 @@ public class MainActivity extends Activity {
         LinearLayout f1=new LinearLayout(this);
         f1.addView(smallLayerBtn("锁定/解锁",new Runnable(){public void run(){
             if(sel>=0)toggleBoxLockDirect(sel); }}),new LinearLayout.LayoutParams(0,-2,1));
-        f1.addView(smallLayerBtn("删除图层",new Runnable(){public void run(){
+        f1.addView(smallLayerBtn("移除图层",new Runnable(){public void run(){
             java.util.List<OfficeDual.Box> e=selectedLayerEntry();
             if(e!=null)layerDelete(e); }}),new LinearLayout.LayoutParams(0,-2,1));
         layerPane.addView(f1);
@@ -1838,7 +2168,10 @@ public class MainActivity extends Activity {
             new LinearLayout.LayoutParams(0,-2,1));
         f2.addView(smallLayerBtn("置底",new Runnable(){public void run(){layerMoveSelectedEnd(false);}}),
             new LinearLayout.LayoutParams(0,-2,1));
-        layerPane.addView(f2); }
+        layerPane.addView(f2);
+        layerPane.addView(smallLayerBtn("移除站 / 回收站（可恢复）",new Runnable(){
+            public void run(){ showRemovalStation(); }}),
+            new LinearLayout.LayoutParams(-1,-2)); }
     Button smallLayerBtn(String t,final Runnable a){
         Button b=new Button(this); b.setText(t); b.setTextSize(11); b.setAllCaps(false);
         b.setTextColor(DARK); b.setBackground(flat(0xFFF7F7F7,GRAY_LINE,6));
@@ -2213,7 +2546,7 @@ public class MainActivity extends Activity {
             docVersion++; refresh(); msg("图层已重命名为「"+layerName(b)+"」"); }}));
         box.addView(rnRow);
         box.addView(layerBtnRow(
-            smallLayerBtn("删除图层",new Runnable(){public void run(){layerDelete(entry);}}),
+            smallLayerBtn("移除图层",new Runnable(){public void run(){layerDelete(entry);}}),
             smallLayerBtn("参考："+(layerReference(b)?"开":"关"),new Runnable(){
                 public void run(){ if(ro())return; pushUndo();
                     boolean on=!layerReference(b);
@@ -2335,12 +2668,9 @@ public class MainActivity extends Activity {
         msg("图层已清除（内容清空，图层保留，撤销可恢复）"); }
     void layerDelete(java.util.List<OfficeDual.Box> entry){
         if(ro())return;
-        if(groupLocked(entry.get(0))){ msg("图层已锁定，先解锁再删除"); return; }
+        if(groupLocked(entry.get(0))){ msg("图层已锁定，先解锁再移除"); return; }
         pushUndo(); OfficeDual.Page pg=doc.pages.get(pageIdx);
-        pg.boxes.removeAll(entry);
-        if(expandedBox!=null&&entry.contains(expandedBox))expandedBox=null;
-        sel=-1; docVersion++; lineCache.clear(); refresh();
-        msg("图层已删除（撤销可恢复）"); }
+        removeBoxesToStation(pg,new ArrayList<OfficeDual.Box>(entry),layerName(entry.get(0))); }
     void layerMergeDown(java.util.List<OfficeDual.Box> entry){
         if(ro())return;
         java.util.List<java.util.List<OfficeDual.Box>> es=layerEntries();
@@ -2515,8 +2845,10 @@ public class MainActivity extends Activity {
                 UotxTools.branchCardDesc(br[0]),
                 new Runnable(){public void run(){exportUotx(br[0]);}}));
             for(final String[] fr:LxFormat.ROWS)
-              fmtPanel.addView(panelListRow("⬒","导出 "+fr[0],LxFormat.exportLabel(fr[0]),
-                new Runnable(){public void run(){exportLx(fr[0]);}}));
+              fmtPanel.addView(panelListRow("⬒","导出 "+fr[0],LxFormat.exportLabel(fr[0])
+                +(".uolt".equals(fr[0])?" · 可选附件文件挂载":""),
+                new Runnable(){public void run(){
+                    if(".uolt".equals(fr[0]))exportUoltAsk(); else exportLx(fr[0]); }}));
             fmtPanel.addView(panelListRow("⬒","导出 .uols","编号预留 · 模板加宏 · 支持附件 · 对标 dotm · OPC/ZIP+XML · 宏不自动执行",
                 new Runnable(){public void run(){exportUols();}}));
             fmtPanel.addView(panelListRow("▤","导出 .png 长图","后缀 .png · 全部页竖向拼长图",
@@ -2536,10 +2868,12 @@ public class MainActivity extends Activity {
                 new Runnable(){public void run(){exportXlsx();}}));
             fmtPanel.addView(panelListRow("⬒","导出 .ofd","后缀 .ofd · ZIP+XML 矢量",
                 new Runnable(){public void run(){exportOfd();}}));
+            fmtPanel.addView(panelListRow("W","导出 .docx","后缀 .docx · Word真OOXML · 文字锚定文本框/表格浮动真表格/图片画笔锚定原图,画作保留",
+                new Runnable(){public void run(){exportDocx();}}));
             if(pdfData!=null)fmtPanel.addView(panelListRow("⇄",
                 "PDF 转 .uotx 双套","后缀 .uotx · 零光栅矢量 · 下一步选分支编号",rPdfToUotx()));
-            fmtPanel.addView(infoRow("申报","Word / PPT 导出未做，不放假按钮冒充；"
-                +"Excel 走上面 XLSX 真导出"));
+            fmtPanel.addView(infoRow("申报","PPT 导出未做，不放假按钮冒充；"
+                +"Word 走上面 DOCX 真导出，Excel 走 XLSX 真导出"));
         }else{
             fmtPanel.addView(infoRow("颜色模式",(doc.cmykMode?"CMYK":"ARGB")
                 +" 单色板 · 创建时定版，不能转换"));
@@ -2557,7 +2891,7 @@ public class MainActivity extends Activity {
             fmtPanel.addView(panelListRow("◉","诊断行","显示/收起诊断信息",
                 new Runnable(){public void run(){showDiag=!showDiag;refresh();
                     msg(showDiag?"诊断行已显示":"诊断行已收起");}}));
-            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 4.4",
+            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 4.7",
                 new Runnable(){public void run(){showAbout();}}));
         }
         if(fmtScroll!=null)fmtScroll.post(new Runnable(){public void run(){
@@ -2722,6 +3056,18 @@ public class MainActivity extends Activity {
                     "application/octet-stream",REQ_CONV_OUT); }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("OFD 导出失败: "+CoreLogic.errText(e)); }}); } }}); }
+    /** LX4.6 DOCX导出:能导入就能导出,锚定保留文字/表格/图片/画笔笔画画作。 */
+    void exportDocx(){ submitBg(new Runnable(){public void run(){ try{
+            pendingConv=DocxTools.exportDocx(doc);
+            pendingConvName=doc.title+".docx";
+            final int n=pendingConv.length; final String st=DocxTools.lastExportStats;
+            postUi(new Runnable(){public void run(){
+                msg(st+" "+n+" B，先确认导出文件名");
+                askNameThenCreate("导出 .docx · Word锚定保留画作",pendingConvName,
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    REQ_CONV_OUT); }});
+        }catch(final Throwable e){ postUi(new Runnable(){public void run(){
+            msg("DOCX 导出失败: "+CoreLogic.errText(e)); }}); } }}); }
     /** UOTX->PDF:抽并列 PDF 套原字节;无双套时重生成后抽取。 */
     Runnable rUotxToPdf(){return new Runnable(){public void run(){ msg("正在抽取 PDF 套…");
         submitBg(new Runnable(){public void run(){ try{
@@ -3546,19 +3892,19 @@ public class MainActivity extends Activity {
         longMenu.removeAllViews();
         String[] labels=(b.kind==1&&!isBrushBox(b))
             ?new String[]{"移动图片",locked?"解锁图片":"定死图片",
-                imageLower(b)?"移到上层":"移到下层","删除图片","调大小"} // LX3.0 长按图片出选项
+                imageLower(b)?"移到上层":"移到下层","移除图片","调大小"} // LX3.0 长按图片出选项
             :isBrushBox(b)
             ?new String[]{"移动笔画",locked?"解锁笔画":"定死笔画",
-                brushLower(b)?"移到上层":"移到下层","删除笔画"} // LX2.6 长按笔画四选项像文字
+                brushLower(b)?"移到上层":"移到下层","移除笔画"} // LX2.6 长按笔画四选项像文字
             :isTableCell(b)
-            ?new String[]{"编辑单元格",locked?"解锁表格":"定死表格","移动表格","删除表格"}
-            :new String[]{"编辑文字",locked?"解锁文字":"定死文字","移动文字","删除文字"};
+            ?new String[]{"编辑单元格",locked?"解锁表格":"定死表格","移动表格","移除表格"}
+            :new String[]{"编辑文字",locked?"解锁文字":"定死文字","移动文字","移除文字"};
         for(int i=0;i<labels.length;i++){ final int fi=i;
             Button bt=new Button(this); bt.setText(labels[i]); bt.setTextSize(13);
             bt.setAllCaps(false); bt.setMinHeight(dp(40)); bt.setMinWidth(0);
             bt.setPadding(dp(10),dp(4),dp(10),dp(4));
             boolean dim=ro||(locked&&fi!=1);
-            bt.setTextColor(dim?MID:(labels[fi].startsWith("删除")?0xFFB3261E:ACCENT));
+            bt.setTextColor(dim?MID:(labels[fi].startsWith("移除")?0xFFB3261E:ACCENT));
             bt.setBackground(flat(dim?0xFFF2F2F2:SEL_BG,0,6));
             bt.setContentDescription(labels[i]);
             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
@@ -3571,12 +3917,12 @@ public class MainActivity extends Activity {
         refresh(); syncLongMenuPos();
         status.setText((b.kind==1&&!isBrushBox(b))
             ?"长按图片出选项：移动图片 / "+(locked?"解锁图片":"定死图片")
-                +" / 上下层 / 删除图片 / 调大小（移动图片不排斥不推字，没排版更自由）"
+                +" / 上下层 / 移除图片 / 调大小（移动图片不排斥不推字，没排版更自由）"
             :isBrushBox(b)
             ?"长按笔画出四选项：移动笔画 / "+(locked?"解锁笔画":"定死笔画")
-                +" / 上下层 / 删除笔画（在笔画左上角，点页面别处收起）"
+                +" / 上下层 / 移除笔画（在笔画左上角，点页面别处收起）"
             :"长按四选项：编辑文字 / "+(locked?"解锁文字":"定死文字")
-            +" / 移动文字 / 删除文字（在文字左上角，点页面别处收起）"); }
+            +" / 移动文字 / 移除文字（在文字左上角，点页面别处收起）"); }
     /** 浮条定位:左边缘对齐文字盒子左边缘,贴在盒子上方;上方不够时贴盒子
      *  左上角内侧下方;始终夹在页面区内,不跑到页面左上角。 */
     void syncLongMenuPos(){ if(longMenu==null||longMenu.getVisibility()!=View.VISIBLE)return;
@@ -3614,8 +3960,8 @@ public class MainActivity extends Activity {
                 sel=p.boxes.indexOf(b); docVersion++; lineCache.clear(); refresh();
                 msg(toLower?"图片已移到下层（下层衬文字，简单上下层）":"图片已移到上层（上层覆盖文字，简单上下层）"); }
             else if(fi==4){ sel=idx; resizeBox(idx); }
-            else { pushUndo(); deleteBoxThorough(p,b); refresh();
-                msg("图片已删除（撤销可恢复）"); }
+            else { pushUndo();
+                removeBoxesToStation(p,new ArrayList<OfficeDual.Box>(java.util.Collections.singletonList(b)),"图片"); }
             return; }
         if(isBrushBox(b)){ // LX2.6 笔画四选项:移动/定死解锁/上下层/删除
             if(fi==1){ toggleBoxLockDirect(idx); return; }
@@ -3630,8 +3976,8 @@ public class MainActivity extends Activity {
                 p.boxes.remove(b); if(toLower)p.boxes.add(0,b); else p.boxes.add(b);
                 sel=p.boxes.indexOf(b); docVersion++; lineCache.clear(); refresh();
                 msg(toLower?"笔画已移到下层（下层背景衬文字）":"笔画已移到上层（上层覆盖文字）"); }
-            else { pushUndo(); deleteBoxThorough(p,b); refresh();
-                msg("笔画已删除（撤销可恢复）"); }
+            else { pushUndo();
+                removeBoxesToStation(p,new ArrayList<OfficeDual.Box>(java.util.Collections.singletonList(b)),"画笔笔画"); }
             return; }
         if(fi==1){ toggleBoxLockDirect(idx); return; } // 定死/解锁(内部收浮条)
         if(groupLocked(b)){ hideLongMenu(); refresh();
@@ -3643,9 +3989,9 @@ public class MainActivity extends Activity {
             status.setText("移动文字：按住拖动即可 360° 平滑移动这段文字（排版锁定/放大也能移），点一下不拖取消");
             msg("移动文字：按住拖动这段文字，点一下不拖取消"); }
         else { pushUndo(); boolean tbl=isTableCell(b);
-            deleteBoxThorough(p,b); // 8.7 删除彻底:整组/单盒移除并清编辑目标
-            refresh(); msg(tbl?"表格已整组删除（撤销可恢复）"
-                :"文字已删除干净，不留空盒（撤销可恢复）"); } }
+            removeBoxesToStation(p,tbl?tableCells(b)
+                :new ArrayList<OfficeDual.Box>(java.util.Collections.singletonList(b)),
+                tbl?"表格":"文字"); } }
     /** 4.7 单击图片菜单:导出图片/PDF/分享在最前(锁定/封存只读也能导出,导出不是编辑);
      *  其后锁定在文件内不可编辑/解锁/替换/调大小/删除。style=3 为锁定标记随 IR 保存。
      *  长按图片直接定死/解锁;单击仍开此导出面板。 */
@@ -3655,7 +4001,7 @@ public class MainActivity extends Activity {
         final boolean locked=boxLocked(b);
         showActionPanel(locked?"图片（已锁定在文件内）":"图片",
             new String[]{"导出图片（原图）","导出为 PDF（单图一页）","分享图片",
-                locked?"解锁":"锁定在文件内（不可编辑）","替换图片","调大小","坐标设定","删除图片"},
+                locked?"解锁":"锁定在文件内（不可编辑）","替换图片","调大小","坐标设定","移除图片"},
             new Runnable[]{
             new Runnable(){public void run(){ exportBoxImage(idx,false); }},
             new Runnable(){public void run(){ exportBoxImage(idx,true); }},
@@ -3675,7 +4021,8 @@ public class MainActivity extends Activity {
                 if(locked){msg("图片已锁定，先解锁再设坐标");return;} imageCoordPanel(idx); }},
             new Runnable(){public void run(){ if(doc.readOnly){msg("🔒 封存只读：先解锁文档");return;}
                 if(locked){msg("图片已锁定，先解锁再删除");return;}
-                pushUndo(); deleteBoxThorough(p,b); refresh(); msg("图片已删除干净（撤销可恢复）"); }} }); }
+                pushUndo(); removeBoxesToStation(p,
+                    new ArrayList<OfficeDual.Box>(java.util.Collections.singletonList(b)),"图片"); }} }); }
     /** 原图字节:与 imageFor 同一路多重匹配(ref/文件名/后缀)。 */
     byte[] mediaBytesFor(String ref){ return CoreLogic.mediaBytes(curMedia,ref); }
     static String imageExt(byte[] d,String ref){ return CoreLogic.imageExt(d,ref); }
@@ -3971,7 +4318,8 @@ public class MainActivity extends Activity {
             postUi(new Runnable(){public void run(){ pushUndo();
                 doc.media.put(ref,fd); curMedia=doc.media;
                 addNewBox(2000,5000,14000,1100,"📎 "+name+"（"+ZipFiles.humanSize(fd.length)+"，单击导出）",130,"attach:"+ref);
-                refresh(); msg("附件已嵌入文件，导出随文档走"); }});
+                refresh(); msg("附件已嵌入文件，导出随文档走");
+                if(pendingUoltExport){ pendingUoltExport=false; exportLx(".uolt"); } }});
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("附件添加失败: "+CoreLogic.errText(e)); }}); } }}); }
 
@@ -3981,6 +4329,60 @@ public class MainActivity extends Activity {
     boolean brushMode=false; int brushStrokePage=-1;
     final java.util.List<float[]> brushStroke=new ArrayList<float[]>();
     int brushStrokeColor=0xFF123A6D; float brushStrokeWidth=3f; boolean brushStrokeUpper=true;
+    // LX4.5 画笔顺畅平滑中央:历史采样点去抖+保角弧长加权平滑+中点二次贝塞尔
+    // 坐标单位1/100mm。只平滑手指微抖,尖角/折线拐点原样保留,不吃细节。
+    void addBrushPoint(float x,float y){
+        if(!brushStroke.isEmpty()){ float[] l=brushStroke.get(brushStroke.size()-1);
+            float dx=x-l[0],dy=y-l[1];
+            if(dx*dx+dy*dy<225f)return; } // <0.15mm重复/微抖采样不收
+        brushStroke.add(new float[]{x,y}); }
+    java.util.List<float[]> smoothBrushPoints(java.util.List<float[]> raw){
+        java.util.List<float[]> pts=new ArrayList<float[]>();
+        for(float[] pt:raw){ if(pts.isEmpty()){pts.add(new float[]{pt[0],pt[1]});continue;}
+            float[] l=pts.get(pts.size()-1); float dx=pt[0]-l[0],dy=pt[1]-l[1];
+            if(dx*dx+dy*dy>=1600f)pts.add(new float[]{pt[0],pt[1]}); } // 0.4mm重采样
+        if(!raw.isEmpty()){ float[] last=raw.get(raw.size()-1),l=pts.get(pts.size()-1);
+            if(last[0]!=l[0]||last[1]!=l[1])pts.add(new float[]{last[0],last[1]}); }
+        if(pts.size()<3)return pts;
+        int n=pts.size(); float[] cum=new float[n];
+        for(int i=1;i<n;i++){ float dx=pts.get(i)[0]-pts.get(i-1)[0];
+            float dy=pts.get(i)[1]-pts.get(i-1)[1];
+            cum[i]=cum[i-1]+(float)Math.sqrt(dx*dx+dy*dy); }
+        // 保角判定看前后各3mm方向,不被相邻采样微抖误判成尖角
+        boolean[] corner=new boolean[n]; corner[0]=corner[n-1]=true;
+        for(int i=1;i<n-1;i++){ int a=i,c=i;
+            while(a>0&&cum[i]-cum[a]<300f)a--;
+            while(c<n-1&&cum[c]-cum[i]<300f)c++;
+            float v1x=pts.get(i)[0]-pts.get(a)[0],v1y=pts.get(i)[1]-pts.get(a)[1];
+            float v2x=pts.get(c)[0]-pts.get(i)[0],v2y=pts.get(c)[1]-pts.get(i)[1];
+            float n1=(float)Math.sqrt(v1x*v1x+v1y*v1y);
+            float n2=(float)Math.sqrt(v2x*v2x+v2y*v2y);
+            if(n1>180f&&n2>180f&&(v1x*v2x+v1y*v2y)/(n1*n2)<0.574f)corner[i]=true; }
+        // 分段弧长高斯加权平滑(sigma1.8mm,窗4.5mm),段端/尖角固定保真
+        java.util.List<float[]> out=new ArrayList<float[]>(n);
+        for(int i=0;i<n;i++)out.add(pts.get(i));
+        int lo=0;
+        for(int hi=1;hi<n;hi++){ if(!corner[hi])continue;
+            for(int i=lo+1;i<hi;i++){ double sw=0,sx=0,sy=0;
+                for(int j=lo;j<=hi;j++){ float d=Math.abs(cum[j]-cum[i]);
+                    if(d>450f)continue;
+                    double w=Math.exp(-(d*d)/(2.0*180.0*180.0));
+                    sw+=w; sx+=w*pts.get(j)[0]; sy+=w*pts.get(j)[1]; }
+                out.set(i,new float[]{(float)(sx/sw),(float)(sy/sw)}); }
+            lo=hi; }
+        return out; }
+    Path smoothBrushPath(java.util.List<float[]> raw,float ox,float oy,float scale){
+        java.util.List<float[]> pts=smoothBrushPoints(raw); Path path=new Path();
+        if(pts.isEmpty())return path;
+        float[] f=pts.get(0); path.moveTo((f[0]-ox)*scale,(f[1]-oy)*scale);
+        if(pts.size()==2){ float[] l=pts.get(1);
+            path.lineTo((l[0]-ox)*scale,(l[1]-oy)*scale); return path; }
+        // 中点二次贝塞尔:采样点作控制点,相邻中点作锚点,曲线顺滑且贴合原迹
+        for(int i=1;i<pts.size()-1;i++){ float[] pt=pts.get(i),nx=pts.get(i+1);
+            path.quadTo((pt[0]-ox)*scale,(pt[1]-oy)*scale,
+                ((pt[0]+nx[0])/2f-ox)*scale,((pt[1]+nx[1])/2f-oy)*scale); }
+        float[] l=pts.get(pts.size()-1);
+        path.lineTo((l[0]-ox)*scale,(l[1]-oy)*scale); return path; }
     String brushLayerLabel(){ return brushUpper?"上层覆盖文字":"下层背景衬文字"; }
     void hideKeyboardNow(){ try{ InputMethodManager imm=(InputMethodManager)
             getSystemService(INPUT_METHOD_SERVICE);
@@ -4065,8 +4467,9 @@ public class MainActivity extends Activity {
         if(brushStroke.isEmpty()||brushStrokePage<0||brushStrokePage>=doc.pages.size()){
             brushStroke.clear(); brushStrokePage=-1; return; }
         OfficeDual.Page p=doc.pages.get(brushStrokePage);
+        java.util.List<float[]> smoothPts=smoothBrushPoints(brushStroke);
         float minX=Float.MAX_VALUE,minY=Float.MAX_VALUE,maxX=-Float.MAX_VALUE,maxY=-Float.MAX_VALUE;
-        for(float[] pt:brushStroke){ minX=Math.min(minX,pt[0]); minY=Math.min(minY,pt[1]);
+        for(float[] pt:smoothPts){ minX=Math.min(minX,pt[0]); minY=Math.min(minY,pt[1]);
             maxX=Math.max(maxX,pt[0]); maxY=Math.max(maxY,pt[1]); }
         float widthUnits=Math.max(3.5f,brushStrokeWidth*35.28f); // 细度按pt换1/100mm
         float pad=widthUnits/2f+40f;
@@ -4081,15 +4484,11 @@ public class MainActivity extends Activity {
         bp.setColor(brushStrokeColor); bp.setStyle(Paint.Style.STROKE);
         bp.setStrokeWidth(Math.max(1f,widthUnits*scale));
         bp.setStrokeCap(Paint.Cap.ROUND); bp.setStrokeJoin(Paint.Join.ROUND);
-        if(brushStroke.size()==1){ float[] pt=brushStroke.get(0);
+        if(smoothPts.size()==1){ float[] pt=smoothPts.get(0);
             bp.setStyle(Paint.Style.FILL);
             c.drawCircle((pt[0]-bx)*scale,(pt[1]-by)*scale,
                 Math.max(1f,widthUnits*scale/2f),bp); }
-        else { Path path=new Path();
-            float[] f=brushStroke.get(0); path.moveTo((f[0]-bx)*scale,(f[1]-by)*scale);
-            for(int i=1;i<brushStroke.size();i++){ float[] pt=brushStroke.get(i);
-                path.lineTo((pt[0]-bx)*scale,(pt[1]-by)*scale); }
-            c.drawPath(path,bp); }
+        else c.drawPath(smoothBrushPath(brushStroke,bx,by,scale),bp);
         ByteArrayOutputStream bos=new ByteArrayOutputStream();
         bmp.compress(Bitmap.CompressFormat.PNG,100,bos); bmp.recycle();
         byte[] fd=bos.toByteArray();
@@ -4106,7 +4505,7 @@ public class MainActivity extends Activity {
         if(upper)p.boxes.add(b); else p.boxes.add(0,b);
         sel=-1; // LX2.3 松手不自动选中,蓝选框不盖笔画,笔画原位可见
         refresh();
-        msg("笔画已直接画在文档页内，独立锚点图层（"
+        msg("画笔顺畅平滑：直线不凹凸曲扭，尖角细节保留。笔画已直接画在文档页内，独立锚点图层（"
             +(upper?"上层覆盖文字":"下层背景衬文字")+"，细度 "
             +String.format(Locale.CHINA,"%.1f",wUsed)
             +"，细度只影响新笔画，不能直接调大小改已画；笔画原位精确贴包围盒，松手不自动选中选框不盖笔画，旧文件笔画一并恢复显示）"); }
@@ -4705,10 +5104,13 @@ public class MainActivity extends Activity {
         for(OfficeDual.Box b:src.boxes){ OfficeDual.Box c=new OfficeDual.Box(b.x,b.y,b.w,b.h,b.text,b.font);
             c.kind=b.kind; c.style=b.style; c.ref=b.ref; p.boxes.add(c); }
         doc.pages.add(pageIdx+1,p); pageIdx++; sel=-1; refresh(); msg("已复制页"); }};}
-    Runnable rDelPage(){return new Runnable(){public void run(){ if(ro())return; if(layoutGuard("删除页"))return; pushUndo();
-        if(doc.pages.size()<=1){msg("只剩一页，不能删除");return;}
+    Runnable rDelPage(){return new Runnable(){public void run(){ if(ro())return; if(layoutGuard("移除页"))return;
+        if(doc.pages.size()<=1){msg("只剩一页，不能移除");return;}
+        pushUndo(); OfficeDual.Page pg=doc.pages.get(pageIdx);
+        if(!writeRemoval("page","第"+(pageIdx+1)+"页",pageIdx,pg.w,pg.h,-1,
+                new ArrayList<OfficeDual.Box>(pg.boxes),null,"","0"))return;
         doc.pages.remove(pageIdx); pageIdx=Math.min(pageIdx,doc.pages.size()-1);
-        sel=-1; refresh(); msg("已删除页"); }};}
+        sel=-1; refresh(); msg("已移除页到移除站（移除不是删除，可恢复）"); }};}
     Runnable rMovePage(final int d){return new Runnable(){public void run(){ if(ro())return; if(layoutGuard("移动页"))return; pushUndo();
         int to=pageIdx+d; if(to<0||to>=doc.pages.size()){msg("已到头");return;}
         OfficeDual.Page p=doc.pages.remove(pageIdx); doc.pages.add(to,p);
@@ -4720,8 +5122,9 @@ public class MainActivity extends Activity {
         public void run(String fn){
         startCreateDoc("application/zip",fn,REQ_ZIP_OUT); }}); }};}
     Runnable rZipIn(){return new Runnable(){public void run(){
+        msg("整包导入只收 .zip（包内按白名单收，未知文件跳过明示）");
         Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("*/*"); startActivityForResult(i,REQ_ZIP_IN); }};}
+        i.setType("application/zip"); startActivityForResult(i,REQ_ZIP_IN); }};}
     /** One-tap device transfer: all recent docs (private copies) + recent index into one ZIP. */
     void exportZip(Uri dest) throws Exception {
         ZipOutputStream z=new ZipOutputStream(getContentResolver().openOutputStream(dest));
@@ -4789,14 +5192,23 @@ public class MainActivity extends Activity {
                 if(pp.length>=4)nameByEntry.put(pp[3],pp[0]); }
             for(String[] g:got)if(nameByEntry.containsKey(g[0]))backup=true; }
         final List<String[]> batch=new ArrayList<String[]>();
-        int[] counts=new int[6];
+        int[] counts=new int[6]; int skippedUnknown=0;
         for(String[] g:got){
             if(backup&&g[0].equals("recent.txt"))continue; // 备份索引本身不算文档
             String name=nameByEntry.get(g[0]);
             if(name==null)name=ZipFiles.displayName(g[0]);
+            int kk=kindOfFile(name,new File(g[1]));
+            // LX4.6 包内白名单:未知二进制/不支持后缀跳过明示,不进最近不假装导入
+            if(kk==ZipFiles.BINARY||ZipFiles.isRejectExt(g[0])
+                    ||(kk==ZipFiles.ARCHIVE&&!ZipFiles.ext(g[0]).equals("zip"))){
+                skippedUnknown++; new File(g[1]).delete(); continue; }
             batch.add(new String[]{name,g[1]});
-            counts[kindOfFile(name,new File(g[1]))]++; } // 6.2 计数也按魔数,备份包标题名不误判
-        final String note=limitNote; final int[] fc=counts;
+            counts[kk]++; } // 6.2 计数也按魔数,备份包标题名不误判
+        if(batch.isEmpty())throw new Exception(
+            "ZIP 里没有白名单内文件，未知文件已跳过 "+skippedUnknown+" 个，明确拒绝整包导入");
+        final String note=limitNote+(skippedUnknown>0
+            ?(limitNote.length()>0?"；":"")+"白名单外未知文件跳过 "+skippedUnknown+" 个":"");
+        final int[] fc=counts;
         postUi(new Runnable(){public void run(){
             addRecentBatch(batch); showHome();
             StringBuilder sb=new StringBuilder("已导入整包 ZIP：全部 "+batch.size()+" 个文件进 Office");
@@ -4805,7 +5217,7 @@ public class MainActivity extends Activity {
             for(int i=0;i<6;i++)if(fc[i]>0){ if(parts.length()>0)parts.append(" · ");
                 parts.append(kl[i]).append(" ").append(fc[i]); }
             if(parts.length()>0)sb.append("（").append(parts).append("）");
-            sb.append("，点代码文件可预览");
+            sb.append("，点代码文件可预览，未知格式不在白名单内已跳过");
             if(note.length()>0)sb.append("；注意：").append(note);
             msg(sb.toString()); }}); }
     /** 整包导入批量进最近:一次合并保存(旧逐个 addRecent 会 O(n²) 且被 30 条上限截断)。 */
@@ -4825,9 +5237,15 @@ public class MainActivity extends Activity {
         saveRecent(list); refreshRecent(); }
     /** 6.0 导入文件预览分流:代码/文本等宽行号预览,图片预览,压缩包可再整包导入,
      *  其余二进制明示已保存暂无预览。 */
+    void showSvgSource(String name,byte[] data){
+        String text=ZipFiles.decodePreview(data,200000);
+        TextView tv=label(ZipFiles.withLineNumbers(text,2000),12,DARK,false);
+        tv.setTypeface(Typeface.MONOSPACE); tv.setPadding(dp(12),dp(8),dp(12),dp(8));
+        ScrollView sv=new ScrollView(this); sv.addView(tv);
+        dlg(name+" · SVG 源码").setView(sv).setNegativeButton("关闭",null).show(); }
     void previewImportedFile(final String name,final File f){
         // 6.2 安全网:任何入口进来先按魔数识别,真文档直接进编辑器,
-        // 不因显示名是标题/后缀陌生(陌生后缀/无后缀)就报暂无预览。
+        // 不因显示名是标题/后缀陌生(.SynPA/无后缀)就报暂无预览。
         final int k=kindOfFile(name,f);
         if(k==ZipFiles.DOC){
             curPrivatePath=f.getAbsolutePath(); msg("按内容魔数识别为文档，正在打开…");
@@ -4910,21 +5328,35 @@ public class MainActivity extends Activity {
             }catch(final Throwable ex){ postUi(new Runnable(){public void run(){
                 msg("代码编辑打开失败: "+CoreLogic.errText(ex)); }}); } }}); return; }
         if(k==ZipFiles.IMAGE){
+            // LX4.7 图片全格式真预览:SVG/TIFF等自研解码,系统格式走系统,解不了明示
             submitBg(new Runnable(){public void run(){ try{
-                BitmapFactory.Options bo=new BitmapFactory.Options(); bo.inJustDecodeBounds=true;
-                BitmapFactory.decodeFile(f.getAbsolutePath(),bo);
-                int sample=1; while(bo.outWidth/sample>2048||bo.outHeight/sample>2048)sample*=2;
-                BitmapFactory.Options o2=new BitmapFactory.Options(); o2.inSampleSize=sample;
-                final Bitmap bmp=BitmapFactory.decodeFile(f.getAbsolutePath(),o2);
-                final int iw=bo.outWidth,ih=bo.outHeight;
+                if(f.length()>64L*1024*1024)throw new Exception("图片超过 64MB,不预览防内存爆");
+                final byte[] data=readAll(new FileInputStream(f));
+                final ImageCodecs.Result res=ImageCodecs.decode(name,data,2048);
                 postUi(new Runnable(){public void run(){
-                    if(bmp==null){ msg("图片解码不了，已保存原文件："+name); return; }
-                    ImageView iv=new ImageView(MainActivity.this); iv.setImageBitmap(bmp);
+                    if(res.bmp==null){
+                        AlertDialog.Builder b=dlg(name+" · 图片预览解不了")
+                            .setMessage(res.format+" · "+ZipFiles.humanSize(f.length())
+                                +"\n\n"+res.error+"\n原文件已完整保存在最近列表,长按可导出到所选位置。")
+                            .setNegativeButton("关闭",null);
+                        if(ImageCodecs.isSvg(data))b.setPositiveButton("查看 SVG 源码",
+                            new DialogInterface.OnClickListener(){
+                                public void onClick(DialogInterface d,int w){
+                                    showSvgSource(name,data); }});
+                        b.show(); return; }
+                    ImageView iv=new ImageView(MainActivity.this); iv.setImageBitmap(res.bmp);
                     iv.setAdjustViewBounds(true); iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                     ScrollView sv=new ScrollView(MainActivity.this); sv.addView(iv);
-                    dlg(name)
-                        .setMessage("图片预览 · "+iw+"×"+ih+" · "+ZipFiles.humanSize(f.length()))
-                        .setView(sv).setNegativeButton("关闭",null).show(); }});
+                    AlertDialog.Builder b=dlg(name)
+                        .setMessage("图片预览 · "+res.format+" · "
+                            +(res.w>0?res.w+"×"+res.h+" · ":"")+ZipFiles.humanSize(f.length())
+                            +(res.note.length()>0?"\n"+res.note:""))
+                        .setView(sv).setNegativeButton("关闭",null);
+                    if(ImageCodecs.isSvg(data))b.setPositiveButton("查看 SVG 源码",
+                        new DialogInterface.OnClickListener(){
+                            public void onClick(DialogInterface d,int w){
+                                showSvgSource(name,data); }});
+                    b.show(); }});
             }catch(final Throwable ex){ postUi(new Runnable(){public void run(){
                 msg("图片预览失败: "+CoreLogic.errText(ex)); }}); } }}); return; }
         if(k==ZipFiles.ARCHIVE){ // 6.2 魔数是压缩包就给整包导入,不限后缀名
@@ -4934,7 +5366,7 @@ public class MainActivity extends Activity {
             AlertDialog.Builder ab=dlg(name)
                 .setMessage("压缩包（按内容魔数识别）· "+ZipFiles.humanSize(f.length())
                     +(zipHead?"\n已导入保存。可以把里面全部文件再整包导入进 Office（代码可预览）。"
-                             :"\n已导入保存。此压缩格式暂不能整包展开，暂无此类预览，不假装能打开。"))
+                             :"\n此压缩格式不在白名单内，只收 .zip 整包与 .part 分片，明确拒绝打开，不假装能打开。"))
                 .setNegativeButton("关闭",null);
             if(zipHead)ab.setPositiveButton("导入此 ZIP 全部文件",new DialogInterface.OnClickListener(){
                     public void onClick(DialogInterface d,int w){
@@ -4943,11 +5375,11 @@ public class MainActivity extends Activity {
                             catch(final Throwable ex){ postUi(new Runnable(){public void run(){
                                 msg("导入ZIP失败: "+CoreLogic.errText(ex)); }}); } }}); }});
             ab.show(); return; }
-        dlg(name)
-            .setMessage((k==ZipFiles.BINARY?"文件":ZipFiles.kindLabel(k)+"文件")
-                +" · "+ZipFiles.humanSize(f.length())
-                +"\n已按内容魔数识别并完整导入保存在 Office 内，暂无此类预览，不假装能打开。长按最近列表可删除。")
-            .setNegativeButton("关闭",null).show(); }
+        dlg("不支持导入 · 已明确拒绝")
+            .setMessage(name+" · "+ZipFiles.humanSize(f.length())
+                +"\n未知格式不在导入白名单内，明确拒绝打开，不假装能打开。\n\n"
+                +ZipFiles.SUPPORTED_IMPORT_LIST)
+            .setPositiveButton("知道了",null).show(); }
 
     Runnable rExportZipMenu(){return new Runnable(){public void run(){
         dlg("导出备份")
@@ -6240,8 +6672,15 @@ public class MainActivity extends Activity {
         submitBg(new Runnable(){public void run(){ try{
             InputStream in=getContentResolver().openInputStream(u);
             byte[] data=readAll(in); in.close();
+            // LX4.6 白名单闸:未知格式明确拒绝,不保存不进最近,不假装打开
+            final String reject=ZipFiles.importRejectReason(name,data,false);
+            if(reject!=null){ postUi(new Runnable(){public void run(){
+                dlg("不支持导入 · 已明确拒绝")
+                    .setMessage(name+"\n"+reject+"\n\n"+ZipFiles.SUPPORTED_IMPORT_LIST)
+                    .setPositiveButton("知道了",null).show();
+                msg("已拒绝导入 "+name+"："+reject); }}); return; }
             final String loc=persistImport(data,name);
-            // 6.2:读入后按内容魔数判,显示名无后缀/陌生后缀/改后缀的真文档也进编辑器;
+            // 6.2:读入后按内容魔数判,显示名无后缀/.SynPA/改后缀的真文档也进编辑器;
             // 真 ZIP(魔数 PK 且非文档容器)才整包导入,UOTX 改名 .zip 不再被当压缩包吞掉。
             int k2=loc!=null?kindOfFile(name,new File(loc)):ZipFiles.kind(name);
             if(k2==ZipFiles.ARCHIVE&&ZipFiles.isZipHead(data,Math.min(data.length,4))
@@ -6289,7 +6728,70 @@ public class MainActivity extends Activity {
         for(Map.Entry<String,byte[]> en:parts.entrySet())
             if(en.getKey().startsWith("media/")){d.media.put(en.getKey(),en.getValue());
                 d.media.put(en.getKey().substring(en.getKey().lastIndexOf('/')+1),en.getValue());}
+        // LX4.7 .uolt 附件恢复:attach/ 部件回 attachments/ 媒体,无附件盒的补盒
+        for(Map.Entry<String,byte[]> en:parts.entrySet()){
+            String k=en.getKey(); if(!k.startsWith("attach/"))continue;
+            String an=k.substring("attach/".length());
+            if(an.length()==0)continue;
+            d.media.put("attachments/"+an,en.getValue());
+            boolean hasBox=false;
+            for(OfficeDual.Page pg:d.pages)for(OfficeDual.Box b:pg.boxes)
+                if(OfficeDual.refBase(b).equals("attach:attachments/"+an))hasBox=true;
+            if(!hasBox&&!d.pages.isEmpty()){
+                OfficeDual.Box b=new OfficeDual.Box(2000,5000,14000,1100,
+                    "📎 "+an+"（"+ZipFiles.humanSize(en.getValue().length)+"，单击导出）",130);
+                b.ref="attach:attachments/"+an;
+                d.pages.get(0).boxes.add(b); } }
         return d; }
+    /** LX4.7 附件列表:选择打开副文件或提取到所选位置。 */
+    void showAttachmentList(){
+        final java.util.Map<String,byte[]> atts=lxAttachments();
+        if(atts.isEmpty()){ msg("当前文档没有挂载附件"); return; }
+        final String[] names=atts.keySet().toArray(new String[0]);
+        String[] items=new String[names.length];
+        for(int i=0;i<names.length;i++)items[i]="📎 "+names[i]+"（"
+            +ZipFiles.humanSize(atts.get(names[i]).length)+"）";
+        dlg("附件列表 · 选择打开或提取").setItems(items,
+            new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int w){
+                final String an=names[w]; final byte[] data=atts.get(an);
+                dlg(an).setMessage("副文件附件 · "+ZipFiles.humanSize(data.length)
+                        +"\n打开:按格式预览或进编辑器;提取:原样保存到所选位置,字节不改。")
+                    .setPositiveButton("打开副文件",new DialogInterface.OnClickListener(){
+                        public void onClick(DialogInterface d2,int w2){ openAttachment(an,data); }})
+                    .setNeutralButton("提取附件",new DialogInterface.OnClickListener(){
+                        public void onClick(DialogInterface d2,int w2){
+                            pendingAttachRef="attachments/"+an;
+                            askExportName("提取附件",an,new NamePick(){
+                                public void run(String fn){
+                                    startCreateDoc(mimeForExportName(fn),fn,REQ_ATTACH_OUT); }}); }})
+                    .setNegativeButton("取消",null).show(); }})
+            .setNegativeButton("关闭",null).show(); }
+    void openAttachment(final String an,final byte[] data){
+        int k=ZipFiles.kind(an);
+        int sk=ZipFiles.sniffKind(data,Math.min(data.length,65536));
+        if(sk>=0)k=sk;
+        if(k==ZipFiles.DOC){ msg("正在打开副文件 "+an+" …");
+            submitBg(new Runnable(){public void run(){ try{ parseAndApply(data,an); }
+                catch(final Throwable e){ postUi(new Runnable(){public void run(){
+                    msg("副文件打开失败: "+CoreLogic.errText(e)); }}); } }}); return; }
+        if(k==ZipFiles.IMAGE||ZipFiles.previewableText(k)){
+            submitBg(new Runnable(){public void run(){ try{
+                File dir=new File(getCacheDir(),"attach-open"); dir.mkdirs();
+                final File f=new File(dir,ZipFiles.baseName(an));
+                FileOutputStream o=new FileOutputStream(f); o.write(data); o.close();
+                postUi(new Runnable(){public void run(){ previewImportedFile(an,f); }});
+            }catch(final Throwable e){ postUi(new Runnable(){public void run(){
+                msg("副文件打开失败: "+CoreLogic.errText(e)); }}); } }}); return; }
+        dlg("副文件暂不能直接打开")
+            .setMessage(an+" · "+ZipFiles.humanSize(data.length)
+                +"\n此格式不在预览白名单内,明确不假装打开;可提取到所选位置后用其他应用打开。")
+            .setPositiveButton("提取附件",new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface d,int w){
+                    pendingAttachRef="attachments/"+an;
+                    askExportName("提取附件",an,new NamePick(){
+                        public void run(String fn){
+                            startCreateDoc(mimeForExportName(fn),fn,REQ_ATTACH_OUT); }}); }})
+            .setNegativeButton("取消",null).show(); }
     void parseAndApply(final byte[] data,final String name) throws Exception {
         long t0=System.nanoTime(); final int gen=++openGen;
         if(MicbTools.isMicb(data)){ postUi(new Runnable(){public void run(){
@@ -6398,11 +6900,19 @@ public class MainActivity extends Activity {
             zo.close(); nd=OfdTools.parseOfd(zb.toByteArray(),name);
             nd.media.putAll(mediaParts); nd.fontParts.putAll(fontParts);
             openStats="XML参考层恢复 "+OfdTools.lastStats; }
+        else if(UolsExport.isUols(data)){ nd=UolsExport.parse(data,name);
+            openStats=UolsExport.lastImportStats; }
         else if(DocxTools.isDocx(data)){ nd=DocxTools.parse(data,name); isDocx=true; }
         else if(data.length>5&&data[0]=='%'&&data[1]=='P'){ isPdf=true; nd=parsePdfDoc(data,name); openStats=PdfTextTools.lastStats; }
         }
-        if(nd==null){ postUi(new Runnable(){public void run(){
-            msg("无法识别的文件(需 .uotx 双套、.pdf、.docx 或 .ofd)"); }}); return; }
+        if(nd==null){ final String reason=ZipFiles.importRejectReason(name,data,false);
+            postUi(new Runnable(){public void run(){
+            dlg("不支持导入 · 已明确拒绝")
+                .setMessage(name+"\n"+(reason!=null?reason
+                    :"内容不在导入白名单内,明确拒绝,不会假装打开")
+                    +"\n\n"+ZipFiles.SUPPORTED_IMPORT_LIST)
+                .setPositiveButton("知道了",null).show();
+            msg("已拒绝导入 "+name); }}); return; }
         final OfficeDual.Doc fd=nd; final boolean fpdf=isPdf,fdocx=isDocx,fdesign=isDesign;
         // 8.3 打开校验:双套哈希锁不一致第一时间预警(IR完好可一键修复)
         final UotxTools.Detect sealDet=(data.length>20&&data[0]=='%')
@@ -6426,6 +6936,24 @@ public class MainActivity extends Activity {
                 +(doc.layoutDigest!=null&&doc.layoutDigest.length()==64
                     &&!doc.layoutDigest.equals(OfficeDual.layoutDigest(doc))
                     ?" ⚠布局指纹不一致":""));
+            // LX4.7 文件挂载了另一文件:导入后先选打开主文件还是副文件
+            final java.util.Map<String,byte[]> atts=lxAttachments();
+            if(!atts.isEmpty()&&!sealBad){
+                StringBuilder sb=new StringBuilder();
+                sb.append("主文件：").append(doc.title).append("（").append(doc.pages.size()).append(" 页）\n");
+                sb.append("副文件附件 ").append(atts.size()).append(" 个：");
+                for(Map.Entry<String,byte[]> e:atts.entrySet())
+                    sb.append("\n· ").append(e.getKey()).append("（")
+                      .append(ZipFiles.humanSize(e.getValue().length)).append("）");
+                sb.append("\n\n先打开哪个？附件也可以在列表里打开或提取到所选位置。");
+                dlg("文件挂载了附件 · 先打开哪个")
+                    .setMessage(sb.toString())
+                    .setPositiveButton("打开主文件",null)
+                    .setNegativeButton("先打开副文件",new DialogInterface.OnClickListener(){
+                        public void onClick(DialogInterface d,int w){ showAttachmentList(); }})
+                    .setNeutralButton("附件列表提取",new DialogInterface.OnClickListener(){
+                        public void onClick(DialogInterface d,int w){ showAttachmentList(); }})
+                    .show(); }
             if(sealBad){
                 dlg("⚠ 双套哈希校验锁预警")
                  .setMessage("文件双套同步性已被破坏（疑外部纯 PDF 工具改过）：\n"
@@ -7756,11 +8284,7 @@ public class MainActivity extends Activity {
                 if(brushStroke.size()==1){ float[] pt=brushStroke.get(0);
                     bp.setStyle(Paint.Style.FILL);
                     c.drawCircle(pt[0]*sx,pt[1]*sx,Math.max(1f,brushStrokeWidth*35.28f*sx/2f),bp); }
-                else { Path path=new Path(); float[] f=brushStroke.get(0);
-                    path.moveTo(f[0]*sx,f[1]*sx);
-                    for(int i=1;i<brushStroke.size();i++){ float[] pt=brushStroke.get(i);
-                        path.lineTo(pt[0]*sx,pt[1]*sx); }
-                    c.drawPath(path,bp); } }
+                else c.drawPath(smoothBrushPath(brushStroke,0,0,sx),bp); }
             // LX1.6 磁吸辅助线:精调捕获时品红线贯穿页,粗调屏蔽
             if((moved||doubleMoving)&&lxGuide!=null&&(lxGuide[0]>=0||lxGuide[1]>=0)){
                 paintStroke.setStyle(Paint.Style.STROKE);
@@ -7904,16 +8428,19 @@ public class MainActivity extends Activity {
                     brushStroke.clear(); brushStrokePage=pageIdx;
                     brushStrokeColor=brushColor; brushStrokeWidth=brushWidth;
                     brushStrokeUpper=brushUpper;
-                    brushStroke.add(new float[]{cx,cy}); invalidate(); return true; }
+                    addBrushPoint(cx,cy); invalidate(); return true; }
                 if(act==MotionEvent.ACTION_MOVE&&brushStrokePage==pageIdx){
                     // 批量历史点一并收,笔画跟手不丢点
                     for(int h=0;h<ev.getHistorySize();h++){
                         float hx=Math.max(0,Math.min(p.w,(ev.getHistoricalX(h)-ox)/sx));
                         float hy=Math.max(0,Math.min(p.h,(ev.getHistoricalY(h)-oy)/sx));
-                        brushStroke.add(new float[]{hx,hy}); }
-                    brushStroke.add(new float[]{cx,cy}); invalidate(); return true; }
+                        addBrushPoint(hx,hy); }
+                    addBrushPoint(cx,cy); invalidate(); return true; }
                 if(act==MotionEvent.ACTION_UP&&brushStrokePage==pageIdx){
-                    brushStroke.add(new float[]{cx,cy});
+                    // 抬笔终点必须保真:绕过去抖阈值直接收尾点
+                    if(brushStroke.isEmpty()||brushStroke.get(brushStroke.size()-1)[0]!=cx
+                        ||brushStroke.get(brushStroke.size()-1)[1]!=cy)
+                        brushStroke.add(new float[]{cx,cy});
                     commitBrushStroke(); invalidate(); return true; }
                 if(act==MotionEvent.ACTION_CANCEL){
                     brushStroke.clear(); brushStrokePage=-1; invalidate(); return true; }

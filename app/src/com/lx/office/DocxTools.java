@@ -182,7 +182,7 @@ final class DocxTools {
                         y+=Math.max(300,pr.font*35/10); continue; }
                     int lineH=(int)(pr.font/10f*35.2778f*1.35f);
                     if(pr.line>0)lineH=Math.max(lineH,twip(pr.line));
-                    // 4.2:长段落按页切分,整盒溢出会被裁掉(大文件只剩一页真凶之一)
+                    // 4.2:长段落按页切分,整盒溢出会被裁掉(长文档只剩一页真凶之一)
                     String rest=seg; boolean firstChunk=true;
                     while(rest.length()>0){
                     int avail=bottom-y-(firstChunk?pr.before:0);
@@ -210,6 +210,13 @@ final class DocxTools {
                             if(y>bottom){ page=newPage(doc,pageW,pageH); y=mT; } } } }
             } else if(cn.equals("tbl")){
                 tables++;
+                // LX4.6 浮动真表格(tblpPr 钉页坐标)导入回原位,不按流式排到文末
+                int tblX=-1,tblY=-1,flowYBefore=y;
+                Element tblp=kid(kid(child,"tblPr"),"tblpPr");
+                if(tblp!=null){ int px=attrInt(tblp,"tblpX",-1),py=attrInt(tblp,"tblpY",-1);
+                    if(px>=0)tblX="page".equals(attr(tblp,"horzAnchor"))?twip(px):mL+twip(px);
+                    if(py>=0)tblY="page".equals(attr(tblp,"vertAnchor"))?twip(py):mT+twip(py); }
+                if(tblY>=0)y=tblY;
                 List<Integer> cols=new ArrayList<Integer>();
                 Element grid=kid(child,"tblGrid");
                 if(grid!=null)for(Element gc:kids(grid,"gridCol"))
@@ -220,7 +227,8 @@ final class DocxTools {
                     for(int i=0;i<nCol;i++)cols.add(contentW/Math.max(1,nCol)); }
                 int sum=0; for(int c:cols)sum+=c;
                 if(sum<=0){ cols.clear(); for(int i=0;i<nCol;i++)cols.add(contentW/Math.max(1,nCol)); sum=contentW; }
-                for(int i=0;i<cols.size();i++)cols.set(i,(int)((long)cols.get(i)*contentW/sum));
+                // LX4.6 浮动表(tblpPr)列宽原样不缩放,锚定坐标往返不漂;流式表才缩放贴内容宽
+                if(tblY<0)for(int i=0;i<cols.size();i++)cols.set(i,(int)((long)cols.get(i)*contentW/sum));
                 for(Element tr:rows){
                     List<Element> cells=kids(tr,"tc");
                     List<String> texts=new ArrayList<String>();
@@ -251,8 +259,8 @@ final class DocxTools {
                         if(cw<=0)cw=contentW/Math.max(1,nCol);
                         int lines=estLines(texts.get(i),110,Math.max(1500,cw-300));
                         rowH=Math.max(rowH,lines*560+300); ci+=spans.get(i); }
-                    if(y+rowH>bottom&&y>mT){ page=newPage(doc,pageW,pageH); y=mT; }
-                    ci=0; int cx=mL;
+                    if(tblY<0&&y+rowH>bottom&&y>mT){ page=newPage(doc,pageW,pageH); y=mT; }
+                    ci=0; int cx=tblX>=0?tblX:mL;
                     boolean header=kid(kid(tr,"trPr"),"tblHeader")!=null;
                     for(int i=0;i<cells.size();i++){
                         int cw=0; for(int s2=0;s2<spans.get(i)&&ci+s2<cols.size();s2++)cw+=cols.get(ci+s2);
@@ -261,7 +269,7 @@ final class DocxTools {
                         b.style=header?1:0; page.boxes.add(b);
                         cx+=cw; ci+=spans.get(i); }
                     y+=rowH; }
-                y+=400;
+                if(tblY>=0)y=flowYBefore; else y+=400;
             } }
         if(doc.pages.isEmpty())newPage(doc,pageW,pageH);
         addHeaderFooter(doc,parts,styleMap,defSz[0],pageW,pageH,mL,contentW);
@@ -409,7 +417,19 @@ final class DocxTools {
             if(sb.toString().trim().length()>0){
                 OfficeDual.Box b=new OfficeDual.Box(x,y,w,h,sb.toString(),font);
                 b.style=bold?1:0; page.boxes.add(b); tbs++; } }
-        if(imgs==0&&tbs==0)return null;
+        if(imgs==0&&tbs==0){
+            // LX4.6 锚定形状(无图无文本框)解析回形状图层,导出形状重开不丢
+            Element geom=descendant(dr,"prstGeom");
+            String prst=geom==null?null:attr(geom,"prst");
+            if(prst==null)return null;
+            String kind=prst.equals("roundRect")?"round":prst.equals("rightArrow")?"arrow"
+                :prst.equals("star5")?"star":prst;
+            OfficeDual.Box b=new OfficeDual.Box(x,y,w,h,"",160);
+            b.ref="shape:"+kind;
+            Element clr=descendant(dr,"srgbClr");
+            String cv=clr==null?null:attr(clr,"val");
+            if(cv!=null&&cv.length()==6)OfficeDual.setFmt(b,"c","FF"+cv);
+            page.boxes.add(b); tbs++; }
         return new int[]{w,floating?0:h,imgs,tbs}; }
     /** 页眉/页脚:段落与图片克隆到每一页,设计不丢。 */
     static void addHeaderFooter(OfficeDual.Doc doc,Map<String,byte[]> parts,
@@ -459,4 +479,297 @@ final class DocxTools {
                         OfficeDual.Box c=new OfficeDual.Box(b.x,b.y,b.w,b.h,b.text,b.font);
                         c.kind=b.kind; c.style=b.style; c.ref=b.ref; pg.boxes.add(c); }
             }catch(Exception ex){} } }
+
+    // ---------- LX4.6 DOCX 导出:能导入就能导出,锚定保留画作 ----------
+    /** DOCX 是流式容器,但 wp:anchor 浮动锚定可钉页面坐标:文字=锚定文本框,
+     *  表格=浮动真表格(tblpPr 钉页坐标),图片/画笔笔画=锚定图片(笔画透明PNG原图),
+     *  形状=锚定形状;relativeHeight 按图层序,上下层不乱。纯 Java 可桌面实测。
+     *  申报:隐藏/参考/已清除图层不导出(同其他格式);书签不导出;附件只留文字标签不嵌入;
+     *  字体用通用名(微软雅黑/Calibri),换设备字宽可能微漂,坐标锚点本身不漂。 */
+    static String lastExportStats="";
+    static long emuOf(int v){ return Math.max(1L,(long)v*360L); } // 1/100mm -> EMU
+    static int twipOf(int v){ return (int)Math.round(v*1440.0/2540.0); } // 1/100mm -> twip
+    static String hex6(int argb){ return String.format(Locale.US,"%06X",argb&0xFFFFFF); }
+    static String xesc(String t){ return OfficeDual.xmlEsc(t==null?"":t)
+        .replaceAll("[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]",""); }
+    static boolean docxSkip(OfficeDual.Box b){ return OfficeDual.exportSkipped(b); }
+    static String runXml(OfficeDual.Box b,String text){
+        int font=b.font>0?b.font:120;
+        if(OfficeDual.isSuper(b))font=(int)(font*0.65);
+        StringBuilder r=new StringBuilder("<w:r><w:rPr>");
+        r.append("<w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:eastAsia=\"Microsoft YaHei\"/>");
+        if((b.style&3)==1)r.append("<w:b/>");
+        if("1".equals(OfficeDual.fmtVal(b,"it"))||"italic".equals(OfficeDual.fmtVal(b,"d")))
+            r.append("<w:i/>");
+        if("1".equals(OfficeDual.fmtVal(b,"st")))r.append("<w:strike/>");
+        int col=OfficeDual.fmtColor(b,CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_LINK)
+            ?0xFF1B6AC9:0xFF1A1A1A);
+        r.append("<w:color w:val=\"").append(hex6(col)).append("\"/>");
+        r.append("<w:sz w:val=\"").append(Math.max(12,font/5)).append("\"/>");
+        r.append("<w:szCs w:val=\"").append(Math.max(12,font/5)).append("\"/>");
+        if("1".equals(OfficeDual.fmtVal(b,"ul"))||"underline".equals(OfficeDual.fmtVal(b,"d"))
+            ||CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_LINK))
+            r.append("<w:u w:val=\"single\"/>");
+        if(OfficeDual.isSuper(b))r.append("<w:vertAlign w:val=\"superscript\"/>");
+        String hl=OfficeDual.fmtVal(b,"hl");
+        Integer hla=hl.length()>0?ColorLogic.parseArgb(hl):null;
+        float[] hlk=hl.length()>0?ColorLogic.parseCmyk(hl):null;
+        if(hla!=null||hlk!=null)r.append("<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"")
+            .append(hex6(hla!=null?hla.intValue():ColorLogic.cmykToArgb(hlk))).append("\"/>");
+        r.append("</w:rPr>");
+        String[] lines=text.split("\n",-1);
+        for(int i=0;i<lines.length;i++){
+            if(i>0)r.append("<w:br/>");
+            if(lines[i].length()>0)r.append("<w:t xml:space=\"preserve\">")
+                .append(xesc(lines[i])).append("</w:t>"); }
+        return r.append("</w:r>").toString(); }
+    static String paraXml(OfficeDual.Box b,String text){
+        StringBuilder p=new StringBuilder("<w:p><w:pPr>");
+        int am=b.style&448;
+        if(am==64)p.append("<w:jc w:val=\"center\"/>");
+        else if(am==128)p.append("<w:jc w:val=\"right\"/>");
+        else if(am==192)p.append("<w:jc w:val=\"both\"/>");
+        else if(am==256)p.append("<w:jc w:val=\"distribute\"/>");
+        int[] pa=ParagraphLogic.decode(OfficeDual.fmtVal(b,"p"));
+        p.append("<w:spacing w:before=\"0\" w:after=\"0\" w:line=\"")
+         .append(Math.round(324*pa[3]/100.0)).append("\" w:lineRule=\"auto\"/>");
+        p.append("</w:pPr>").append(runXml(b,text)).append("</w:p>");
+        return p.toString(); }
+    static String anchorOpen(OfficeDual.Box b,int relH,int id,String name,String descr){
+        return "<w:r><w:drawing><wp:anchor simplePos=\"0\" relativeHeight=\""+relH
+            +"\" behindDoc=\"0\" locked=\"0\" layoutInCell=\"1\" allowOverlap=\"1\">"
+            +"<wp:simplePos x=\"0\" y=\"0\"/>"
+            +"<wp:positionH relativeFrom=\"page\"><wp:posOffset>"+(long)b.x*360L
+            +"</wp:posOffset></wp:positionH>"
+            +"<wp:positionV relativeFrom=\"page\"><wp:posOffset>"+(long)b.y*360L
+            +"</wp:posOffset></wp:positionV>"
+            +"<wp:extent cx=\""+emuOf(b.w)+"\" cy=\""+emuOf(b.h)+"\"/>"
+            +"<wp:effectExtent l=\"0\" t=\"0\" r=\"0\" b=\"0\"/><wp:wrapNone/>"
+            +"<wp:docPr id=\""+id+"\" name=\""+xesc(name)+"\" descr=\""+xesc(descr)+"\"/>"
+            +"<wp:cNvGraphicFramePr/>"; }
+    static String picXml(OfficeDual.Box b,int relH,int id,String rid,String name){
+        String flip=("1".equals(OfficeDual.fmtVal(b,"fh"))?" flipH=\"1\"":"")
+            +("1".equals(OfficeDual.fmtVal(b,"fv"))?" flipV=\"1\"":"");
+        return anchorOpen(b,relH,id,name,name)
+            +"<a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">"
+            +"<pic:pic><pic:nvPicPr><pic:cNvPr id=\""+id+"\" name=\""+xesc(name)+"\" descr=\""
+            +xesc(name)+"\"/><pic:cNvPicPr/></pic:nvPicPr>"
+            +"<pic:blipFill><a:blip r:embed=\""+rid+"\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>"
+            +"<pic:spPr><a:xfrm"+flip+"><a:off x=\"0\" y=\"0\"/><a:ext cx=\""+emuOf(b.w)
+            +"\" cy=\""+emuOf(b.h)+"\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom>"
+            +"</pic:spPr></pic:pic></a:graphicData></a:graphic>"
+            +"</wp:anchor></w:drawing></w:r>"; }
+    static String shapeXml(OfficeDual.Box b,int relH,int id,String prst,int fillArgb,
+            boolean noFill,boolean lineOnly,String text){
+        int alpha=OfficeDual.fmtAlpha(b);
+        String fill;
+        if(noFill)fill="<a:noFill/>";
+        else fill="<a:solidFill><a:srgbClr val=\""+hex6(fillArgb)+"\">"
+            +(alpha<255?"<a:alpha val=\""+(alpha*100000/255)+"\"/>":"")
+            +"</a:srgbClr></a:solidFill>";
+        String ln=lineOnly?"<a:ln w=\"19050\"><a:solidFill><a:srgbClr val=\""
+            +hex6(fillArgb)+"\"/></a:solidFill></a:ln>":"<a:ln><a:noFill/></a:ln>";
+        StringBuilder s=new StringBuilder(anchorOpen(b,relH,id,"LX图层","LX anchored layer"));
+        s.append("<a:graphic><a:graphicData uri=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\">")
+         .append("<wps:wsp><wps:cNvSpPr").append(text!=null?" txBox=\"1\"":"").append("/>")
+         .append("<wps:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"").append(emuOf(b.w))
+         .append("\" cy=\"").append(emuOf(b.h)).append("\"/></a:xfrm>")
+         .append("<a:prstGeom prst=\"").append(prst).append("\"><a:avLst/></a:prstGeom>")
+         .append(fill).append(ln).append("</wps:spPr>");
+        if(text!=null)s.append("<wps:txbx><w:txbxContent>").append(paraXml(b,text))
+            .append("</w:txbxContent></wps:txbx>");
+        s.append("<wps:bodyPr rot=\"0\" vert=\"horz\" wrap=\"square\" lIns=\"0\" tIns=\"0\" ")
+         .append("rIns=\"0\" bIns=\"0\" anchor=\"t\" anchorCtr=\"0\"><a:noAutofit/></wps:bodyPr>")
+         .append("</wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>");
+        return s.toString(); }
+    static String tableXml(OfficeDual.Page pg,OfficeDual.Box first){
+        OfficeDual.Box[][] g=OfficeDual.mdTableGrid(OfficeDual.mdTableCells(pg,first));
+        int rows=g.length,cols=rows>0?g[0].length:0;
+        int minX=Integer.MAX_VALUE,minY=Integer.MAX_VALUE;
+        int[] colW=new int[cols]; int[] rowH=new int[rows];
+        for(int r=0;r<rows;r++)for(int c=0;c<cols;c++){ OfficeDual.Box b=g[r][c];
+            if(b==null)continue;
+            minX=Math.min(minX,b.x); minY=Math.min(minY,b.y);
+            colW[c]=Math.max(colW[c],b.w); rowH[r]=Math.max(rowH[r],b.h); }
+        if(minX==Integer.MAX_VALUE){minX=first.x;minY=first.y;}
+        int totalW=0; for(int c=0;c<cols;c++){ if(colW[c]<=0)colW[c]=3000; totalW+=colW[c]; }
+        StringBuilder t=new StringBuilder("<w:tbl><w:tblPr>");
+        t.append("<w:tblpPr w:leftFromText=\"0\" w:rightFromText=\"0\" w:topFromText=\"0\" ")
+         .append("w:bottomFromText=\"0\" w:vertAnchor=\"page\" w:horzAnchor=\"page\" w:tblpX=\"")
+         .append(twipOf(minX)).append("\" w:tblpY=\"").append(twipOf(minY)).append("\"/>");
+        t.append("<w:tblOverlap w:val=\"overlap\"/>");
+        t.append("<w:tblW w:w=\"").append(twipOf(totalW)).append("\" w:type=\"dxa\"/>");
+        t.append("<w:tblBorders>");
+        for(String edge:new String[]{"top","left","bottom","right","insideH","insideV"})
+            t.append("<w:").append(edge)
+             .append(" w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/>");
+        t.append("</w:tblBorders><w:tblLayout w:type=\"fixed\"/>");
+        t.append("<w:tblCellMar><w:top w:w=\"0\" w:type=\"dxa\"/><w:left w:w=\"60\" w:type=\"dxa\"/>")
+         .append("<w:bottom w:w=\"0\" w:type=\"dxa\"/><w:right w:w=\"60\" w:type=\"dxa\"/></w:tblCellMar>");
+        t.append("</w:tblPr><w:tblGrid>");
+        for(int c=0;c<cols;c++)t.append("<w:gridCol w:w=\"").append(twipOf(colW[c])).append("\"/>");
+        t.append("</w:tblGrid>");
+        for(int r=0;r<rows;r++){
+            t.append("<w:tr><w:trPr><w:trHeight w:val=\"")
+             .append(Math.max(200,twipOf(rowH[r]>0?rowH[r]:900)))
+             .append("\" w:hRule=\"atLeast\"/></w:trPr>");
+            for(int c=0;c<cols;c++){ OfficeDual.Box b=g[r][c];
+                t.append("<w:tc><w:tcPr><w:tcW w:w=\"").append(twipOf(colW[c]))
+                 .append("\" w:type=\"dxa\"/>");
+                if(b!=null&&(b.style&32)!=0)
+                    t.append("<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"DCE9F7\"/>");
+                t.append("<w:vAlign w:val=\"center\"/></w:tcPr>");
+                if(b!=null)t.append(paraXml(b,b.text==null?"":b.text));
+                else t.append("<w:p/>");
+                t.append("</w:tc>"); }
+            t.append("</w:tr>"); }
+        return t.append("</w:tbl>").toString(); }
+    static byte[] exportDocx(OfficeDual.Doc doc) throws Exception {
+        // 媒体收集:画笔笔画与图片原图入 word/media,文件名保留 brush- 标记可往返识别
+        Map<String,String> mediaRid=new LinkedHashMap<String,String>();
+        Map<String,byte[]> mediaParts=new LinkedHashMap<String,byte[]>();
+        Map<String,String> mediaName=new LinkedHashMap<String,String>();
+        int brushN=0,imgN=0,missing=0;
+        for(OfficeDual.Page pg:doc.pages)for(OfficeDual.Box b:pg.boxes){
+            if(b.kind!=1||docxSkip(b))continue;
+            String rb=OfficeDual.refBase(b);
+            if(mediaRid.containsKey(rb))continue;
+            byte[] data=doc.media.get(rb);
+            if(data==null)data=doc.media.get(b.ref);
+            if(data==null||data.length==0){ missing++; continue; }
+            boolean brush=rb.contains("brush-");
+            String ext=CoreLogic.imageExt(data,rb);
+            String name=brush?("brush-"+(++brushN)+"."+ext):("image"+(++imgN)+"."+ext);
+            String rid="rId"+(10+mediaRid.size());
+            mediaRid.put(rb,rid); mediaName.put(rb,name);
+            mediaParts.put("word/media/"+name,data); }
+        int texts=0,tables=0,pics=0,brushes=0,shapes=0,skipped=0;
+        StringBuilder body=new StringBuilder();
+        int relH=251658240,id=1;
+        for(int pi=0;pi<doc.pages.size();pi++){
+            OfficeDual.Page pg=doc.pages.get(pi);
+            StringBuilder anchored=new StringBuilder();
+            java.util.Set<String> emittedTables=new java.util.HashSet<String>();
+            List<String> floatingTables=new ArrayList<String>();
+            for(OfficeDual.Box b:pg.boxes){
+                if(docxSkip(b)){ skipped++; continue; }
+                String rb=OfficeDual.refBase(b);
+                if(CoreLogic.isRef(rb,CoreLogic.RK_BOOKMARK)){ skipped++; continue; }
+                relH+=1024; id++;
+                if(OfficeDual.isMdTableCell(b)){
+                    String key=OfficeDual.mdTableKey(pg,b);
+                    if(emittedTables.contains(key))continue;
+                    emittedTables.add(key); tables++;
+                    floatingTables.add(tableXml(pg,b)); continue; }
+                if(b.kind==1){
+                    String rid=mediaRid.get(rb);
+                    if(rid==null)continue;
+                    boolean brush=rb.contains("brush-");
+                    if(brush)brushes++; else pics++;
+                    anchored.append(picXml(b,relH,id,rid,
+                        (brush?"画笔笔画 ":"图片 ")+mediaName.get(rb)));
+                    continue; }
+                if(CoreLogic.isRef(rb,CoreLogic.RK_PAGEBG)){
+                    String cv=rb.substring(7);
+                    float[] ck=ColorLogic.parseCmyk(cv);
+                    Integer ca=ColorLogic.parseArgb(cv);
+                    int col=ck!=null?ColorLogic.cmykToArgb(ck)
+                        :ca!=null?ca.intValue():0xFFFFFFFF;
+                    shapes++;
+                    anchored.append(shapeXml(b,relH,id,"rect",col,false,false,null));
+                    continue; }
+                if(CoreLogic.isRef(rb,CoreLogic.RK_SHAPE)){
+                    String k=rb.substring(6);
+                    String prst=k.equals("round")?"roundRect":k.equals("ellipse")?"ellipse"
+                        :k.equals("triangle")?"triangle":k.equals("diamond")?"diamond"
+                        :k.equals("arrow")?"rightArrow":k.equals("star")?"star5"
+                        :k.equals("line")?"line":"rect";
+                    int col=OfficeDual.fmtColor(b,0xFFDCE9F7);
+                    shapes++;
+                    anchored.append(shapeXml(b,relH,id,prst,col,
+                        k.equals("line"),k.equals("line"),
+                        b.text!=null&&b.text.trim().length()>0?b.text:null));
+                    continue; }
+                String text=b.text==null?"":b.text;
+                if(text.trim().length()==0)continue;
+                texts++;
+                Integer hlArgb=null; String hl=OfficeDual.fmtVal(b,"hl");
+                if(hl.length()>0){ hlArgb=ColorLogic.parseArgb(hl);
+                    float[] hlk=ColorLogic.parseCmyk(hl);
+                    if(hlArgb==null&&hlk!=null)hlArgb=ColorLogic.cmykToArgb(hlk); }
+                anchored.append(shapeXml(b,relH,id,"rect",
+                    hlArgb!=null?hlArgb.intValue():0xFFFFFFFF,hlArgb==null,false,text)); }
+            body.append("<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" ")
+                .append("w:lineRule=\"exact\"/></w:pPr>").append(anchored).append("</w:p>");
+            for(String ft:floatingTables)body.append(ft).append("<w:p/>");
+            if(pi<doc.pages.size()-1)
+                body.append("<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>"); }
+        OfficeDual.Page first=doc.pages.isEmpty()?new OfficeDual.Page():doc.pages.get(0);
+        String sect="<w:sectPr><w:pgSz w:w=\""+twipOf(first.w)+"\" w:h=\""+twipOf(first.h)
+            +"\""+(first.w>first.h?" w:orient=\"landscape\"":"")+"/>"
+            +"<w:pgMar w:top=\"0\" w:right=\"0\" w:bottom=\"0\" w:left=\"0\" w:header=\"0\" "
+            +"w:footer=\"0\" w:gutter=\"0\"/><w:cols w:space=\"0\"/><w:docGrid w:linePitch=\"360\"/>"
+            +"</w:sectPr>";
+        String document="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
+            +"<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" "
+            +"xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" "
+            +"xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" "
+            +"xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" "
+            +"xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\" "
+            +"xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" "
+            +"xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" "
+            +"mc:Ignorable=\"wps\"><w:body>"+body+sect+"</w:body></w:document>";
+        StringBuilder rels=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+            +"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">");
+        for(Map.Entry<String,String> e:mediaRid.entrySet())
+            rels.append("<Relationship Id=\"").append(e.getValue())
+                .append("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/")
+                .append(mediaName.get(e.getKey())).append("\"/>");
+        rels.append("</Relationships>");
+        String styles="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+            +"<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">"
+            +"<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" "
+            +"w:eastAsia=\"Microsoft YaHei\"/><w:sz w:val=\"24\"/></w:rPr></w:rPrDefault>"
+            +"<w:pPrDefault><w:pPr><w:spacing w:after=\"0\" w:line=\"324\" w:lineRule=\"auto\"/></w:pPr>"
+            +"</w:pPrDefault></w:docDefaults>"
+            +"<w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\">"
+            +"<w:name w:val=\"Normal\"/></w:style></w:styles>";
+        String core="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+            +"<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" "
+            +"xmlns:dc=\"http://purl.org/dc/elements/1.1/\">"
+            +"<dc:title>"+xesc(doc.title)+"</dc:title><dc:creator>LX Office</dc:creator>"
+            +"</cp:coreProperties>";
+        StringBuilder ct=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+            +"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
+            +"<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"
+            +"<Default Extension=\"xml\" ContentType=\"application/xml\"/>");
+        java.util.Set<String> exts=new java.util.HashSet<String>();
+        for(String n:mediaName.values())exts.add(n.substring(n.lastIndexOf('.')+1));
+        for(String e:exts)ct.append("<Default Extension=\"").append(e)
+            .append("\" ContentType=\"").append(CoreLogic.imageMime(e)).append("\"/>");
+        ct.append("<Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>")
+          .append("<Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/>")
+          .append("<Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/>")
+          .append("</Types>");
+        ByteArrayOutputStream bos=new ByteArrayOutputStream();
+        ZipOutputStream z=new ZipOutputStream(bos);
+        OfficeDual.zipPut(z,"[Content_Types].xml",ct.toString());
+        OfficeDual.zipPut(z,"_rels/.rels","<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+            +"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
+            +"<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>"
+            +"<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/>"
+            +"</Relationships>");
+        OfficeDual.zipPut(z,"word/document.xml",document);
+        OfficeDual.zipPut(z,"word/styles.xml",styles);
+        OfficeDual.zipPut(z,"word/_rels/document.xml.rels",rels.toString());
+        OfficeDual.zipPut(z,"docProps/core.xml",core);
+        for(Map.Entry<String,byte[]> e:mediaParts.entrySet()){
+            z.putNextEntry(new ZipEntry(e.getKey()));
+            z.write(e.getValue()); z.closeEntry(); }
+        z.close();
+        lastExportStats="DOCX锚定导出:"+doc.pages.size()+" 页 · 文字 "+texts
+            +" · 表格 "+tables+" · 图片 "+pics+" · 画笔笔画 "+brushes
+            +" · 形状 "+shapes+(skipped>0?" · 隐藏/书签跳过 "+skipped:"")
+            +(missing>0?" · 缺媒体 "+missing:"");
+        return bos.toByteArray(); }
 }

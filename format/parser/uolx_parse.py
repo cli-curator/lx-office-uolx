@@ -28,7 +28,10 @@ def parse(path):
     if 'lx/layers.bin' in z.namelist():
         try:
             state=json.loads(z.read('lx/layers.bin').decode('utf-8'))
-            print("图层状态键 / Layer-state keys:",list(state)[:20])
+            layers,pw,ph=K.normalize_state(state)
+            print(f"页面 / Page: {pw}x{ph}mm  图层 / Layers: {len(layers)}")
+            for i,l in enumerate(layers,1):
+                print(f"  {i}. {l['kind']} x={l['x_mm']} y={l['y_mm']} w={l['w_mm']} h={l['h_mm']} text={l.get('text','')!r} ref={l.get('ref','')}")
         except Exception as e: print("图层状态非 JSON 或已封装 / Layer state is not plain JSON:",e)
     return 0
 if __name__=='__main__':

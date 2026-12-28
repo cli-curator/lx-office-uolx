@@ -208,20 +208,47 @@ def capability_error(ext,names):
         bad,msg=rules[ext]
         if any(n.startswith(bad) for n in names): return msg
     return None
+def normalize_state(state):
+    """真实 LX 导出状态归一化 / Normalize real LX export state.
+    pages[].boxes(1/100mm,kind数字,ref带|fmt:) 与 SDK layers(mm) 统一。"""
+    if not isinstance(state,dict): return [],210,297
+    if isinstance(state.get("layers"),list):
+        p=state.get("page") or {}; return state["layers"],float(p.get("w_mm",210)),float(p.get("h_mm",297))
+    pages=state.get("pages") or []
+    if not pages: return [],210,297
+    kinds={0:"text",1:"image",2:"shape",3:"table"}
+    out=[]; pw=pages[0].get("w",21000)/100; ph=pages[0].get("h",29700)/100
+    for pi,page in enumerate(pages):
+        for zi,b in enumerate(page.get("boxes") or []):
+            ref=str(b.get("ref","")).split("|fmt:")[0]
+            style=int(b.get("style",0) or 0)
+            out.append({"kind":kinds.get(b.get("kind"),str(b.get("kind","text"))),
+              "text":b.get("text",""),"x_mm":b.get("x",0)/100,"y_mm":b.get("y",0)/100,
+              "w_mm":b.get("w",0)/100,"h_mm":b.get("h",0)/100,
+              "font_pt":(b.get("font",140) or 140)/10,"bold":bool(style&1),
+              "align":"center" if style&64 else "right" if style&128 else "left",
+              "ref":ref,"page":pi+1,"z":zi,"hidden":bool(style&16)})
+    return out,pw,ph
 def layers_to_dicts(layers):
     """内核图层 -> mm 字典图层（SDK 共用）/ Kernel layers -> mm dict layers."""
     return [{"kind":l.kind,"text":l.text,"x_mm":l.x/100,"y_mm":l.y/100,
              "w_mm":l.w/100,"h_mm":l.h/100,"font_pt":l.size/10,"bold":l.bold,
              "align":l.align,**({"fill":l.fill} if l.fill else {})} for l in layers]
-def dict_layers_html(layers,title_line,pw=210,ph=297,scale=3.0):
+def dict_layers_html(layers,title_line,pw=210,ph=297,scale=3.0,media=None):
     """字典图层画家渲染 HTML（预览/uols 共用）/ Shared dict-layer HTML painter."""
     divs=[]
     for i,l in enumerate(layers):
         if l.get("hidden"): continue
         g=lambda k,d: float(l.get(k,l.get(k[:-3],d)))
-        divs.append(f'<div title="图层 {i+1} / Layer {i+1}" style="position:absolute;'
-          f'left:{g("x_mm",20)*scale:.0f}px;top:{g("y_mm",20)*scale:.0f}px;'
-          f'width:{g("w_mm",170)*scale:.0f}px;min-height:{g("h_mm",10)*scale:.0f}px;'
+        ref=str(l.get("ref","")).split("|fmt:")[0].split("|fmt:")[0]
+        pos=(f'position:absolute;left:{g("x_mm",20)*scale:.0f}px;top:{g("y_mm",20)*scale:.0f}px;'
+          f'width:{g("w_mm",170)*scale:.0f}px;height:{g("h_mm",10)*scale:.0f}px;z-index:{i}')
+        if media and ref in media:
+            import base64 as _b64
+            mime="image/png" if ref.lower().endswith(".png") else "image/jpeg"
+            divs.append(f'<img title="图层 {i+1} / Layer {i+1}" style="{pos}" '
+              f'src="data:{mime};base64,{_b64.b64encode(media[ref]).decode()}">'); continue
+        divs.append(f'<div title="图层 {i+1} / Layer {i+1}" style="{pos};'
           f'background:{l.get("fill") or "transparent"};font-size:{float(l.get("font_pt",l.get("size",14)))*1.35:.0f}px;'
           f'font-weight:{"700" if l.get("bold") in (True,"True") else "400"};'
           f'text-align:{l.get("align","left")};white-space:pre-wrap">'
@@ -243,15 +270,20 @@ def dict_layers_png(layers,out,pw=210,ph=297,scale=3.0,media=None):
         g=lambda k,dd: float(l.get(k,l.get(k[:-3],dd)))*scale
         x,y,w,h=g("x_mm",20),g("y_mm",20),g("w_mm",170),g("h_mm",10)
         if l.get("fill"): d.rectangle([x,y,x+w,y+h],fill=l["fill"])
-        ref=str(l.get("ref",""))
+        ref=str(l.get("ref","")).split("|fmt:")[0]
         if media and ref in media:
             try:
                 pic=Image.open(_io.BytesIO(media[ref])).convert("RGBA")
-                pic.thumbnail((max(1,int(w)),max(1,int(h)))); img.paste(pic,(int(x),int(y)),pic); continue
+                pic=pic.resize((max(1,int(w)),max(1,int(h)))); img.paste(pic,(int(x),int(y)),pic); continue
             except Exception: pass
         size=max(10,int(float(l.get("font_pt",l.get("size",14)))*1.35))
-        try: font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",size)
-        except Exception: font=ImageFont.load_default()
+        font=None
+        for _fp in ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+                    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+            try: font=ImageFont.truetype(_fp,size); break
+            except Exception: pass
+        if font is None: font=ImageFont.load_default()
         d.multiline_text((x,y),str(l.get("text","")),fill="#111",font=font)
     img.save(out); return out
 def load_kernel():
