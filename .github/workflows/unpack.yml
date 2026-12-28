@@ -1,0 +1,39 @@
+name: Unpack source archive
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unpack.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack archive to repository root and publish
+        run: |
+          set -eux
+          mkdir -p /tmp/unpack
+          unzip -q lx-office-public-repo.zip -d /tmp/unpack
+          shopt -s dotglob nullglob
+          entries=(/tmp/unpack/*)
+          src=/tmp/unpack
+          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then
+            src="${entries[0]}"
+          fi
+          cp -a "$src"/. .
+          rm -rf __MACOSX
+          rm -f lx-office-public-repo.zip .github/workflows/unpack.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          echo "## Published files" >> "$GITHUB_STEP_SUMMARY"
+          count=$(find . -path ./.git -prune -o -type f -print | wc -l)
+          echo "File count: $count" >> "$GITHUB_STEP_SUMMARY"
+          find . -path ./.git -prune -o -type f -print | sort >> "$GITHUB_STEP_SUMMARY"
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish LX Office and .uolx/.uolm/.uolt source ($count files)"
+          git push
