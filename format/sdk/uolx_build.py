@@ -90,10 +90,10 @@ def build(src_path, out_path, macro=None, attachments=(), font=None):
             if layer.get("font_pt", 0) >= 28:
                 title = layer["text"]; break
     serial, tag, mime, colors, font_ext = META[ext]
-    state = {"format": ext, "serial": serial, "title": title,
+    state = {"format": ext, "format_version": K.FORMAT_VERSION, "serial": serial, "title": title,
              "page": {"w_mm": 210, "h_mm": 297}, "layers": layers}
     parts = {
-        "lx/index.bin": f"LXIDX1 {ext} {serial} 办公绘画格式 / office-drawing format {mime}\n".encode(),
+        "lx/index.bin": K.index_line(ext),
         "lx/layers.bin": json.dumps(state, ensure_ascii=False, indent=1).encode(),
         "lx/palette.bin": f"调色板 / Palette {colors}\n".encode(),
         "fonts/deep-subset" + font_ext: (Path(font).read_bytes() if font
@@ -111,7 +111,7 @@ def build(src_path, out_path, macro=None, attachments=(), font=None):
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
             z.writestr(name, data)
-    beacon = f"\n%{tag}-LX1.5-WEIF-OXPS {mime} {colors} {serial}\n".encode()
+    beacon = K.beacon(ext)
     data = pdf_suite(title, layers) + beacon + buf.getvalue()
     Path(out_path).write_bytes(data)
     print(f"已构建 / Built: {out_path}  {len(data)} B  图层 / layers={len(layers)}  编号 / serial={serial}")

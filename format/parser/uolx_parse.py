@@ -3,7 +3,7 @@
 用法 / Usage: python3 uolx_parse.py file.uolx [--list]
 只读解析，不执行宏 / Read-only parsing; macros are never executed.
 """
-import sys,zipfile,io,json
+import sys,zipfile,io,json,re
 
 # 统一指向中央内核 / Point to the central kernel (one implementation)
 import sys as _sys
@@ -17,6 +17,8 @@ def parse(path):
     data=open(path,'rb').read(); ext='.'+path.rsplit('.',1)[-1].lower()
     print(f"文件 / File: {path}\n后缀 / Extension: {ext}  编号 / Serial: {SERIAL.get(ext,'未知/unknown')}  大小 / Size: {len(data)} B")
     print("PDF 魔数 / PDF magic:",data[:5])
+    m=re.search(rb'-LX([0-9]+\.[0-9]+)-WEIF',data[:8192])
+    print("格式版本 / Format version:",m.group(1).decode() if m else "旧版未登记 / legacy unmarked","(家族现行 / family current:",K.FORMAT_VERSION+")")
     for tag in [b'UOLX-',b'UOLM-',b'UOLT-']:
         i=data.find(tag)
         if i>=0: print("信标 / Beacon:",data[max(0,i-2):data.find(b'\n',i)].decode('ascii','replace'))

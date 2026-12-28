@@ -23,7 +23,7 @@ final class UolsExport {
   static byte[] build(OfficeDual.Doc doc) throws Exception{
     LinkedHashMap<String,byte[]> parts=new LinkedHashMap<String,byte[]>();
     StringBuilder docXml=new StringBuilder(
-      "<uol:document xmlns:uol=\"http://uol.org/uols/2026\" serial=\"reserved\" format=\"uols\" template=\"true\" macro=\"true\">");
+      "<uol:document xmlns:uol=\"http://uol.org/uols/2026\" serial=\"10034-8\" version=\"1.0\" format=\"uols\" template=\"true\" macro=\"true\">");
     StringBuilder tpl=new StringBuilder(
       "<uol:template xmlns:uol=\"http://uol.org/uols/2026\" name=\""+esc(doc.title)+"\" masterLocked=\"true\">");
     Pattern field=Pattern.compile("\\{\\{(.+?)\\}\\}");
@@ -63,7 +63,7 @@ final class UolsExport {
       ("LX .uols 模板附件 / Template attachment: "+doc.title+"\n").getBytes(StandardCharsets.UTF_8));
     parts.put("docProps/core.xml",x("<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" "
       +"xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:uol=\"http://uol.org/uols/2026\"><dc:title>"
-      +esc(doc.title)+"</dc:title><uol:serial status=\"reserved-pending\"/></cp:coreProperties>"));
+      +esc(doc.title)+"</dc:title><uol:serial status=\"10034-8\" version=\"1.0\"/></cp:coreProperties>"));
     parts.put("_rels/.rels",x("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
       +"<Relationship Id=\"rId1\" Type=\"http://uol.org/officeDocument\" Target=\"uol/document.xml\"/>"
       +"<Relationship Id=\"rId2\" Type=\"http://uol.org/template\" Target=\"uol/template.xml\"/>"

@@ -8,6 +8,26 @@ import java.util.zip.*;
  *  .uolx 无宏无附件 .otf RGB/ARGB；.uolm 宏 .ttf +sRGB；.uolt 只附件不支持宏 .otf +sRGB（附件仅 uolt 申报）。
  *  双层魔数：PDF 魔数在前 + 新家族魔数信标，载荷 ZIP 压缩，内置 .sha256。 */
 public final class LxFormat {
+  /** 全部格式版本编号中央登记（统一指向，只登记一处）：10 文档系 .uotx 10031-1/UOTX-X 10031-3 格式1.5、.uols 10034-8 格式1.0定版；11 办公绘画系 .uolx/.uolm/.uolt 格式1.7矢量画笔向2.0；12 压缩加密系 .part 12007-3/.micb 12007-9。旧信标 LX1.5/旧 PNG 笔画原路可读，结构与画笔不因编号定版而改。 */
+  public static final String FORMAT_VERSION="1.7";
+  public static final String UOLS_SERIAL="10034-8";
+  public static final String UOLS_VERSION="1.0";
+  /** 全部自有格式：后缀/编号/版本/定位，表驱动同步界面与文档。 */
+  public static final String[][] ALL_FORMATS={
+    {".uotx","10031-1","1.5","10文档系 UOTX双套无XML"},
+    {".uotx","10031-3","1.5","10文档系 UOTX/X双套XML完整说明"},
+    {".uols","10034-8","1.0","10文档系 模板加宏对标dotm半流半声明"},
+    {".uolx","11031-7","1.7","11办公绘画 无宏无附件矢量画笔"},
+    {".uolm","11032-8","1.7","11办公绘画 只宏矢量画笔"},
+    {".uolt","11036-4","1.7","11办公绘画 只附件矢量画笔"},
+    {".part","12007-3","现行","12压缩加密 分卷合并校验"},
+    {".micb","12007-9","现行","12压缩加密 加密封装"}};
+  public static String allFormatsLabel(){
+    StringBuilder s=new StringBuilder("全部格式版本编号同步：");
+    for(String[] r:ALL_FORMATS) s.append(r[0]).append(" 编号").append(r[1]).append(" 版本").append(r[2]).append(" ").append(r[3]).append("；");
+    s.append("外部格式 .pdf/.docx/.xlsx/.ofd/.md/.txt/.png/.jpeg 为外部标准，无自有编号。");
+    return s.toString(); }
+  public static String uolsLabel(){ return ".uols 序列编号 "+UOLS_SERIAL+"（10 开头文档系）· 版本"+UOLS_VERSION+"定版 · 模板加宏对标dotm · 半流半声明"; }
   public static final String NS = "xmlns:uol=\"http://uol.org\" 命名空间隔离";
   /** 中央表 x3（统一指向）：后缀/编号/信标/MIME/字体/颜色/能力，只登记一处。
    *  Central table x3: ext/serial/tag/mime/font/colors/capability, one place only. */
@@ -19,7 +39,7 @@ public final class LxFormat {
     for(String[] r:ROWS) if(r[0].equals(ext)) return r; return ROWS[0]; }
   public static String serial(String ext){ return row(ext)[1]; }
   public static String serialLabel(String ext){
-    return ext+" 序列编号 "+serial(ext)+"（11 开头）· 定位办公绘画格式"; }
+    return ext+" 序列编号 "+serial(ext)+"（11 开头）· 定位办公绘画格式 · 格式"+FORMAT_VERSION+"矢量画笔"; }
   public static String mime(String ext){ return row(ext)[3]; }
   public static String fontExt(String ext){ return row(ext)[4]; }
   public static String colorSpaces(String ext){ return row(ext)[5]; }
@@ -27,10 +47,10 @@ public final class LxFormat {
   public static boolean allowsMacro(String ext){ return ".uolm".equals(ext); }
   public static boolean allowsAttach(String ext){ return ".uolt".equals(ext); }
   public static String exportLabel(String ext){
-    return "编号 "+serial(ext)+" · 办公绘画格式 · "+capability(ext)
+    return "编号 "+serial(ext)+" · 办公绘画格式"+FORMAT_VERSION+"矢量画笔 · "+capability(ext)
       +" · 字体 "+fontExt(ext)+" · "+colorSpaces(ext); }
   public static byte[] beacon(String ext){
-    return ("\n%"+row(ext)[2]+"-LX1.5-WEIF-OXPS "+mime(ext)+" "+colorSpaces(ext)+" "+serial(ext)+"\n").getBytes(StandardCharsets.US_ASCII);
+    return ("\n%"+row(ext)[2]+"-LX"+FORMAT_VERSION+"-WEIF-OXPS "+mime(ext)+" "+colorSpaces(ext)+" "+serial(ext)+"\n").getBytes(StandardCharsets.US_ASCII);
   }
   /** 强校验后缀与内容一致：uolx 发现宏/附件部件直接拒绝，防改名绕过。 */
   public static String validate(String ext, Collection<String> entries){
@@ -68,7 +88,7 @@ public final class LxFormat {
   /** LX2.7 全量保真:媒体原图随包(media/),状态JSON全字段,重开不丢图层。 */
   public static byte[] payload(String ext,String stateJson,String macro,String attachName,byte[] attachBytes,byte[] fontBytes,byte[] iccBytes,Map<String,byte[]> extraParts) throws Exception{
     LinkedHashMap<String,byte[]> parts=new LinkedHashMap<>();
-    parts.put("lx/index.bin",("LXIDX1 "+ext+" "+serial(ext)+" 办公绘画格式 "+mime(ext)+" "+NS+" 基座OXPS WEIF\n").getBytes(StandardCharsets.UTF_8));
+    parts.put("lx/index.bin",("LXIDX1 "+ext+" "+serial(ext)+" 格式"+FORMAT_VERSION+"矢量画笔 办公绘画格式 "+mime(ext)+" "+NS+" 基座OXPS WEIF\n").getBytes(StandardCharsets.UTF_8));
     parts.put("lx/layers.bin",stateJson.getBytes(StandardCharsets.UTF_8));
     parts.put("lx/palette.bin",("调色板 "+colorSpaces(ext)+"\n").getBytes(StandardCharsets.UTF_8));
     parts.put("fonts/deep-subset"+fontExt(ext),

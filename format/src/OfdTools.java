@@ -30,6 +30,8 @@ final class OfdTools {
         String base=ref==null?"image":ref;
         int fi=base.indexOf("|fmt:"); if(fi>=0)base=base.substring(0,fi);
         base=base.substring(base.lastIndexOf('/')+1);
+        if(base.toLowerCase(Locale.US).endsWith(".lxvec")) // LX5.2 矢量笔画OFD导出为PNG媒体
+            base=base.substring(0,base.length()-6)+".png";
         base=base.replaceAll("[^A-Za-z0-9._-]","_");
         if(base.length()==0||base.startsWith("."))base="image"+base;
         String name=base; int n=2;
@@ -446,6 +448,8 @@ final class OfdTools {
                 +contents.get(i)+"</ofd:Page>\n");
         for(Map.Entry<String,Integer> e:ids.entrySet()){
             byte[] data=mediaBytes(doc,e.getKey()); if(data==null)continue;
+            if(BrushVector.isVec(data)){ data=BrushVector.rasterPng(data);
+                if(data==null)continue; } // LX5.2 矢量笔画栅格化入OFD
             z.putNextEntry(new ZipEntry("Doc_0/Res/"+names.get(e.getKey())));
             z.write(data); z.closeEntry(); }
         if(subset!=null){z.putNextEntry(new ZipEntry("Doc_0/Res/lx-cjk.ttf"));

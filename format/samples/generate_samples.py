@@ -13,8 +13,10 @@ import lx_kernel as K
 PDF=b"%PDF-1.7\n%LX sample\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 META=K.FORMAT_META
 for ext,(serial,tag,mime,colors,font) in META.items():
-    parts={'lx/index.bin':f"LXIDX1 {ext} {serial} 办公绘画格式 / office-drawing format {mime}\n".encode(),
-    'lx/layers.bin':json.dumps({'title':'样品 / Sample','layers':[{'kind':'text','text':'你好 LX / Hello LX','x_mm':20,'y_mm':20}]},ensure_ascii=False).encode(),
+    stroke=K.encode_brush_vector([(200,1500),(2500,300),(5000,1400),(7600,500)],0xFF1FA8A0,160,8000,2000)
+    parts={'lx/index.bin':K.index_line(ext),
+    'lx/layers.bin':json.dumps({'title':'样品 / Sample','format_version':K.FORMAT_VERSION,'layers':[{'kind':'text','text':'你好 LX / Hello LX','x_mm':20,'y_mm':20,'w_mm':80,'h_mm':10},{'kind':'image','text':'画笔笔画 / Brush stroke','x_mm':20,'y_mm':40,'w_mm':80,'h_mm':20,'ref':'media/brush-sample.lxvec'}]},ensure_ascii=False).encode(),
+    'media/brush-sample.lxvec':stroke,
     'lx/palette.bin':f"调色板 / Palette {colors}\n".encode(),
     'fonts/deep-subset'+font:"sample font placeholder / 样品字体占位\n".encode()}
     if ext!='.uolx': parts['color/srgb.icc']="sample ICC placeholder / 样品 ICC 占位\n".encode()
@@ -24,6 +26,6 @@ for ext,(serial,tag,mime,colors,font) in META.items():
     buf=io.BytesIO()
     with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
         for k,v in parts.items(): z.writestr(k,v)
-    beacon=f"\n%{tag}-LX1.5-WEIF-OXPS {mime} {colors} {serial}\n".encode()
+    beacon=K.beacon(ext)
     open('sample'+ext,'wb').write(PDF+beacon+buf.getvalue())
     print('sample'+ext)

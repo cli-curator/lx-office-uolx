@@ -1,8 +1,8 @@
 # .uolx 家族格式结构 / .uolx Family Format Structure
 
 ## 编号与定位 / Serials and role
-`.uolx` 11031-7、`.uolm` 11032-8、`.uolt` 11036-4；11 开头办公绘画系。  
-`.uolx` 11031-7, `.uolm` 11032-8, `.uolt` 11036-4; the 11-series office-drawing family.
+全部自有格式：10文档系 `.uotx` 10031-1 版本1.5、UOTX/X 10031-3 版本1.5、`.uols` 10034-8 版本1.0定版；11办公绘画系 `.uolx` 11031-7、`.uolm` 11032-8、`.uolt` 11036-4，版本1.7；12压缩加密系 `.part` 12007-3、`.micb` 12007-9，现行。外部格式 `.pdf`/`.docx`/`.xlsx`/`.ofd`/`.md`/`.txt`/`.png`/`.jpeg` 无自有编号。  
+All in-house formats: 10-series `.uotx` 10031-1 v1.5, UOTX/X 10031-3 v1.5, `.uols` 10034-8 v1.0 finalized; 11-series `.uolx` 11031-7, `.uolm` 11032-8, `.uolt` 11036-4 at v1.7; 12-series `.part` 12007-3, `.micb` 12007-9 current. External formats carry no in-house serial.
 
 ## 双套并列 / Dual-suite layout
 文件 = PDF 套 + 双层魔数信标 + ZIP 载荷。PDF 软件读 PDF 套，LX 解析器扫信标读载荷。改后缀当 ZIP 查看不了，必须用解析器。  
@@ -10,7 +10,7 @@ File = PDF suite + dual-magic beacon + ZIP payload. PDF software reads the PDF s
 
 信标示例 / Beacon example:
 ```text
-%UOLX-LX1.5-WEIF-OXPS application/vnd.uol.document+oxps RGB/ARGB 11031-7
+%UOLX-LX1.7-WEIF-OXPS application/vnd.uol.document+oxps RGB/ARGB 11031-7
 ```
 
 ## 载荷部件 / Payload parts
@@ -23,8 +23,12 @@ File = PDF suite + dual-magic beacon + ZIP payload. PDF software reads the PDF s
 | `color/srgb.icc` | 仅 .uolm/.uolt / .uolm/.uolt only |
 | `macro/batch.uolmacro` | 仅 .uolm，绝不自动执行 / .uolm only; never auto-executed |
 | `attach/*` | 仅 .uolt / .uolt only |
-| `media/*` | 图片与笔画原图 / Original images and brush strokes |
+| `media/*` | 图片原图与画笔笔画：新笔画 `media/brush-*.lxvec` 矢量点列（LXV1），旧 `brush-*.png` 原路可读 / Original images and brush strokes: new strokes are vector paths `media/brush-*.lxvec` (LXV1), legacy `brush-*.png` remains readable |
 | `.sha256` | 各部件 SHA-256 清单 / SHA-256 manifest of parts |
+
+## 家族版本 1.7 / Family version 1.7
+`.uolx`/`.uolm`/`.uolt` 三后缀统一升格式 1.7 矢量画笔（向 2.0 迭代）：信标 `LX1.7`、载荷 `lx/index.bin` 标「格式1.7矢量画笔」，新笔画存点列+颜色+粗细不再存 PNG 位图，PDF 套不动。能力边界不变：.uolx 无宏无附件、.uolm 只宏、.uolt 只附件。旧文件（LX1.5 信标、旧 PNG 笔画）原路可读不转换。`.uols` 10034-8 版本1.0 是独立 DOCX 家族分支，结构与画笔不随编号定版而改。
+All three extensions move together to format 1.7 vector brush strokes (stepping toward 2.0): `LX1.7` beacon and payload index marking; new strokes store point paths instead of PNG bitmaps; the PDF suite is unchanged. Capability boundaries are unchanged. Legacy files (LX1.5 beacon, PNG strokes) remain readable without conversion. `.uols` 10034-8 v1.0 is a separate DOCX-family branch; serial finalization changes no structure or brush behavior.
 
 ## 无 XML 无 rels / No XML, no rels
 基座借 OXPS 固定坐标思想，但载荷无 XML、无 `.rels`、无 `[Content_Types].xml`。  
