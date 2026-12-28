@@ -19,7 +19,7 @@ import java.util.*;
 import java.util.zip.*;
 import java.util.concurrent.*;
 
-/** LX Office 4.9 文字编辑无框一行(去掉编辑框边框选框残影重影/只一行文字光标/键盘页面不跳);上一版 4.8 手机端自适应画面(手机/平板宽度三档布局:顶栏页签面板图层工具栏不挤不溢出/小屏折叠横滑/图层覆盖抽屉/旋转重排);上一版 4.7 批量选择删除移除文件+图片全格式预览(SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF真渲染,HEIC/AVIF系统解码,解不了明示)+.uolt附件挂载(附件选择导出/重开主副文件选择/附件列表打开提取);批量选择(首页多选模式全选反选/批量移除进移除站可恢复/批量彻底删除二次确认不可恢复/外部原文件样本不动);上一版 4.6 DOCX导出锚定保留画作+导入白名单(未知格式明确拒绝不假装打开/支持清单明示)+.uols导入;上一版 4.5 画笔顺畅平滑+移除站(移除不是删除:图层/页/文件进移除站可恢复,站内才彻底删除);历史采样点去抖/保角弧长加权平滑/中点二次贝塞尔,直线不凹凸曲扭不吃细节);上一版 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签小圆点丝带不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
+/** LX Office 5.0 保存进最近可见+移除站单层不叠影+画笔删除彻底不进站;上一版 4.9 文字编辑无框一行(去掉编辑框边框选框残影重影/只一行文字光标/键盘页面不跳);上一版 4.8 手机端自适应画面(手机/平板宽度三档布局:顶栏页签面板图层工具栏不挤不溢出/小屏折叠横滑/图层覆盖抽屉/旋转重排);上一版 4.7 批量选择删除移除文件+图片全格式预览(SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF真渲染,HEIC/AVIF系统解码,解不了明示)+.uolt附件挂载(附件选择导出/重开主副文件选择/附件列表打开提取);批量选择(首页多选模式全选反选/批量移除进移除站可恢复/批量彻底删除二次确认不可恢复/外部原文件样本不动);上一版 4.6 DOCX导出锚定保留画作+导入白名单(未知格式明确拒绝不假装打开/支持清单明示)+.uols导入;上一版 4.5 画笔顺畅平滑+移除站(移除不是删除:图层/页/文件进移除站可恢复,站内才彻底删除);历史采样点去抖/保角弧长加权平滑/中点二次贝塞尔,直线不凹凸曲扭不吃细节);上一版 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签小圆点丝带不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
  * 7.9: 表格网格线(外框+行线+列线,页内面板调开关/粗细/颜色/表头底色,
  *  随 IR/PDF矢量/XML 走,旧组表格默认补网格)+解锁模式/重置模式(三层锁一键解,
  *  封存只读密码不可绕过,常驻入口+锁定状态明示)
@@ -56,7 +56,7 @@ import java.util.concurrent.*;
  *  6.4: 导出位置可选定(SAF 系统保存框选文件夹,记住上次位置;
  *  最近文件长按可导出到所选位置,取消/成功都明示)。
  *  6.3: 导出文件名可改(所有导出先弹改名,后缀固定)。
- *  6.2: 全部文件按内容魔数识别分流(标题无后缀等不再误判暂无预览)。
+ *  6.2: 全部文件按内容魔数识别分流(标题无后缀/.内部协议 等不再误判暂无预览)。
  *  6.1: 补 WPS 插入/页面功能(扫描文本/图标/形状/分页符/页眉页脚/脚注/超链接/书签/附件/签名/日期/页边距/方向/纸张/分栏/背景)。
  *  6.0: 整包 ZIP 全部文件导入(代码/文本/图片/文档/压缩包全进最近,代码等宽预览)。
  *  5.9: 360°平移惯性顺滑(OverScroller+橡皮筋回弹)+协议按钮预览修复(弹窗叠弹窗挡预览)。
@@ -174,7 +174,7 @@ public class MainActivity extends Activity {
                     if(now-crashWindowAt>10000){ crashWindowAt=now; crashCount=0; }
                     if(++crashCount>20){ guard("主线程连续异常",t); return; }
                     guard("主线程",t); } } }}); }
-    Runnable zoomTask; String curPrivatePath=null;
+    Runnable zoomTask; String curPrivatePath=null; AlertDialog removalDialog=null; // LX5.0 移除站单层弹窗
     boolean editedSinceOpen=false; byte[] fontAssetCache=null;
     // 3.2: neighbor page cache (current +-1 only), char-count cache, pdf bg per page
     final LinkedHashMap<Integer,Bitmap> neighborCache=new LinkedHashMap<Integer,Bitmap>();
@@ -697,7 +697,7 @@ public class MainActivity extends Activity {
         sideBar.addView(sideItem("▤","样本","sample"));
         sideBar.addView(sideItem("♻","移除站","recycle"));
         View sp=new View(this); sideBar.addView(sp,new LinearLayout.LayoutParams(-1,0,1));
-        sideAbout=label("版本号 4.9",14,DARK,false); TextView about=sideAbout;
+        sideAbout=label("版本号 5.0",14,DARK,false); TextView about=sideAbout;
         about.setPadding(dp(10),dp(10),dp(10),dp(10));
         about.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ showAbout(); }});
         sideBar.addView(about);
@@ -802,7 +802,7 @@ public class MainActivity extends Activity {
                 iv.setContentDescription("LX Office");
                 lay.addView(iv,new LinearLayout.LayoutParams(dp(240),-2)); }
         }catch(Throwable e){}
-        TextView t=label("LX Office 4.9 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
+        TextView t=label("LX Office 5.0 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
         t.setPadding(0,dp(12),0,dp(4)); lay.addView(t);
         String lastB=lastBranchPref();
         TextView s=label("LX Office · 锚点图层办公\n"
@@ -819,6 +819,7 @@ public class MainActivity extends Activity {
             +"4.0 上标贴文字左上角：数字标记、文字上标、整段上标一致左上锚定，不压字。\n"
             +"3.9 导出分支格式标注：弹窗与导出列表明示后缀、编号与能力，兄弟格式同样标注；调整面板紧凑覆盖不挤页面，页面保持可见位置。\n"
             +"3.8 表格导出 MD 真表格：表头、分隔行、竖线转义，代码视图可粘贴 MD 表格往返。\n"
+            +"5.0 保存并退出进最近文件可见，移除站弹窗单层不叠影可批量清空，画笔删除彻底删除不进移除站堆积。\n"
             +"4.9 文字编辑无框一行：去掉大蓝框选框与残影重影，只一行文字和光标，键盘弹出页面不跳。\n"
             +"4.8 手机端自适应画面：手机与平板宽度三档布局，顶栏、页签、面板、图层、工具栏不挤不溢出，小屏折叠横滑，图层面板手机上是右侧覆盖抽屉不挤页面，旋转自动重排。\n"
             +"4.7 图片全格式预览：PNG/JPG/WEBP/GIF/BMP/HEIC/HEIF/AVIF 系统解码，SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF 自研真渲染，WMF/JPEG2000/JXL 等解不了明示不假装。.uolt 附件挂载：导出 .uolt 可选附件文件挂进文件，重开先选打开主文件还是副文件，附件列表可打开可提取。\n"
@@ -978,6 +979,19 @@ public class MainActivity extends Activity {
         return out; }
     boolean removeBoxesToStation(OfficeDual.Page pg,java.util.List<OfficeDual.Box> entry,String name){
         if(pg==null||entry==null||entry.isEmpty())return false;
+        boolean allBrush=true; for(OfficeDual.Box b:entry)if(!isBrushBox(b))allBrush=false;
+        if(allBrush){ // LX5.0 画笔删除彻底删除,不进移除站堆积
+            java.util.Set<String> refs=new java.util.HashSet<String>();
+            for(OfficeDual.Box b:entry)refs.add(OfficeDual.refBase(b));
+            pg.boxes.removeAll(entry);
+            if(doc!=null)for(String r:refs){ boolean used=false;
+                for(OfficeDual.Page q:doc.pages)for(OfficeDual.Box b:q.boxes)
+                    if(r.equals(OfficeDual.refBase(b)))used=true;
+                if(!used){ doc.media.remove(r); if(curMedia!=null)curMedia.remove(r); } }
+            sel=-1; moveModeBox=-1; hideLongMenu();
+            if(expandedBox!=null&&entry.contains(expandedBox))expandedBox=null;
+            lineCache.clear(); cachedChars=-1; docVersion++; refresh();
+            msg("画笔笔画已彻底删除，不进移除站（撤销可恢复）"); return true; }
         int at=pg.boxes.indexOf(entry.get(0));
         if(!writeRemoval("layer",name,pageIdx,pg.w,pg.h,at,entry,null,"","0"))return false;
         pg.boxes.removeAll(entry); sel=-1; moveModeBox=-1; hideLongMenu();
@@ -985,12 +999,24 @@ public class MainActivity extends Activity {
         lineCache.clear(); cachedChars=-1; docVersion++; refresh();
         msg("已移除到移除站："+name+"（移除不是删除，可在移除站恢复）");
         return true; }
+    void dismissRemovalDialog(){ if(removalDialog!=null){ try{removalDialog.dismiss();}catch(Throwable e){} removalDialog=null; } }
     void showRemovalStation(){
+        dismissRemovalDialog(); // LX5.0 单层弹窗:先关旧的,不叠影
+        int purgedBrush=0;
+        for(RemovalEntry e:removalEntries())
+            if("layer".equals(e.type)&&"画笔笔画".equals(e.name)){
+                if(e.file!=null&&e.file.delete())purgedBrush++; }
         final java.util.List<RemovalEntry> list=removalEntries();
+        final int purged=purgedBrush;
         LinearLayout lay=new LinearLayout(this); lay.setOrientation(LinearLayout.VERTICAL);
         lay.setPadding(dp(14),dp(8),dp(14),dp(8));
-        lay.addView(label(list.isEmpty()?"移除站是空的。移除的图层、页、文件会先到这里，可恢复。"
-            :"移除不是删除：点「恢复」放回原处；只有「彻底删除」才真删，不可恢复。",12,MID,false));
+        lay.addView(label(list.isEmpty()?"移除站是空的。移除的图层、页、文件会先到这里，可恢复。画笔删除彻底删除，不进移除站。"
+            :"移除不是删除：点「恢复」放回原处；只有「彻底删除」才真删，不可恢复。画笔删除彻底删除，不进移除站。",12,MID,false));
+        if(purged>0)lay.addView(label("已清理旧画笔条目 "+purged+" 个（画笔删除彻底删除，不在站内堆积）",12,MID,false));
+        if(!list.isEmpty()){ LinearLayout bulk=new LinearLayout(this);
+            bulk.addView(smallLayerBtn("批量清空移除站（"+list.size()+"）",new Runnable(){
+                public void run(){ confirmClearRemovalStation(); }}),
+                new LinearLayout.LayoutParams(-1,-2)); lay.addView(bulk); }
         for(final RemovalEntry e:list){
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(0,dp(8),0,dp(8));
@@ -1009,8 +1035,9 @@ public class MainActivity extends Activity {
             .setNegativeButton("关闭",null);
         if(!list.isEmpty())b.setNeutralButton("清空移除站",new DialogInterface.OnClickListener(){
             public void onClick(DialogInterface d,int w){ confirmClearRemovalStation(); }});
-        b.show(); }
+        removalDialog=b.show(); }
     void confirmPermanentDeleteRemoval(final RemovalEntry e){
+        dismissRemovalDialog();
         dlg("彻底删除").setMessage("彻底删除「"+e.name+"」吗？\n\n这一步才是真删除，删了不能恢复。")
             .setPositiveButton("彻底删除",new DialogInterface.OnClickListener(){
                 public void onClick(DialogInterface d,int w){
@@ -1018,6 +1045,7 @@ public class MainActivity extends Activity {
                     msg("已彻底删除："+e.name); showRemovalStation(); }})
             .setNegativeButton("取消",null).show(); }
     void confirmClearRemovalStation(){
+        dismissRemovalDialog();
         dlg("清空移除站").setMessage("清空移除站全部内容吗？\n\n清空是彻底删除，全部不能恢复。")
             .setPositiveButton("清空彻底删除",new DialogInterface.OnClickListener(){
                 public void onClick(DialogInterface d,int w){
@@ -1025,6 +1053,7 @@ public class MainActivity extends Activity {
                     msg("移除站已清空"); showRemovalStation(); }})
             .setNegativeButton("取消",null).show(); }
     void restoreRemoval(RemovalEntry head){
+        dismissRemovalDialog();
         RemovalEntry e=readRemoval(head.file,true);
         if(e==null){ msg("移除站条目读不出来，未恢复"); return; }
         try{
@@ -1246,7 +1275,7 @@ public class MainActivity extends Activity {
         }catch(Throwable e){ return null; } }
     void openRecentEntry(String[] e){
         String loc=e.length>3?e[3]:"";
-        // 6.2:显示名常是文档标题(无后缀),按实际文件魔数判,不再误判暂无预览
+        // 6.2:显示名常是文档标题(无后缀/.内部协议),按实际文件魔数判,不再误判暂无预览
         int k=kindOfEntry(e);
         if(k!=ZipFiles.DOC&&loc.length()>0&&!loc.startsWith("asset:")&&!loc.startsWith("content://")){
             File pf=new File(loc);
@@ -1684,7 +1713,7 @@ public class MainActivity extends Activity {
         foot.addView(status,new LinearLayout.LayoutParams(0,-2,1));
         clockLabel=label("🕐 打开 --:--:-- · 编辑 00:00",11,ACCENT,false);
         clockLabel.setPadding(dp(8),0,dp(10),0); foot.addView(clockLabel);
-        footVersion=label("LX Office 4.9",11,MID,false); foot.addView(footVersion);
+        footVersion=label("LX Office 5.0",11,MID,false); foot.addView(footVersion);
         editPane.addView(foot);
         refreshTabs(); buildRibbon();
     }
@@ -1903,7 +1932,7 @@ public class MainActivity extends Activity {
             sideBar.setPadding(dp(nar?4:10),dp(14),dp(nar?4:10),dp(10)); }
         if(sideLogo!=null){ sideLogo.setText(nar?"LX":"LX Office");
             sideLogo.setTextSize(nar?16:17); sideLogo.setGravity(nar?Gravity.CENTER:Gravity.START); }
-        if(sideAbout!=null){ sideAbout.setText(nar?"4.9":"版本号 4.9");
+        if(sideAbout!=null){ sideAbout.setText(nar?"5.0":"版本号 5.0");
             sideAbout.setTextSize(nar?12:14); sideAbout.setGravity(nar?Gravity.CENTER:Gravity.START);
             sideAbout.setPadding(dp(nar?2:10),dp(10),dp(nar?2:10),dp(10)); }
         if(sideFoot!=null)sideFoot.setVisibility(nar?View.GONE:View.VISIBLE);
@@ -3080,23 +3109,50 @@ public class MainActivity extends Activity {
             fmtPanel.addView(panelListRow("◉","诊断行","显示/收起诊断信息",
                 new Runnable(){public void run(){showDiag=!showDiag;refresh();
                     msg(showDiag?"诊断行已显示":"诊断行已收起");}}));
-            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 4.9",
+            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 5.0",
                 new Runnable(){public void run(){showAbout();}}));
         }
         if(fmtScroll!=null)fmtScroll.post(new Runnable(){public void run(){
             fmtScroll.scrollTo(0,0); }}); }
     /** LX4.4 保存当前页面退出该页面:保存草稿后回首页,不弹未保存提示拦截;面板X只关闭面板。 */
+    byte[] buildLxBytes(String ext) throws Exception {
+        byte[] dual=exportBytes(); int off=findPayload(dual);
+        byte[] pdf=off>0?java.util.Arrays.copyOf(dual,off):dual;
+        byte[] font=null,icc=null;
+        try{ font=readAll(getAssets().open("fonts/lx-subset"+LxFormat.fontExt(ext))); }catch(Throwable e){}
+        StringBuilder used=new StringBuilder(doc.title==null?"":doc.title);
+        for(OfficeDual.Page pg:doc.pages)for(OfficeDual.Box b:pg.boxes)
+            if(b.text!=null)used.append(b.text);
+        font=LxFormat.subsetFont(ext,font,used.toString());
+        try{ icc=readAll(getAssets().open("color/srgb.icc")); }catch(Throwable e){}
+        java.util.Map<String,byte[]> extra=lxMediaParts();
+        if(".uolt".equals(ext))for(Map.Entry<String,byte[]> e:lxAttachments().entrySet())
+            extra.put("attach/"+e.getKey(),e.getValue());
+        return LxFormat.dual(pdf,ext,lxStateJson(),
+            ".uolm".equals(ext)?"batch grid 3x3 // 批量脚本宏":"",null,null,font,icc,extra); }
+    /** LX5.0 保存并退出:真写 .uolx 文件进应用内文档并登记最近,回首页最近可见。 */
     void closeDocAutoSave(){
         exitBrushMode(); endInline(true); hideLongMenu(); moveModeBox=-1;
-        boolean saved=false;
-        try{ if(doc!=null&&!doc.readOnly
-                &&DraftLogic.shouldSave(OfficeDual.buildFb(doc).length)){
-            saveDraft(); saved=true; } }catch(Throwable e){}
-        hideFmtPanel(); setLayerPaneOpen(false);
-        homePane.setVisibility(View.VISIBLE); editPane.setVisibility(View.GONE);
-        stopClock(); refreshRecent();
-        msg(saved?"已保存当前页面并退出该页面，回首页（修复草稿可恢复）"
-            :"已退出该页面回首页（只读或草稿过大，未写草稿）"); }
+        if(doc==null||doc.readOnly){ hideFmtPanel(); setLayerPaneOpen(false);
+            homeFilter="recent"; query=""; showHome();
+            msg("已退出该页面回首页（只读文档未改写）"); return; }
+        msg("正在保存当前页面…");
+        submitBg(new Runnable(){public void run(){
+            try{ saveDraft();
+                String title=doc.title==null||doc.title.trim().length()==0?"未命名文档":doc.title.trim();
+                String base=title.replaceAll("(?i)\\.(uolx|uolm|uolt|uols|uotx|pdf|docx)$","");
+                byte[] data=buildLxBytes(".uolx");
+                final String loc=persistImport(data,base+".uolx");
+                if(loc==null)throw new Exception("写入应用内文档失败");
+                final String name=base+".uolx"; final int n=data.length;
+                postUi(new Runnable(){public void run(){
+                    homeFilter="recent"; query=""; batchMode=false; batchSel.clear();
+                    addRecent(name,loc); hideFmtPanel(); setLayerPaneOpen(false);
+                    showHome(); refreshRecent();
+                    msg("已保存并退出："+name+"（"+n+" B）已进最近文件，点开可继续编辑"); }});
+            }catch(final Throwable e){ postUi(new Runnable(){public void run(){
+                msg("保存失败，未退出："+CoreLogic.errText(e)+"（草稿仍可修复恢复）"); }}); }
+        }}); }
     void saveAsCopy(){
         showExportPreview("另存为 .uotx 双套（下一步选分支编号）",new Runnable(){public void run(){
         chooseBranch("另存为 .uotx 双套",new BranchPick(){public void run(boolean xml){
@@ -4084,7 +4140,7 @@ public class MainActivity extends Activity {
                 imageLower(b)?"移到上层":"移到下层","移除图片","调大小"} // LX3.0 长按图片出选项
             :isBrushBox(b)
             ?new String[]{"移动笔画",locked?"解锁笔画":"定死笔画",
-                brushLower(b)?"移到上层":"移到下层","移除笔画"} // LX2.6 长按笔画四选项像文字
+                brushLower(b)?"移到上层":"移到下层","删除笔画（彻底）"} // LX2.6 长按笔画四选项像文字
             :isTableCell(b)
             ?new String[]{"编辑单元格",locked?"解锁表格":"定死表格","移动表格","移除表格"}
             :new String[]{"编辑文字",locked?"解锁文字":"定死文字","移动文字","移除文字"};
@@ -4109,7 +4165,7 @@ public class MainActivity extends Activity {
                 +" / 上下层 / 移除图片 / 调大小（移动图片不排斥不推字，没排版更自由）"
             :isBrushBox(b)
             ?"长按笔画出四选项：移动笔画 / "+(locked?"解锁笔画":"定死笔画")
-                +" / 上下层 / 移除笔画（在笔画左上角，点页面别处收起）"
+                +" / 上下层 / 删除笔画（彻底）（在笔画左上角，点页面别处收起）"
             :"长按四选项：编辑文字 / "+(locked?"解锁文字":"定死文字")
             +" / 移动文字 / 移除文字（在文字左上角，点页面别处收起）"); }
     /** 浮条定位:左边缘对齐文字盒子左边缘,贴在盒子上方;上方不够时贴盒子
@@ -5434,7 +5490,7 @@ public class MainActivity extends Activity {
         dlg(name+" · SVG 源码").setView(sv).setNegativeButton("关闭",null).show(); }
     void previewImportedFile(final String name,final File f){
         // 6.2 安全网:任何入口进来先按魔数识别,真文档直接进编辑器,
-        // 不因显示名是标题/后缀陌生(无后缀)就报暂无预览。
+        // 不因显示名是标题/后缀陌生(.内部协议/无后缀)就报暂无预览。
         final int k=kindOfFile(name,f);
         if(k==ZipFiles.DOC){
             curPrivatePath=f.getAbsolutePath(); msg("按内容魔数识别为文档，正在打开…");
@@ -6874,7 +6930,7 @@ public class MainActivity extends Activity {
                     .setPositiveButton("知道了",null).show();
                 msg("已拒绝导入 "+name+"："+reject); }}); return; }
             final String loc=persistImport(data,name);
-            // 6.2:读入后按内容魔数判,显示名无后缀/改后缀的真文档也进编辑器;
+            // 6.2:读入后按内容魔数判,显示名无后缀/.内部协议/改后缀的真文档也进编辑器;
             // 真 ZIP(魔数 PK 且非文档容器)才整包导入,UOTX 改名 .zip 不再被当压缩包吞掉。
             int k2=loc!=null?kindOfFile(name,new File(loc)):ZipFiles.kind(name);
             if(k2==ZipFiles.ARCHIVE&&ZipFiles.isZipHead(data,Math.min(data.length,4))

@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.zip.*;
 
 /** 4.8 PDF 导入真提取:此前 PDF 导入每页零盒子,设计只靠背景位图,
- *  保存/重开后设计与文字全失(长文档导入只剩一页观感、字数不对)。
+ *  保存/重开后设计与文字全失(样品 43 页导入只剩一页观感、字数不对)。
  *  本类纯 Java 无 Android 依赖,可桌面拿真实文件复现验收:
  *  按 Pages 树顺序逐页解析内容流,ToUnicode 解 CID 字形落成固定坐标
  *  文字盒(隐藏层 style bit16,设计由 PDF 背景呈现,不重叠双画),
@@ -201,7 +201,7 @@ final class PdfTextTools {
     }
     void fillRes(String dict,String key,Map<String,Integer> out){
         int i=dict.indexOf(key); if(i<0)return;
-        // 4.8: /Font 625 0 R indirect dict (PDF/A 长文档) as well as inline <<
+        // 4.8: /Font 625 0 R indirect dict (PDF/A 样品) as well as inline <<
         java.util.regex.Matcher rm=java.util.regex.Pattern
             .compile("^\\s*(\\d+)\\s+\\d+\\s+R").matcher(dict.substring(i+key.length()));
         if(rm.find()){
