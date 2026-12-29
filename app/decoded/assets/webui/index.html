@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LX Office 4.9 WebUI</title><style>
+<title>LX Office 7.3 WebUI</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:sans-serif;background:#fff;color:#222;overflow:hidden}
 #tabs{display:flex;gap:2px;padding:2px 6px 0;border-bottom:1px solid #e0e0e0;overflow-x:auto;scrollbar-width:none}
 #tabs::-webkit-scrollbar,#ribbon::-webkit-scrollbar{display:none}
 .tab{border:0;background:none;padding:7px 12px;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
 .tab.on{color:#1b6ac9;font-weight:700;border-bottom-color:#1b6ac9}
 #ribbon{display:flex;gap:2px;overflow-x:auto;padding:4px 6px;scrollbar-width:none}
-.btn{flex:0 0 auto;min-width:56px;border:0;background:none;border-radius:6px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px}
-.btn:active{background:#e3edfb}.btn .ic{font-size:17px;line-height:1.15}.btn .tx{font-size:11px;white-space:nowrap}
+.btn{flex:0 0 auto;min-width:56px;max-width:92px;overflow:hidden;border:0;background:none;border-radius:6px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.btn:active{background:#e3edfb}.btn .ic{font-size:17px;line-height:1.15}.btn .tx{font-size:11px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
 /* LX4.8 手机端自适应:小屏页签/功能区按钮收紧横滑不溢出,平板原样 */
 @media (max-width:599px){
  #tabs{padding:2px 2px 0;gap:0}
@@ -26,7 +26,7 @@
    界面 CSS 只管长相,不进 UOTX 格式本体(格式仍固定坐标 IR,不走 CSS 布局)。 */
 var TABS=[
  ["开始",[["B","加粗","bold"],["A-","字号-","font-dec"],["A+","字号+","font-inc"],["pt","字号参数","panel:fontsize"],["字","字体","panel:font"],["x¹","上标","super"],["✓","完成编辑","finish-edit"],["↩","撤销","undo"],["↪","重做","redo"],["≡","对齐","align-panel"],["•1.","项目符号/编号","bullet"],["↕¶","行距/段距","panel:spacing"],["⇥","缩进","indent"],["⇤","减少缩进","outdent"]]],
- ["插入",[["▧","图片","image"],["▦","表格","table"],["▦","表格网格","panel:table"],["◇","形状/图标","shape"],["T","文本框","textbox"],["—","分隔线","rule"],["#","页码","page-num"],["🔖","书签","bookmark"],["⛶","八点缩放","image-resize8"],["⌖","图片位置","image-position"]]],
+ ["插入",[["▧","图片","image"],["▦","表格","table"],["▦","表格网格","panel:table"],["◇","形状/图标","shape"],["T","文本框","textbox"],["—","分隔线","rule"],["#","页码","page-num"],["⚐","书签","bookmark"],["⛶","八点缩放","image-resize8"],["⌖","图片位置","image-position"]]],
  ["页面",[["＋","添加页","page-add"],["⧉","复制页","page-dup"],["🗑","移除页","page-del"],["↑","页上移","page-up"],["↓","页下移","page-down"],["⛶","页边距","margins"],["⟳","纸张方向","orientation"],["▭","纸张大小","paper"],["⧉","页面设置/分页/分栏","page-setup"],["▤","页眉页脚","header-footer"],["⇕","竖向页面流","vertical-flow"],["＋","自动下一页","auto-page"]]],
  ["查看",[["◎","预览","preview"],["＋","放大","zoom-in"],["－","缩小","zoom-out"],["123","字数统计","count"],["⇄","转PDF","to-pdf"],["▤","版式说明","layout"],["</>","代码视图","code"],["◉","诊断","diag"],]],
  ["审阅",[["💬","新建批注","note"],["🔒","封存只读","seal"],["🔓","解锁编辑","unseal"],["◎","漂移检测","drift"],["🗑","移除文件","delete-file"]]],

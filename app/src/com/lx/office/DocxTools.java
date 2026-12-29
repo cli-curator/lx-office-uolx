@@ -182,7 +182,7 @@ final class DocxTools {
                         y+=Math.max(300,pr.font*35/10); continue; }
                     int lineH=(int)(pr.font/10f*35.2778f*1.35f);
                     if(pr.line>0)lineH=Math.max(lineH,twip(pr.line));
-                    // 4.2:长段落按页切分,整盒溢出会被裁掉(青叶只剩一页真凶之一)
+                    // 4.2:长段落按页切分,整盒溢出会被裁掉(真实大文件只剩一页真凶之一)
                     String rest=seg; boolean firstChunk=true;
                     while(rest.length()>0){
                     int avail=bottom-y-(firstChunk?pr.before:0);

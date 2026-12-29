@@ -18,7 +18,7 @@ final class OfficeDual {
     // 7.7 m=插入模式(repel 排斥默认不落盘/overlay 叠加,随元素保存)
     // 7.7 l=形状层(upper 上层默认不落盘/lower 下层衬文字);a=透明度 alpha
     private static final String[][] FMT_TABLE={
-        {"c",""},{"a","FF"},{"f",""},{"d","plain"},{"s",""},{"g",""},{"m","repel"},{"l","upper"},{"p",""},{"w","square"},{"u","0"},{"pin","1"},{"bw",""},{"v","1"},{"bm","normal"},{"fx","none"},{"nm",""},{"fh","0"},{"fv","0"},{"rf","0"},{"clr","0"},{"mk","none"},{"lt","0"},{"cp","0"},{"fl","none"},{"it","0"},{"ul","0"},{"st","0"},{"hl",""}}; // LX2.5 斜体/下划/删除/高亮色独立键可叠加随IR保存; // LX2.4 图层设置入表:显隐/混合/Fx/名/翻转/参考/清除/蒙版/锁透明/剪贴/滤镜,随IR保存
+        {"c",""},{"a","FF"},{"f",""},{"d","plain"},{"s",""},{"g",""},{"m","repel"},{"l","upper"},{"p",""},{"w","square"},{"u","0"},{"pin","1"},{"bw",""},{"v","1"},{"bm","normal"},{"fx","none"},{"nm",""},{"fh","0"},{"fv","0"},{"rf","0"},{"clr","0"},{"mk","none"},{"lt","0"},{"cp","0"},{"fl","none"},{"it","0"},{"ul","0"},{"st","0"},{"hl",""},{"wb",""}}; // LX2.5 斜体/下划/删除/高亮色独立键可叠加随IR保存; // LX2.4 图层设置入表:显隐/混合/Fx/名/翻转/参考/清除/蒙版/锁透明/剪贴/滤镜,随IR保存
     static void setFmt(Box b,String k,String v){
         StringBuilder fm=new StringBuilder();
         for(String[] r:FMT_TABLE){

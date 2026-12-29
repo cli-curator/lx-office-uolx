@@ -19,7 +19,7 @@ import java.util.*;
 import java.util.zip.*;
 import java.util.concurrent.*;
 
-/** LX Office 5.4 全部格式版本编号同步(.uols编号定版10034-8版本1.0归10文档系,全部自有格式版本编号中央登记同步界面,结构画笔不动);上一版 5.3 家族格式统一升级(.uolx/.uolm/.uolt 同升格式1.7矢量画笔向2.0,能力边界不变旧文件可读,.uols不动);上一版 5.2 画笔矢量路径替代PNG载荷(旧PNG可读/PDF套不动/OTF图片容器不动,格式1.6向2.0迭代一步);上一版 5.1 搜索栏完整可见按钮横滑不挤+保存最近登记持久自愈;上一版 5.0 保存进最近可见+移除站单层不叠影+画笔删除彻底不进站;上一版 4.9 文字编辑无框一行(去掉编辑框边框选框残影重影/只一行文字光标/键盘页面不跳);上一版 4.8 手机端自适应画面(手机/平板宽度三档布局:顶栏页签面板图层工具栏不挤不溢出/小屏折叠横滑/图层覆盖抽屉/旋转重排);上一版 4.7 批量选择删除移除文件+图片全格式预览(SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF真渲染,HEIC/AVIF系统解码,解不了明示)+.uolt附件挂载(附件选择导出/重开主副文件选择/附件列表打开提取);批量选择(首页多选模式全选反选/批量移除进移除站可恢复/批量彻底删除二次确认不可恢复/外部原文件样本不动);上一版 4.6 DOCX导出锚定保留画作+导入白名单(未知格式明确拒绝不假装打开/支持清单明示)+.uols导入;上一版 4.5 画笔顺畅平滑+移除站(移除不是删除:图层/页/文件进移除站可恢复,站内才彻底删除);历史采样点去抖/保角弧长加权平滑/中点二次贝塞尔,直线不凹凸曲扭不吃细节);上一版 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签小圆点丝带不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
+/** LX Office 5.4 全部格式版本编号同步(.uols编号定版10034-8版本1.0归10文档系,全部自有格式版本编号中央登记同步界面,结构画笔不动);上一版 5.3 家族格式统一升级(.uolx/.uolm/.uolt 同升格式1.7矢量画笔向2.0,能力边界不变旧文件可读,.uols不动);上一版 5.2 画笔矢量路径替代PNG载荷(旧PNG可读/PDF套不动/OTF图片容器不动,格式1.6向2.0迭代一步);上一版 5.1 搜索栏完整可见按钮横滑不挤+保存最近登记持久自愈;上一版 5.0 保存进最近可见+移除站单层不叠影+画笔删除彻底不进站;上一版 4.9 文字编辑无框一行(去掉编辑框边框选框残影重影/只一行文字光标/键盘页面不跳);上一版 4.8 手机端自适应画面(手机/平板宽度三档布局:顶栏页签面板图层工具栏不挤不溢出/小屏折叠横滑/图层覆盖抽屉/旋转重排);上一版 4.7 批量选择删除移除文件+图片全格式预览(SVG/TIFF/ICO/TGA/PNM/PCX/QOI/PSD/EMF真渲染,HEIC/AVIF系统解码,解不了明示)+.uolt附件挂载(附件选择导出/重开主副文件选择/附件列表打开提取);批量选择(首页多选模式全选反选/批量移除进移除站可恢复/批量彻底删除二次确认不可恢复/外部原文件样本不动);上一版 4.6 DOCX导出锚定保留画作+导入白名单(未知格式明确拒绝不假装打开/支持清单明示)+.uols导入;上一版 4.5 画笔顺畅平滑+移除站(移除不是删除:图层/页/文件进移除站可恢复,站内才彻底删除);历史采样点去抖/保角弧长加权平滑/中点二次贝塞尔,直线不凹凸曲扭不吃细节);上一版 4.4 保存按钮合并(顶栏唯一保存并退出:保存当前页面退出该页面/开始页签删重复保存);上一版 4.3 添加表格防重叠落位(空位/新页/数量上限明示/连续点不堆叠不崩);上一版 4.2 误触表格大范围修复(文字命中优先于表格/表格只边框拖柄选中整组/单元格文字直达编辑);上一版 4.1 书签丝带贴页顶垂挂不占页面不大圆(页边小圆点+小尾,面板紧凑);上一版 4.0 上标贴文字左上角(数字标记/文字上标/整段上标一致左上锚定,不压字);上一版 3.9 导出分支格式标注(后缀编号能力明示/兄弟格式同样标注)+调整面板紧凑覆盖不挤页面(页面保持可见位置/面板限高内滚动);上一版 3.8 表格导出MD真表格(表头分隔行转义/代码视图MD表格往返);上一版 3.7 代码简化大法(重复统一指向中央/不能统一表驱动xN/展开等价功能不变);上一版 3.6 编辑不要框不要范围不要标光(一行文字只光标文字本身/编辑区贴实际行高不高亮铺框/去当前行底色带/工具栏收紧无空框);上一版 3.5 代码视图例子对照边看边学(代码与页面效果对照/例子标题正文列表编号居中大字加粗图层坐标上下层/改一行预览变哪中文说明/代码片段按钮条点一下插入光标处标题小标题列表编号加粗居中右对齐大字分隔线脚注插入后可改字预览对照);上一版 3.3 编号同步与字体按用字子集瘦身(.uolm 11032-8/.uolt 11036-4关于代码视图导出说明同步/字体按用字子集只留实际用字.uolx大幅瘦身);上一版 3.2 代码视图默认看得懂(默认当前页代码标题正文列表标记可读可编辑/图层锚点次页/LX结构只读折叠明示不用编辑)+体积实测(.uolx比.uotx大,固定字体子集开销);上一版 3.1 勾号任何状态都能完成收起工具栏(未编辑点勾直接收起不弹提示/旧文案全删改点文字直接编辑);上一版 3.0 图片简单上下层(去掉图片排斥重叠双模式与图片绕排按钮命令/插入直达锚点图层不弹双选项/长按图片出选项移动定死上下层删除调大小/移动图片不排斥不推字没排版更自由);上一版 2.9 图层拖动1:1跟手崩溃修复+纵向连续滑动(去掉左右翻页器/文档纵向连续滚动多页页间间隔当前页指示保留/编辑画笔图层手势不冲突/拖行不bringToFront重排不每帧重启让位动画换位不全量清缓存边缘滚按实际位移/崩溃兜底自动保存草稿不丢文档);上一版 2.8 去掉旧编辑入口点文字直接编辑(删开始页签WebUI与原生ribbon点文字直接编辑按钮/edit命令注册与分发/rEdit入口层,单击文字直达原位原字号编辑+文字工具栏+打下一行上文不卷保留,完成编辑保留);上一版 2.7 导出保真预览核对(全格式审计逐件实测/OFD规范重写唯一ID颜色子元素DeltaX对齐换行子集字体嵌入/PDF行距笔画形状/三后缀全量状态媒体重开/TXT阅读序/XLSX列宽行高/导出前预览检测越界重叠缺媒体当场明示);上一版 2.6 笔画可移动(长按笔画像文字出四选项移动/定死/上下层/删除+拖动柄/按住直接拖动移动锚点/磁吸辅助线对齐松手落位保存/点选笔画不弹键盘);上一版 2.5 文字编辑简单实用工具栏(字号步进-数值+实时生效/粗斜下划删除高亮字色对齐一键切换/沿用LX现有按钮样式不照搬对方工具栏设计/格式状态高亮显示当前);上一版 2.4 图层侧边拖动重排+行内展开设置+导出列表面板(右侧侧边面板不遮文档页/按住行拖行跟手其他行让位松手落位/眼睛显隐棋盘格缩略图选中蓝底背景在最底/点行向下展开混合Fx不透明度复制清除重命名删除翻转参考向下合并统一可见性蒙版选区锁定透明剪贴滤镜/导出像WPS列表分享图片PDF三后缀长图打印);上一版 2.3 修画笔显示不出来(根源ref带fmt后缀取图查空变灰盒,中央剥后缀/笔画精确贴盒不灰盒不碎字/松手不自动选中选框不盖/点笔画不弹键盘/面板展开缩放不跳);上一版 2.2 去掉全选全文按钮功能(开始页签无全选按钮/select-all命令与全文统一编辑分支全删,系统选区拖选保留);上一版 2.1 画笔直接画在文档页内(设计选画笔后页面直接涂绘不弹窗画板/每笔画独立锚点图层/细度只影响新笔画不能直接调大小改已画);上一版 2.0 设计页签(审阅旁加设计栏/代码排版颜色挪入设计/画笔颜色可选细度0.1到35可调上下层可选上层覆盖文字下层背景);上一版 1.9 行距段距融合面板+新建颜色模式定版(行距与段距融合一个按钮面板同调/新建文档选CMYK还是ARGB创建定版单色板/去掉一键切换颜色功能);上一版 1.8 视频真机修复(原位编辑真生效不放大/项目符号编号切换不累加重复点取消/文字不重叠/面板限高不遮页面/书签小圆圈/缩放平滑不跳变/CMYK面板规整);上一版 1.7 原位行编辑(编辑文字不放大聚焦:原缩放原字号原位置一行编辑,不遮挡下方,键盘只最小上移避让);上一版 1.6 锚点图层内核(思维图:不用排版不用流式,文字自动对齐辅助线,零排斥磁吸两段式;页面按钮照搬UOTP不重设计);上一版 1.5 照搬UOTP页面;上一版 按钮精简(全部WebUI命令逐个接线零未知命令/panel:fontsize字号面板真调/文档名顶栏单击可编辑改名);上一版 9.9 总验收(过夜迭代总验收:十二版主题全自检);上一版 钉死连通链(钉死段链下限:未钉段不越钉死段);上一版 密集零重叠(密集页重叠审计:逐对计数不假报零);上一版 保存重开闭环(保存重开坐标指纹:重开漂移明示);上一版 性能内存(位图预算守卫:超预算降级不闪退);上一版 首页体验(首页最近文件排序:星标优先同名路径区分);上一版 导出闭环(导出前完整性预检:空文档/超限明示不假成功);上一版 插入落位(插入落位预检:无空位先分页不压字);上一版 编辑体验(编辑光标行保持可见:打字不跳行,删空不留目标);上一版 手势防误触(方向锁定防误触:斜拖不误判翻页,横滑须横向主导);上一版 无框行编辑(编辑去框透明仅光标选区/多少行编辑那一行当前行微示/删除彻底删空移除不留空盒);8.6 编辑放大聚焦(键盘避让光标段落可见/一行文字就一行高/完成编辑恢复原缩放);8.5 固定坐标钉死(已落位文字不翘钉/无空位拒绝或自动分页/已保存冻结);8.4 基础功能补齐(竖向页面流自动分页/文字移动零重叠/基础格式基石/图片绕排五样式八点缩放不可拖拽坐标固定与WPS一致);8.3 双套哈希校验锁(保存覆盖改写原sha256/打开预警一键修复);8.2 移植版混合固定式+中央命令注册表+DOCX桥接;8.1 WebView独立按钮层+命令单向桥接(Typst Wasm接口预留未嵌入申报);8.0 全修隔离:排斥真空位/翻页平移分离/手机自适应/草稿恢复/弹窗页内化/日志落文件;旧构建链不变。
  * 7.9: 表格网格线(外框+行线+列线,页内面板调开关/粗细/颜色/表头底色,
  *  随 IR/PDF矢量/XML 走,旧组表格默认补网格)+解锁模式/重置模式(三层锁一键解,
  *  封存只读密码不可绕过,常驻入口+锁定状态明示)
@@ -56,7 +56,7 @@ import java.util.concurrent.*;
  *  6.4: 导出位置可选定(SAF 系统保存框选文件夹,记住上次位置;
  *  最近文件长按可导出到所选位置,取消/成功都明示)。
  *  6.3: 导出文件名可改(所有导出先弹改名,后缀固定)。
- *  6.2: 全部文件按内容魔数识别分流(标题无后缀/.SynPA 等不再误判暂无预览)。
+ *  6.2: 全部文件按内容魔数识别分流(标题无后缀/陌生后缀 等不再误判暂无预览)。
  *  6.1: 补 WPS 插入/页面功能(扫描文本/图标/形状/分页符/页眉页脚/脚注/超链接/书签/附件/签名/日期/页边距/方向/纸张/分栏/背景)。
  *  6.0: 整包 ZIP 全部文件导入(代码/文本/图片/文档/压缩包全进最近,代码等宽预览)。
  *  5.9: 360°平移惯性顺滑(OverScroller+橡皮筋回弹)+协议按钮预览修复(弹窗叠弹窗挡预览)。
@@ -64,10 +64,11 @@ import java.util.concurrent.*;
  *  + manifest/关于/导出菜单编号标注(UOTX 10003-2 (1.3),UOTX/X=UOTP/X 10003-5,
  *  .part 12007-3,.micb 12007-9)。5.6: UOTX/X 第一次分支两可选项,记住上次
  *  + 内置 WEIF 协议合订本三份离线文件(样本/关于/协议入口直接打开,不联网不下载).
- *  5.5: layout follows WPS reference screenshots (sidebar/recent/new/tabs+ribbon),
+ *  5.6: layout follows WPS reference screenshots (sidebar/recent/new/tabs+ribbon),
  *  functions are UOTX's own. Plain white/gray/blue, no flashy design, no AI features.
  *  App icon is a WPS-style "U" letter badge; the WEIF organisation logo appears only on the About page. */
 public class MainActivity extends Activity {
+    static final String APP_VERSION="7.3"; // 中央版本号:所有显示处统一指向这里,升版只改一处
     OfficeDual.Doc doc; int pageIdx=0, sel=-1; byte[] lastBytes; Bitmap bg; boolean bgAnnotate=false; int bgPage=-1;
     // 5.0 防闪退:缩放上限3倍;高清位图宽/像素双上限(约18MB),放大只放大显示不无限分配内存
     static final float MIN_ZOOM=0.4f, MAX_ZOOM=3f;
@@ -101,8 +102,18 @@ public class MainActivity extends Activity {
     FrameLayout pageHost; EditText inlineEt; LinearLayout fmtPanel; ScrollView fmtScroll;
     // LX2.4 图层侧边面板:右侧灰区常驻/抽屉,不遮文档页不整屏弹窗
     LinearLayout layerPane, layerList; ScrollView layerScroll;
+    // LX5.6 工作台:右侧空白先拼后上屏,未上屏不进文档/不导出;并合组 wb 标记整组不散
+    LinearLayout wbPane, wbList; boolean wbOpen=false; int wbSel=-1;
+    final java.util.List<OfficeDual.Box> wbStage=new ArrayList<OfficeDual.Box>();
+    EditText wbTextEt; View wbPreview; int wbSeq=0;
+    // LX5.6 工作台在图层对侧(左侧灰区),预览可放大/拖拽,文字自由改删
+    float wbZoom=1f; boolean wbBig=false,wbSyncing=false,wbListPending=false; // LX6.4 打字不整表重建,列表延后刷新
+    float wbDragLX,wbDragLY; boolean wbDragging=false;
+    float wbPanX=0f,wbPanY=0f,wbPanLX=0f,wbPanLY=0f; boolean wbPanning=false; // LX6.1 预览左右上下360度无死角平移(像素偏移)
+    int wbGuideX=-1,wbGuideY=-1; // LX6.0 工作台细辅助线(单位坐标,-1无)
+    float lastHitX=-99999,lastHitY=-99999; long lastHitAt=0; int lastHitIdx=-1;
     // LX2.5 文字编辑工具栏:简单实用一排,沿用LX现有按钮样式,不占整屏不弹窗
-    HorizontalScrollView textBarScroll; LinearLayout textBar;
+    ScrollView textBarScroll; LinearLayout textBar; // LX6.8 弹出面板/文字工具栏在右侧灰色区,顶部固定栏在上面
     TextView tbHl,tbColor,tbBold,tbItalic,tbUnder,tbStrike,tbSize,tbAlignL,tbAlignC,tbAlignR,tbAlignJ,tbAlignD;
     boolean layerPaneOpen=false, layerDragging=false;
     OfficeDual.Box expandedBox=null; int[] selectionRect=null; int selectionPage=-1;
@@ -314,7 +325,18 @@ public class MainActivity extends Activity {
         g.setColor(fill); if(stroke!=0)g.setStroke(dp(1),stroke); g.setCornerRadius(dp(rad)); return g; }
     TextView label(String s,int size,int color,boolean bold){ TextView t=new TextView(this);
         t.setText(s); t.setTextSize(size); t.setTextColor(color);
+        t.setIncludeFontPadding(true); t.setLineSpacing(dp(2),1.0f);
         if(bold)t.setTypeface(Typeface.DEFAULT_BOLD); return t; }
+    /** LX7.3 按钮文字防重叠中央一处:长字自动小一号、多行留行距、
+     *  不靠默认最小宽硬挤相邻按钮;所有按钮工厂统一走这里。 */
+    void fitBtnText(TextView t,String text,int base){
+        int n=text==null?0:text.replace("\n","").length();
+        int sz=n>28?10:(n>16?11:(n>10?Math.min(base,12):base));
+        t.setTextSize(sz); t.setGravity(Gravity.CENTER);
+        t.setIncludeFontPadding(true); t.setLineSpacing(dp(2),1.0f);
+        t.setSingleLine(false); t.setMaxLines(4);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.setMinWidth(0); t.setMinimumWidth(0); }
     View divider(){ View v=new View(this); v.setBackgroundColor(GRAY_LINE);
         v.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(1))); return v; }
     /** 7.3 按钮点击中央一处:全部按钮同走防崩 guard,不各写监听器。 */
@@ -324,10 +346,12 @@ public class MainActivity extends Activity {
     /** Small ribbon button: icon glyph over label, one row, horizontal scroll. */
     LinearLayout rbtn(String icon,String text,final Runnable a){
         LinearLayout b=new LinearLayout(this); b.setOrientation(LinearLayout.VERTICAL);
-        b.setGravity(Gravity.CENTER); b.setPadding(dp(10),dp(4),dp(10),dp(4));
-        b.setMinimumWidth(dp(56));
-        TextView ic=label(icon,17,DARK,false); ic.setGravity(Gravity.CENTER); b.addView(ic);
-        TextView tx=label(text,11,DARK,false); tx.setGravity(Gravity.CENTER); b.addView(tx);
+        b.setGravity(Gravity.CENTER); b.setPadding(dp(6),dp(4),dp(6),dp(4));
+        b.setMinimumWidth(dp(text!=null&&text.length()>6?76:56));
+        TextView ic=label(icon,17,DARK,false); ic.setGravity(Gravity.CENTER);
+        ic.setSingleLine(true); ic.setMaxLines(1); b.addView(ic);
+        TextView tx=label(text,11,DARK,false); fitBtnText(tx,text,11);
+        tx.setMaxLines(2); b.addView(tx);
         b.setOnClickListener(click(a));
         return b; }
     /** 7.7 双模式定版:插入类按钮按下先在该按钮正下方折叠展开两个选项
@@ -351,9 +375,10 @@ public class MainActivity extends Activity {
         return rbtn(icon,text,new Runnable(){public void run(){
             if(ro())return; pendingInsertMode=1; a.run(); }}); }
     Button plainBtn(String text,int bgc,int tc,final Runnable a){
-        Button b=new Button(this); b.setText(text); b.setTextSize(13); b.setTextColor(tc);
+        Button b=new Button(this); b.setText(text); b.setTextColor(tc);
         b.setBackground(flat(bgc,bgc==Color.WHITE?GRAY_LINE:0,4)); b.setAllCaps(false);
-        b.setPadding(dp(14),dp(6),dp(14),dp(6)); b.setMinHeight(dp(38));
+        fitBtnText(b,text,13);
+        b.setPadding(dp(10),dp(6),dp(10),dp(6)); b.setMinHeight(dp(38));
         b.setOnClickListener(click(a));
         return b; }
 
@@ -699,7 +724,7 @@ public class MainActivity extends Activity {
         sideBar.addView(sideItem("▤","样本","sample"));
         sideBar.addView(sideItem("♻","移除站","recycle"));
         View sp=new View(this); sideBar.addView(sp,new LinearLayout.LayoutParams(-1,0,1));
-        sideAbout=label("版本号 5.4",14,DARK,false); TextView about=sideAbout;
+        sideAbout=label("版本号 "+APP_VERSION,14,DARK,false); TextView about=sideAbout;
         about.setPadding(dp(10),dp(10),dp(10),dp(10));
         about.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ showAbout(); }});
         sideBar.addView(about);
@@ -804,7 +829,7 @@ public class MainActivity extends Activity {
                 iv.setContentDescription("LX Office");
                 lay.addView(iv,new LinearLayout.LayoutParams(dp(240),-2)); }
         }catch(Throwable e){}
-        TextView t=label("LX Office 5.4 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
+        TextView t=label("LX Office "+APP_VERSION+" 锚点图层",16,DARK,true); t.setGravity(Gravity.CENTER);
         t.setPadding(0,dp(12),0,dp(4)); lay.addView(t);
         String lastB=lastBranchPref();
         TextView s=label("LX Office · 锚点图层办公\n"
@@ -1303,7 +1328,7 @@ public class MainActivity extends Activity {
         }catch(Throwable e){ return null; } }
     void openRecentEntry(String[] e){
         String loc=e.length>3?e[3]:"";
-        // 6.2:显示名常是文档标题(无后缀/.SynPA),按实际文件魔数判,不再误判暂无预览
+        // 6.2:显示名常是文档标题(无后缀/陌生后缀),按实际文件魔数判,不再误判暂无预览
         int k=kindOfEntry(e);
         if(k!=ZipFiles.DOC&&loc.length()>0&&!loc.startsWith("asset:")&&!loc.startsWith("content://")){
             File pf=new File(loc);
@@ -1626,10 +1651,13 @@ public class MainActivity extends Activity {
     void buildEditor(){
         editPane=new LinearLayout(this); editPane.setOrientation(LinearLayout.VERTICAL);
         editPane.setBackgroundColor(GRAY_BG);
+        // LX6.8 顶部固定栏恢复上面显示:顶栏/页签/功能区是固定的、不会弹,就在上面;
+        // 只有点开弹出来挡视线的面板(形状/调整面板、编辑文字工具栏)才放侧边灰色区。
         LinearLayout bar=new LinearLayout(this); editorBar=bar; bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(8),dp(4),dp(8),dp(0));
+        bar.setContentDescription("顶部固定栏恢复上面显示，弹出面板放侧边灰色区");
         bar.addView(rbtn("‹","返回",new Runnable(){public void run(){showHome();}}));
-        bar.addView(rbtn("▣","保存并退出",rSaveExit())); // LX4.4 唯一保存按钮:保存当前页面,退出该页面
+        bar.addView(rbtn("▣","保存并退出",rSaveExit()));
         bar.addView(rbtn("↩","撤销",rUndo()));
         bar.addView(rbtn("↪","重做",rRedo()));
         titleBar=label("",13,MID,false); titleBar.setGravity(Gravity.CENTER);
@@ -1638,17 +1666,18 @@ public class MainActivity extends Activity {
         titleBar.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ renameDocTitle(); }});
         bar.addView(titleBar,new LinearLayout.LayoutParams(0,-2,1));
         tabRow=new LinearLayout(this); tabRow.setGravity(Gravity.CENTER);
-        String[] tabs={"开始","插入","页面","查看","审阅","设计"}; // LX2.0 审阅旁加设计栏
+        String[] tabs={"开始","插入","页面","查看","审阅","设计"};
         for(int i=0;i<tabs.length;i++){ final int ti=i;
             TextView t=label(tabs[i],14,DARK,false); t.setPadding(dp(PageLayoutLogic.tabPadDp(widthDp())),dp(8),dp(PageLayoutLogic.tabPadDp(widthDp())),dp(8));
             t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                 tab=ti; refreshTabs(); buildRibbon(); }});
             tabRow.addView(t); }
-        tabRow.setVisibility(View.GONE); // 8.1 页签移入 WebUI,原生行保留作回退不显示
+        tabRow.setVisibility(View.GONE);
         bar.addView(tabRow);
         bar.addView(rbtn("▦","画布",new Runnable(){public void run(){showLxCanvas();}}));
         bar.addView(rbtn("⚙","文档参数",new Runnable(){public void run(){showDocParams();}}));
         bar.addView(rbtn("☰","图层",new Runnable(){public void run(){showLxLayers();}}));
+        bar.addView(rbtn("▣","工作台",new Runnable(){public void run(){showWorkbench();}}));
         bar.addView(rbtn("⛶","重置尺寸",rZoom(0)));
         bar.addView(rbtn("⤴","导出",rExport()));
         HorizontalScrollView barSv=new HorizontalScrollView(this); barSv.setHorizontalScrollBarEnabled(false); barSv.addView(bar); editPane.addView(barSv);
@@ -1672,7 +1701,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams wlp=new LinearLayout.LayoutParams(-1,dp(104));
         wlp.setMargins(dp(8),dp(2),dp(8),dp(6)); webRibbon.setLayoutParams(wlp);
         webRibbon.loadUrl("file:///android_asset/webui/index.html");
-        editPane.addView(webRibbon);
+        editPane.addView(webRibbon); // 页签+功能区是顶部固定行列,在上面显示
         fmtPanel=new LinearLayout(this); fmtPanel.setOrientation(LinearLayout.VERTICAL);
         fmtPanel.setBackground(flat(Color.WHITE,GRAY_LINE,6));
         // LX3.9 调整面板紧凑覆盖不挤页面:面板是页面区顶部覆盖层,不进纵向布局,
@@ -1681,11 +1710,11 @@ public class MainActivity extends Activity {
         fmtScroll.setBackground(flat(Color.WHITE,GRAY_LINE,6));
         fmtScroll.setElevation(dp(6));
         fmtScroll.addView(fmtPanel,new ScrollView.LayoutParams(-1,-2));
-        FrameLayout.LayoutParams fplp=new FrameLayout.LayoutParams(-1,dp(150),Gravity.TOP);
-        fplp.setMargins(dp(8),dp(6),dp(8),0); fmtScroll.setLayoutParams(fplp);
+        FrameLayout.LayoutParams fplp=new FrameLayout.LayoutParams(dp(252),-2,Gravity.END|Gravity.TOP); // LX7.0 弹出面板按内容高度,不全高占位
+        fplp.setMargins(0,dp(6),dp(6),dp(6)); fmtScroll.setLayoutParams(fplp); // 面板放右侧灰色区,不再顶部一行挡页面
         fmtVis(false); fmtScroll.setVisibility(View.GONE);
         fmtScroll.setTag("fmtScroll"); // 稍后挂到 pageHost 覆盖层,不占 editPane 布局高度
-        buildTextBar(); editPane.addView(textBarScroll); // LX2.5 编辑文字时顶部一排简单实用工具栏
+        buildTextBar(); // LX6.8 编辑文字才弹出的工具栏放右侧灰色区,不挡页面
         pageHost=new FrameLayout(this);
         view=new EditView(this);
         pageHost.addView(view,new FrameLayout.LayoutParams(-1,-1));
@@ -1725,9 +1754,16 @@ public class MainActivity extends Activity {
         longMenu.setElevation(dp(6));
         longMenu.setVisibility(View.GONE);
         pageHost.addView(longMenu,new FrameLayout.LayoutParams(-2,-2));
-        pageHost.addView(fmtScroll); // LX3.9 面板覆盖层:页面保持原位置原缩放
+        pageHost.addView(fmtScroll); // 面板覆盖层在右侧灰色区:页面保持原位置原缩放
+        FrameLayout.LayoutParams tblp=new FrameLayout.LayoutParams(dp(72),-2,Gravity.END|Gravity.CENTER_VERTICAL);
+        tblp.setMargins(0,dp(6),dp(6),dp(6)); textBarScroll.setLayoutParams(tblp);
+        pageHost.addView(textBarScroll);
         // LX2.4 页面旁右侧侧边图层面板:横屏常驻可收起,竖屏抽屉不遮满页
         bodyRow=new LinearLayout(this); bodyRow.setOrientation(LinearLayout.HORIZONTAL);
+        // LX5.6 工作台在图层的另外一边:左侧灰区;图层右侧,两边可同时开不抢位
+        buildWorkbenchPane();
+        bodyRow.addView(wbPane,new LinearLayout.LayoutParams(dp(360),-1));
+        wbPane.setVisibility(View.GONE);
         bodyRow.addView(pageHost,new LinearLayout.LayoutParams(0,-1,1));
         buildLayerPane();
         bodyRow.addView(layerPane,new LinearLayout.LayoutParams(dp(layerPaneWidthDp()),-1));
@@ -1741,7 +1777,7 @@ public class MainActivity extends Activity {
         foot.addView(status,new LinearLayout.LayoutParams(0,-2,1));
         clockLabel=label("🕐 打开 --:--:-- · 编辑 00:00",11,ACCENT,false);
         clockLabel.setPadding(dp(8),0,dp(10),0); foot.addView(clockLabel);
-        footVersion=label("LX Office 5.4",11,MID,false); foot.addView(footVersion);
+        footVersion=label("LX Office "+APP_VERSION,11,MID,false); foot.addView(footVersion);
         editPane.addView(foot);
         refreshTabs(); buildRibbon();
     }
@@ -1771,7 +1807,7 @@ public class MainActivity extends Activity {
             ribbon.addView(rbtnMode("T","文本框",rAdd()));
             ribbon.addView(rbtn("—","分隔线",rRule()));
             ribbon.addView(rbtn("#","页码",rPageNum()));
-            ribbon.addView(rbtn("🔖","书签",rBookmark()));
+            ribbon.addView(rbtn("⚐","书签",rBookmark()));
         } else if(tab==2){ // 页面
             ribbon.addView(rbtn("＋","添加页",rAddPage()));
             ribbon.addView(rbtn("⧉","复制页",rDupPage()));
@@ -1960,7 +1996,7 @@ public class MainActivity extends Activity {
             sideBar.setPadding(dp(nar?4:10),dp(14),dp(nar?4:10),dp(10)); }
         if(sideLogo!=null){ sideLogo.setText(nar?"LX":"LX Office");
             sideLogo.setTextSize(nar?16:17); sideLogo.setGravity(nar?Gravity.CENTER:Gravity.START); }
-        if(sideAbout!=null){ sideAbout.setText(nar?"5.4":"版本号 5.4");
+        if(sideAbout!=null){ sideAbout.setText(nar?APP_VERSION:"版本号 "+APP_VERSION);
             sideAbout.setTextSize(nar?12:14); sideAbout.setGravity(nar?Gravity.CENTER:Gravity.START);
             sideAbout.setPadding(dp(nar?2:10),dp(10),dp(nar?2:10),dp(10)); }
         if(sideFoot!=null)sideFoot.setVisibility(nar?View.GONE:View.VISIBLE);
@@ -2386,6 +2422,477 @@ public class MainActivity extends Activity {
         }catch(final Throwable e){ postUi(new Runnable(){public void run(){
             msg("导出 .uols 失败: "+CoreLogic.errText(e)); }}); } }}); }
     // ---------- LX2.4 图层侧边拖动设计(画世界式:右侧面板/拖行重排/行内展开设置) ----------
+
+    // ---------- LX5.6 工作台并合:先在右侧工作台拼好,选上屏才进A4页 ----------
+    String wbGroup(OfficeDual.Box b){ return b==null?"":OfficeDual.fmtVal(b,"wb"); }
+    java.util.List<OfficeDual.Box> wbMembers(OfficeDual.Box b){
+        java.util.List<OfficeDual.Box> out=new ArrayList<OfficeDual.Box>();
+        String g=wbGroup(b); if(g.length()==0||doc==null||doc.pages.isEmpty()){ if(b!=null)out.add(b); return out; }
+        for(OfficeDual.Box x:doc.pages.get(pageIdx).boxes)if(g.equals(wbGroup(x)))out.add(x);
+        if(out.isEmpty()&&b!=null)out.add(b); return out; }
+    boolean shapeBorderHit(OfficeDual.Box b,float mx,float my,float sx){
+        if(!isShapeBox(b))return false;
+        float tol=Math.max(260f,dp(14)/Math.max(0.001f,sx));
+        return Math.abs(mx-b.x)<=tol||Math.abs(mx-(b.x+b.w))<=tol
+            ||Math.abs(my-b.y)<=tol||Math.abs(my-(b.y+b.h))<=tol; }
+    int wbPaneWidthDp(){ int w=widthDp();
+        return wbBig?Math.max(420,Math.min(w-260,(int)(w*0.55f)))
+                     :Math.max(320,Math.min(400,w-200)); }
+    void showWorkbench(){ wbOpen=!wbOpen;
+        if(wbPane!=null){ wbPane.setVisibility(wbOpen?View.VISIBLE:View.GONE);
+            wbPane.setLayoutParams(new LinearLayout.LayoutParams(dp(wbPaneWidthDp()),-1)); }
+        if(wbOpen){ rebuildWorkbench();
+            msg("工作台已打开（左侧灰区，图层在右侧对面）：预览可放大可拖拽，文字直接改直接删，未选上屏不会出现在页面上"); }
+        if(view!=null)view.post(new Runnable(){public void run(){view.invalidate();}}); }
+    // LX5.8 形状绘制中央统一:页面/工作台预览/图层缩略图共用,选什么画什么不再全是长方形
+    static String shapeKindOf(OfficeDual.Box b){ String r=OfficeDual.refBase(b);
+        return r!=null&&r.startsWith("shape:")?r.substring(6):"rect"; }
+    static String shapeNameOf(String k){
+        if("round".equals(k))return "圆角矩形"; if("ellipse".equals(k))return "椭圆";
+        if("triangle".equals(k))return "三角形"; if("diamond".equals(k))return "菱形";
+        if("line".equals(k))return "直线"; if("arrow".equals(k))return "箭头";
+        if("star".equals(k))return "星形"; return "矩形"; }
+    static void drawShapeKind(Canvas c,String k,float x,float y,float w,float h,Paint fill,Paint stroke){
+        Path sp=new Path();
+        if("ellipse".equals(k)){ if(fill!=null)c.drawOval(new RectF(x,y,x+w,y+h),fill);
+            if(stroke!=null)c.drawOval(new RectF(x,y,x+w,y+h),stroke); }
+        else if("round".equals(k)){ float r=Math.min(w,h)*0.18f;
+            if(fill!=null)c.drawRoundRect(new RectF(x,y,x+w,y+h),r,r,fill);
+            if(stroke!=null)c.drawRoundRect(new RectF(x,y,x+w,y+h),r,r,stroke); }
+        else if("triangle".equals(k)){ sp.moveTo(x+w/2,y); sp.lineTo(x+w,y+h); sp.lineTo(x,y+h); sp.close();
+            if(fill!=null)c.drawPath(sp,fill); if(stroke!=null)c.drawPath(sp,stroke); }
+        else if("diamond".equals(k)){ sp.moveTo(x+w/2,y); sp.lineTo(x+w,y+h/2); sp.lineTo(x+w/2,y+h); sp.lineTo(x,y+h/2); sp.close();
+            if(fill!=null)c.drawPath(sp,fill); if(stroke!=null)c.drawPath(sp,stroke); }
+        else if("line".equals(k)){ if(stroke!=null)c.drawLine(x,y+h/2,x+w,y+h/2,stroke);
+            else if(fill!=null)c.drawLine(x,y+h/2,x+w,y+h/2,fill); }
+        else if("arrow".equals(k)){ float my=y+h/2;
+            sp.moveTo(x,my-h*0.18f); sp.lineTo(x+w*0.65f,my-h*0.18f); sp.lineTo(x+w*0.65f,y);
+            sp.lineTo(x+w,my); sp.lineTo(x+w*0.65f,y+h); sp.lineTo(x+w*0.65f,my+h*0.18f);
+            sp.lineTo(x,my+h*0.18f); sp.close();
+            if(fill!=null)c.drawPath(sp,fill); if(stroke!=null)c.drawPath(sp,stroke); }
+        else if("star".equals(k)){ for(int i=0;i<10;i++){ double a=-Math.PI/2+i*Math.PI/5;
+                double rr=(i%2==0)?0.5:0.21;
+                float px=x+w/2+(float)(Math.cos(a)*rr*w), py=y+h/2+(float)(Math.sin(a)*rr*h);
+                if(i==0)sp.moveTo(px,py); else sp.lineTo(px,py); } sp.close();
+            if(fill!=null)c.drawPath(sp,fill); if(stroke!=null)c.drawPath(sp,stroke); }
+        else { if(fill!=null)c.drawRect(x,y,x+w,y+h,fill);
+            if(stroke!=null)c.drawRect(x,y,x+w,y+h,stroke); } }
+    void wbClampPan(View v){ if(v==null||v.getWidth()<=0)return;
+        float sc=Math.min(v.getWidth()/12000f,v.getHeight()/9000f)*wbZoom;
+        float keep=dp(40); // 只留一小条可见防丢,其余任意方向都能拖(360度无死角)
+        wbPanX=Math.max(keep-12000f*sc,Math.min(v.getWidth()-keep,wbPanX));
+        wbPanY=Math.max(keep-9000f*sc,Math.min(v.getHeight()-keep,wbPanY)); }
+    void wbSetZoom(float nz,float fx,float fy){ nz=Math.max(0.5f,Math.min(4f,nz));
+        if(wbPreview!=null&&wbZoom>0){ float r=nz/wbZoom;
+            wbPanX=fx-(fx-wbPanX)*r; wbPanY=fy-(fy-wbPanY)*r; }
+        wbZoom=nz; if(wbPreview!=null){wbClampPan(wbPreview);wbPreview.invalidate();} }
+    // LX6.3 工作台辅助线松绑(主页面辅助线不动):拖动中只提示不吸,松手才轻吸
+    int[] wbGuideAdj(java.util.List<OfficeDual.Box> u,int threshold){
+        int ux=Integer.MAX_VALUE,uy=Integer.MAX_VALUE,ux2=Integer.MIN_VALUE,uy2=Integer.MIN_VALUE;
+        for(OfficeDual.Box b:u){ux=Math.min(ux,b.x);uy=Math.min(uy,b.y);
+            ux2=Math.max(ux2,b.x+b.w);uy2=Math.max(uy2,b.y+b.h);}
+        int[] myX={ux,(ux+ux2)/2,ux2},myY={uy,(uy+uy2)/2,uy2};
+        java.util.List<Integer> candX=new ArrayList<Integer>(),candY=new ArrayList<Integer>();
+        candX.add(0);candX.add(6000);candX.add(12000);
+        candY.add(0);candY.add(4500);candY.add(9000);
+        for(OfficeDual.Box b:wbStage){ if(u.contains(b))continue;
+            candX.add(b.x);candX.add(b.x+b.w/2);candX.add(b.x+b.w);
+            candY.add(b.y);candY.add(b.y+b.h/2);candY.add(b.y+b.h); }
+        int gx=-1,gy=-1,bestX=threshold+1,bestY=threshold+1,adjX=0,adjY=0;
+        for(int cx:candX)for(int m:myX){int d=cx-m;
+            if(Math.abs(d)<bestX){bestX=Math.abs(d);adjX=d;gx=cx;}}
+        for(int cy:candY)for(int m:myY){int d=cy-m;
+            if(Math.abs(d)<bestY){bestY=Math.abs(d);adjY=d;gy=cy;}}
+        return new int[]{adjX,adjY,gx,gy}; }
+    void buildWorkbenchPane(){
+        wbPane=new LinearLayout(this); wbPane.setOrientation(LinearLayout.VERTICAL);
+        wbPane.setBackgroundColor(Color.WHITE); wbPane.setPadding(dp(8),dp(8),dp(8),dp(8));
+        LinearLayout head=new LinearLayout(this); head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(label("工作台 · 左侧",15,DARK,true),new LinearLayout.LayoutParams(0,-2,1));
+        head.addView(smallLayerBtn("‹ 收起",new Runnable(){public void run(){showWorkbench();}}));
+        wbPane.addView(head);
+        TextView hint=label("图层右侧 · 工作台左侧灰区 · 未上屏不进页面 · 预览与上屏同画法所见即所得 · 预览空白处拖动左右上下360度无死角移动 · 双指缩放平移 · 双击回正 · 工作台辅助线只提示松手轻吸不固定",11,MID,false);
+        hint.setPadding(0,dp(2),0,dp(6)); wbPane.addView(hint);
+        wbPreview=new View(this){ protected void onDraw(android.graphics.Canvas c){
+            super.onDraw(c); c.drawColor(0xFFE8EEF3);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+            float sc=Math.min(getWidth()/12000f,getHeight()/9000f)*wbZoom;
+            // LX6.0 预览与上屏一致:白纸底+页面同一套绘制(drawBox/表头/网格),
+            // 不再自画一套(旧预览字号公式差3.5倍/不换行/描边固定/表头网格另画,上屏就变样)
+            c.save(); c.translate(wbPanX,wbPanY); // LX6.1 预览平移:纸与件整体跟手任意方向
+            pt.setStyle(Paint.Style.FILL); pt.setColor(Color.WHITE);
+            c.drawRect(0,0,12000f*sc,9000f*sc,pt);
+            pt.setStyle(Paint.Style.STROKE); pt.setStrokeWidth(1f); pt.setColor(GRAY_LINE);
+            c.drawRect(0,0,12000f*sc,9000f*sc,pt);
+            drawTableHeaderBgs(c,wbStage,sc);
+            for(OfficeDual.Box b:orderedBoxes(wbStage)){ drawBox(c,b,sc,null,false);
+                // LX6.2 空文字件只画灰色提示,不进内容/不上屏/不导出
+                if(!isShapeBox(b)&&!isTableCell(b)&&(b.text==null||b.text.length()==0)){
+                    pt.setStyle(Paint.Style.FILL); pt.setColor(0xFF9AA7B4);
+                    pt.setTextSize(Math.max(12f,b.font/10f*35.28f*sc));
+                    c.drawText("在这里写字",b.x*sc,b.y*sc+pt.getTextSize(),pt); } }
+            drawTableGridLines(c,wbStage,sc);
+            if(wbSel>=0&&wbSel<wbStage.size()){
+                int mx=Integer.MAX_VALUE,my=Integer.MAX_VALUE,mx2=Integer.MIN_VALUE,my2=Integer.MIN_VALUE;
+                for(OfficeDual.Box b:wbUnit(wbStage.get(wbSel))){
+                    mx=Math.min(mx,b.x);my=Math.min(my,b.y);
+                    mx2=Math.max(mx2,b.x+b.w);my2=Math.max(my2,b.y+b.h); }
+                pt.setStyle(Paint.Style.STROKE); pt.setColor(ACCENT); pt.setStrokeWidth(1.5f);
+                c.drawRect(mx*sc-2,my*sc-2,mx2*sc+2,my2*sc+2,pt); }
+            // LX6.0 细辅助线:1px品红细线,不粗不挡画面
+            if(wbDragging&&(wbGuideX>=0||wbGuideY>=0)){
+                pt.setStyle(Paint.Style.STROKE); pt.setColor(0xCCE91E63); pt.setStrokeWidth(1f);
+                if(wbGuideX>=0)c.drawLine(wbGuideX*sc,0,wbGuideX*sc,9000f*sc,pt);
+                if(wbGuideY>=0)c.drawLine(0,wbGuideY*sc,12000f*sc,wbGuideY*sc,pt); }
+            c.restore();
+            if(wbStage.isEmpty()){ pt.setStyle(Paint.Style.FILL); pt.setColor(MID); pt.setTextSize(28);
+                c.drawText("工作台是空的",dp(16),dp(40),pt); } } };
+        wbPreview.setBackground(flat(0xFFF2F6FA,GRAY_LINE,6));
+        wbPreview.setMinimumHeight(dp(240));
+        wbPane.addView(wbPreview,new LinearLayout.LayoutParams(-1,dp(260)));
+        LinearLayout zr=new LinearLayout(this);
+        zr.addView(smallLayerBtn("预览放大 +",new Runnable(){public void run(){wbSetZoom(wbZoom*1.4f,wbPreview==null?0:wbPreview.getWidth()/2f,wbPreview==null?0:wbPreview.getHeight()/2f); msg("工作台预览已放大 "+Math.round(wbZoom*100)+"%");}}),new LinearLayout.LayoutParams(0,-2,1));
+        zr.addView(smallLayerBtn("预览缩小 −",new Runnable(){public void run(){wbSetZoom(wbZoom/1.4f,wbPreview==null?0:wbPreview.getWidth()/2f,wbPreview==null?0:wbPreview.getHeight()/2f); msg("工作台预览已缩小 "+Math.round(wbZoom*100)+"%");}}),new LinearLayout.LayoutParams(0,-2,1));
+        zr.addView(smallLayerBtn("适屏回正",new Runnable(){public void run(){wbZoom=1f; wbPanX=0f; wbPanY=0f; if(wbPreview!=null)wbPreview.invalidate(); msg("工作台预览已适屏回正");}}),new LinearLayout.LayoutParams(0,-2,1));
+        zr.addView(smallLayerBtn("大画面",new Runnable(){public void run(){wbBig=!wbBig;
+            if(wbPane!=null)wbPane.setLayoutParams(new LinearLayout.LayoutParams(dp(wbPaneWidthDp()),-1));
+            if(wbPreview!=null)wbPreview.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(wbBig?360:260)));
+            msg(wbBig?"工作台大画面已开：左侧灰区放大预览":"工作台已恢复普通宽度");}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbPane.addView(zr);
+        ScrollView wbCtrlSv=new ScrollView(this); wbCtrlSv.setFillViewport(true);
+        LinearLayout wbCtrl=new LinearLayout(this); wbCtrl.setOrientation(LinearLayout.VERTICAL);
+        wbCtrlSv.addView(wbCtrl); wbPane.addView(wbCtrlSv,new LinearLayout.LayoutParams(-1,0,1));
+        wbPreview.setOnTouchListener(new View.OnTouchListener(){
+            float pinch0=0,zoom0=1,pcx=0,pcy=0; long tapAt=0;
+            public boolean onTouch(View v,MotionEvent e){
+                try{
+                if(e.getPointerCount()>=2){
+                    float d=(float)Math.hypot(e.getX(0)-e.getX(1),e.getY(0)-e.getY(1));
+                    float cx=(e.getX(0)+e.getX(1))/2f,cy=(e.getY(0)+e.getY(1))/2f;
+                    if(e.getActionMasked()==MotionEvent.ACTION_POINTER_DOWN){pinch0=d;zoom0=wbZoom;pcx=cx;pcy=cy;}
+                    else if(pinch0>0){ // LX6.1 双指:捏合缩放+中心平移,任意方向
+                        wbPanX+=cx-pcx; wbPanY+=cy-pcy; pcx=cx; pcy=cy;
+                        wbSetZoom(zoom0*d/pinch0,cx,cy); }
+                    wbDragging=false; wbPanning=false; return true; }
+                float sc=Math.min(v.getWidth()/12000f,v.getHeight()/9000f)*wbZoom;
+                if(sc<=0)return true;
+                float mx=(e.getX()-wbPanX)/sc,my=(e.getY()-wbPanY)/sc;
+                if(e.getAction()==MotionEvent.ACTION_DOWN){
+                    long now=System.currentTimeMillis();
+                    if(now-tapAt<300){ if(wbZoom>1.5f||wbPanX!=0||wbPanY!=0){wbZoom=1f;wbPanX=0f;wbPanY=0f;v.invalidate();} else wbSetZoom(2.2f,e.getX(),e.getY()); tapAt=0; return true; }
+                    tapAt=now;
+                    int hit=-1;
+                    for(int i=wbStage.size()-1;i>=0;i--){ OfficeDual.Box b=wbStage.get(i);
+                        if(mx>=b.x-400&&mx<=b.x+b.w+400&&my>=b.y-400&&my<=b.y+b.h+400){hit=i;break;} }
+                    if(hit>=0){ wbSel=hit; wbDragging=true; wbDragLX=mx; wbDragLY=my;
+                        OfficeDual.Box x=wbStage.get(hit);
+                        if(wbTextEt!=null&&!isShapeBox(x)){wbSyncing=true;wbTextEt.setText(x.text==null?"":x.text);wbSyncing=false;}
+                        rebuildWorkbench(); }
+                    else { wbPanning=true; wbPanLX=e.getX(); wbPanLY=e.getY(); } // 空白处拖动=预览平移
+                    return true; }
+                if(e.getAction()==MotionEvent.ACTION_MOVE&&wbPanning){
+                    wbPanX+=e.getX()-wbPanLX; wbPanY+=e.getY()-wbPanLY;
+                    wbPanLX=e.getX(); wbPanLY=e.getY(); wbClampPan(v); v.invalidate(); return true; }
+                if(e.getAction()==MotionEvent.ACTION_MOVE&&wbDragging&&wbSel>=0&&wbSel<wbStage.size()){
+                    int dx=Math.round(mx-wbDragLX),dy=Math.round(my-wbDragLY);
+                    java.util.List<OfficeDual.Box> u=wbUnit(wbStage.get(wbSel));
+                    for(OfficeDual.Box b:u){ b.x+=dx; b.y+=dy; }
+                    wbDragLX=mx; wbDragLY=my;
+                    // LX6.3 工作台辅助线只提示不固定:拖动中只画细线,位置1:1跟手不吸回
+                    // (旧版每帧250单位磁吸把慢拖吸回原位,固定太死;主页面辅助线保持原样不动)
+                    int[] ga=wbGuideAdj(u,140); wbGuideX=ga[2]; wbGuideY=ga[3];
+                    v.invalidate(); return true; }
+                if(e.getAction()==MotionEvent.ACTION_UP||e.getAction()==MotionEvent.ACTION_CANCEL){
+                    // LX6.3 松手才轻吸:90单位(0.9mm)内才对齐,远了就停在手放的位置,自由优先
+                    if(e.getAction()==MotionEvent.ACTION_UP&&wbDragging&&wbSel>=0&&wbSel<wbStage.size()){
+                        java.util.List<OfficeDual.Box> u=wbUnit(wbStage.get(wbSel));
+                        int[] ga=wbGuideAdj(u,90);
+                        if(ga[2]>=0)for(OfficeDual.Box b:u)b.x+=ga[0];
+                        if(ga[3]>=0)for(OfficeDual.Box b:u)b.y+=ga[1]; }
+                    wbDragging=false; wbPanning=false; wbGuideX=-1; wbGuideY=-1; v.invalidate(); }
+                return true;
+                }catch(Throwable t){guard("工作台预览触控",t);return true;} }});
+        LinearLayout r1=new LinearLayout(this);
+        r1.addView(smallLayerBtn("+ 形状",new Runnable(){public void run(){wbAddShape();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r1.addView(smallLayerBtn("+ 文字",new Runnable(){public void run(){wbAddText();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r1.addView(smallLayerBtn("+ 表格",new Runnable(){public void run(){wbAddTable();}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbCtrl.addView(r1);
+        LinearLayout r1b=new LinearLayout(this);
+        r1b.addView(smallLayerBtn("+ 上标组合（底字+上标字先并合，拼好才上屏）",
+            new Runnable(){public void run(){wbAddSuperCombo("词语","注");}}),
+            new LinearLayout.LayoutParams(-1,-2));
+        wbCtrl.addView(r1b);
+        wbTextEt=new EditText(this); wbTextEt.setHint("在这里写字：点选文字/表格格后直接打字，退格删字，删空就是空，实时生效");
+        wbTextEt.setTextSize(14); wbTextEt.setMinLines(2);
+        // LX6.4 编辑文字删不了字修复:与页面行编辑同一套输入类型(多行+不全屏),
+        // 旧版没设 inputType,部分键盘退格不送达;打字只更新预览,绝不每敲一字
+        // 就 rebuildWorkbench 整表重建列表——那会反复打断输入法编辑,退格被吞
+        // 只能加字删不掉。列表文字摘要停手400ms后再刷新。
+        wbTextEt.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            |InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        wbTextEt.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN);
+        wbTextEt.setHorizontallyScrolling(false);
+        wbCtrl.addView(wbTextEt,new LinearLayout.LayoutParams(-1,-2));
+        wbTextEt.addTextChangedListener(new TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int a,int b,int c){}
+            public void onTextChanged(CharSequence s,int a,int b,int c){}
+            public void afterTextChanged(Editable ed){ if(wbSyncing)return;
+                if(wbSel<0||wbSel>=wbStage.size())return;
+                OfficeDual.Box b=wbStage.get(wbSel); if(isShapeBox(b))return;
+                b.text=ed.toString();
+                if(wbPreview!=null)wbPreview.invalidate();
+                if(!wbListPending){ wbListPending=true;
+                    postUiDelayed(new Runnable(){public void run(){
+                        wbListPending=false; rebuildWorkbench(); }},400); } }});
+        LinearLayout r2=new LinearLayout(this);
+        r2.addView(smallLayerBtn("删除文字",new Runnable(){public void run(){wbDeleteText();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2.addView(smallLayerBtn("删除选中件",new Runnable(){public void run(){wbRemove();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2.addView(smallLayerBtn("换色",new Runnable(){public void run(){wbCycleColor();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2.addView(smallLayerBtn("上移一层",new Runnable(){public void run(){wbReorder(1);}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbCtrl.addView(r2);
+        LinearLayout rDel=new LinearLayout(this);
+        rDel.addView(smallLayerBtn("⌫ 删一字",new Runnable(){public void run(){wbDeleteChar(-1);}}),new LinearLayout.LayoutParams(0,-2,1));
+        rDel.addView(smallLayerBtn("删后一字 ⌦",new Runnable(){public void run(){wbDeleteChar(1);}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbCtrl.addView(rDel);
+        LinearLayout r2b=new LinearLayout(this);
+        r2b.addView(smallLayerBtn("字号 +",new Runnable(){public void run(){wbFont(20);}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2b.addView(smallLayerBtn("字号 −",new Runnable(){public void run(){wbFont(-20);}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2b.addView(smallLayerBtn("件放大",new Runnable(){public void run(){wbScale(1.2f);}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2b.addView(smallLayerBtn("件缩小",new Runnable(){public void run(){wbScale(0.83f);}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbCtrl.addView(r2b);
+        LinearLayout r2c=new LinearLayout(this);
+        r2c.addView(smallLayerBtn("文字大小",new Runnable(){public void run(){wbPickFontSize();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r2c.addView(smallLayerBtn("文字颜色",new Runnable(){public void run(){wbPickTextColor();}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbCtrl.addView(r2c);
+        wbList=new LinearLayout(this);
+        wbList.setOrientation(LinearLayout.VERTICAL);
+        wbCtrl.addView(wbList,new LinearLayout.LayoutParams(-1,-2));
+        Button up=plainBtn("并合上屏（拼好才出现）",ACCENT,Color.WHITE,
+            new Runnable(){public void run(){wbMergeToPage();}});
+        wbCtrl.addView(up,new LinearLayout.LayoutParams(-1,-2));
+        LinearLayout r3=new LinearLayout(this);
+        r3.addView(smallLayerBtn("并合选中与重叠件",new Runnable(){public void run(){wbMergeExisting();}}),new LinearLayout.LayoutParams(0,-2,1));
+        r3.addView(smallLayerBtn("解并合选中组",new Runnable(){public void run(){wbUnmerge();}}),new LinearLayout.LayoutParams(0,-2,1));
+        wbCtrl.addView(r3);
+        wbCtrl.addView(smallLayerBtn("清空工作台（不上屏）",new Runnable(){public void run(){
+            wbStage.clear(); wbSel=-1; rebuildWorkbench(); msg("工作台已清空，未上屏的东西没有进页面"); }}),
+            new LinearLayout.LayoutParams(-1,-2)); }
+    String wbName(OfficeDual.Box b){
+        if(isShapeBox(b))return "形状 "+shapeNameOf(shapeKindOf(b));
+        if(isTableCell(b)){ int[] rc=wbTableRC(b);
+            return "表格 "+rc[0]+"×"+rc[1]+"（整组不分散）"; }
+        if(b.text==null||b.text.length()==0)return "文字（空，点这里打字）";
+        String nm=(b.text.length()>12?b.text.substring(0,12)+"…":b.text);
+        if(OfficeDual.fmtVal(b,"wb").startsWith("sup"))
+            return OfficeDual.isSuper(b)?"上标字「"+nm+"」（与底字整组）":"底字「"+nm+"」（与上标整组）";
+        return "文字「"+nm+"」"; }
+    void rebuildWorkbench(){ if(wbList==null)return; wbList.removeAllViews();
+        if(wbStage.isEmpty())wbList.addView(label("还没有件：先 +形状 / +文字 / +表格 / +上标组合，在这里拼",12,MID,false));
+        java.util.Set<String> seenTb=new java.util.HashSet<String>();
+        for(int i=wbStage.size()-1;i>=0;i--){ final int fi=i; OfficeDual.Box b=wbStage.get(i);
+            if(isTableCell(b)){ if(seenTb.contains(tableGroup(b)))continue;
+                seenTb.add(tableGroup(b)); }
+            LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView t=label((i==wbSel?"▸ ":"  ")+wbName(b),12,i==wbSel?ACCENT:DARK,i==wbSel);
+            t.setPadding(dp(6),dp(7),dp(6),dp(7));
+            t.setBackground(flat(i==wbSel?SEL_BG:Color.WHITE,GRAY_LINE,6));
+            t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                wbSel=fi; OfficeDual.Box x=wbStage.get(fi);
+                if(wbTextEt!=null&&!isShapeBox(x)){wbSyncing=true;wbTextEt.setText(x.text==null?"":x.text);wbSyncing=false;
+                    wbTextEt.requestFocus(); wbTextEt.setSelection(wbTextEt.getText().length());}
+                rebuildWorkbench(); }});
+            row.addView(t,new LinearLayout.LayoutParams(0,-2,1));
+            row.addView(smallLayerBtn("✕删",new Runnable(){public void run(){
+                if(fi<wbStage.size()){ OfficeDual.Box x=wbStage.get(fi);
+                    boolean tb=isTableCell(x); wbStage.removeAll(wbUnit(x)); wbSel=-1;
+                    rebuildWorkbench();
+                    msg(tb?"工作台已删整张表格，未上屏不影响页面":"工作台已删一件，未上屏不影响页面");}}}));
+            wbList.addView(row); }
+        if(wbPreview!=null)wbPreview.invalidate(); }
+    // LX5.9 表格整组:工作台里表格是一个整体,拖/删/缩放/调字号都整组,永不分散
+    java.util.List<OfficeDual.Box> wbUnit(OfficeDual.Box b){
+        java.util.List<OfficeDual.Box> out=new ArrayList<OfficeDual.Box>();
+        if(b==null)return out;
+        if(isTableCell(b)){ String g=tableGroup(b);
+            for(OfficeDual.Box x:wbStage)if(isTableCell(x)&&tableGroup(x).equals(g))out.add(x); }
+        else if(OfficeDual.fmtVal(b,"wb").startsWith("sup")){ String g=OfficeDual.fmtVal(b,"wb");
+            for(OfficeDual.Box x:wbStage)if(g.equals(OfficeDual.fmtVal(x,"wb")))out.add(x); }
+        if(out.isEmpty())out.add(b); return out; }
+    int[] wbTableRC(OfficeDual.Box b){ int r=0,c=0;
+        for(OfficeDual.Box x:wbUnit(b)){ String[] t=OfficeDual.refBase(x).split(":");
+            if(t.length>=4){ try{ r=Math.max(r,Integer.parseInt(t[2])+1);
+                c=Math.max(c,Integer.parseInt(t[3])+1); }catch(Throwable e){} } }
+        return new int[]{Math.max(1,r),Math.max(1,c)}; }
+    void wbPickFontSize(){ if(wbSel<0||wbSel>=wbStage.size()){msg("先在工作台点选文字或表格，再选文字大小");return;}
+        if(isShapeBox(wbStage.get(wbSel))){msg("形状没有文字大小；点选文字件再选大小");return;}
+        final int[] pts={10,12,14,16,18,20,24,28,32,40};
+        String[] names=new String[pts.length];
+        for(int i=0;i<pts.length;i++)names[i]=pts[i]+" pt";
+        choose("文字大小（选了立刻变）",names,new IntCb(){public void run(int w){
+            for(OfficeDual.Box b:wbUnit(wbStage.get(wbSel))){ b.font=pts[w]*10;
+                if(!isTableCell(b))b.h=Math.max(b.h,Math.round(b.font*1.5f)); }
+            rebuildWorkbench(); msg("文字大小已选 "+pts[w]+" pt，还没上屏"); }}); }
+    void wbPickTextColor(){ if(wbSel<0||wbSel>=wbStage.size()){msg("先在工作台点选文字或表格，再选文字颜色");return;}
+        if(isShapeBox(wbStage.get(wbSel))){msg("形状换色点「换色」；文字颜色先点选文字件");return;}
+        final String[][] pal={{"墨黑","0-0-0-90"},{"深蓝","100-80-0-40"},{"红","0-90-80-10"},
+            {"绿","80-0-90-20"},{"紫","70-90-0-10"},{"橙","0-60-100-0"},{"白","0-0-0-0"}};
+        String[] names=new String[pal.length];
+        for(int i=0;i<pal.length;i++)names[i]=pal[i][0];
+        choose("文字颜色（选了立刻变）",names,new IntCb(){public void run(int w){
+            for(OfficeDual.Box b:wbUnit(wbStage.get(wbSel)))
+                OfficeDual.setFmt(b,"c","cmyk-"+pal[w][1]);
+            rebuildWorkbench(); msg("文字颜色已选"+pal[w][0]+"，还没上屏"); }}); }
+    void wbAddShape(){ final String[] names={"▭ 矩形","▢ 圆角矩形","○ 椭圆","△ 三角形","◇ 菱形","─ 直线","➜ 箭头","★ 星形"};
+        final String[] kinds={"rect","round","ellipse","triangle","diamond","line","arrow","star"};
+        choose("工作台拿形状（先拼，不上屏）",names,new IntCb(){public void run(int w){
+            OfficeDual.Box b=new OfficeDual.Box(1000,1000+wbStage.size()*300,8000,
+                kinds[w].equals("line")?600:4500,"",160); b.ref="shape:"+kinds[w];
+            b.style=64; OfficeDual.setFmt(b,"l","lower");
+            OfficeDual.setFmt(b,"c","argb-FFBFE3DE");
+            wbStage.add(b); wbSel=wbStage.size()-1; rebuildWorkbench();
+            msg("形状「"+names[w]+"」已放进工作台预览，还没上屏：再 +文字叠上去拼，拼好选并合上屏"); }}); }
+    void wbAddText(){ // LX6.2 新文字件是空的,"在这里写字"只是灰色提示不是真文字,永远不用删
+        OfficeDual.Box b=new OfficeDual.Box(1600,2200+wbStage.size()*300,6800,1200,
+            "",200); b.ref="textbox:"; b.style=64;
+            wbStage.add(b); wbSel=wbStage.size()-1;
+            if(wbTextEt!=null){ wbSyncing=true; wbTextEt.setText(""); wbSyncing=false; wbTextEt.requestFocus(); }
+            rebuildWorkbench(); msg("空文字已放进工作台，还没上屏：直接打字，灰色提示不会上屏不会导出"); }
+    /** LX7.2 上标工作台:底字+上标字提前在工作台并合好、改好文字,选并合上屏才出现。
+     *  两件同组整组拖动不分散;点底字改底字,点上标字改上标字。 */
+    void wbAddSuperCombo(String baseTxt,String superTxt){
+        if(ro())return;
+        String base=(baseTxt==null||baseTxt.trim().length()==0)?"词语":baseTxt.trim();
+        String sup=(superTxt==null||superTxt.trim().length()==0)?"注":superTxt.trim();
+        String g="sup"+(++wbSeq)+System.currentTimeMillis()%100000;
+        int y0=2400+(wbStage.size()%4)*400;
+        OfficeDual.Box sb=new OfficeDual.Box(1600,y0,1800,900,sup,140);
+        sb.ref="textbox:"; sb.style=64;
+        OfficeDual.setFmt(sb,"s","super"); OfficeDual.setFmt(sb,"wb",g);
+        OfficeDual.Box bb=new OfficeDual.Box(3400,y0+400,5600,1400,base,200);
+        bb.ref="textbox:"; bb.style=64; OfficeDual.setFmt(bb,"wb",g);
+        wbStage.add(sb); wbStage.add(bb); wbSel=wbStage.size()-1;
+        if(!wbOpen)showWorkbench(); else rebuildWorkbench();
+        hideFmtPanel();
+        if(wbTextEt!=null){ wbSyncing=true; wbTextEt.setText(base); wbSyncing=false;
+            wbTextEt.requestFocus(); wbTextEt.setSelection(wbTextEt.getText().length()); }
+        msg("上标工作台：底字「"+base+"」+上标字「"+sup+"」已在工作台并合好，还没上屏。"
+            +"点底字/上标字分别改字，拖任意一件整组一起动，拼好选「并合上屏」才出现在页面"); }
+    void wbAddTable(){ final String[] nums={"1","2","3","4","5","6","7","8"};
+        final String[] colNums={"2","3","4","5","6","7","8"}; // LX6.1 表格最小1×2,列至少2
+        choose("表格几行（先选行，再选列，最小1×2）",nums,new IntCb(){public void run(final int rw){
+        choose("表格几列（"+(rw+1)+" 行 × 几列，最小1×2）",colNums,new IntCb(){public void run(int cw){
+            int rows=rw+1,cols=cw+2;
+            String g="wb"+(++wbSeq)+System.currentTimeMillis()%100000;
+            int y0=1200+wbStage.size()*200, cellW=8000/cols, cellH=rows>5?800:1100;
+            for(int r=0;r<rows;r++)for(int c=0;c<cols;c++){
+                OfficeDual.Box b=new OfficeDual.Box(1000+c*cellW,y0+r*cellH,cellW,cellH,
+                    r==0?"列"+(c+1):"",160);
+                b.ref="table:"+g+":"+r+":"+c; b.style=64;
+                OfficeDual.setFmt(b,"g",TableLogic.defaultStyle().format());
+                if(r==0)OfficeDual.setFmt(b,"hl","argb-FFD9F0EC");
+                wbStage.add(b); }
+            wbSel=wbStage.size()-1; rebuildWorkbench();
+            msg("表格 "+rows+"×"+cols+" 已放进工作台整组不分散，还没上屏：拖任意格整表一起动，点格子改字"); }}); }}); }
+    void wbApplyText(){ if(wbSel<0||wbSel>=wbStage.size()){msg("先在工作台点选一件");return;}
+        OfficeDual.Box b=wbStage.get(wbSel); if(isShapeBox(b)){msg("形状是纯图形，要字请 +文字叠上去一起并合");return;}
+        b.text=wbTextEt==null?"":wbTextEt.getText().toString(); rebuildWorkbench();
+        msg("工作台文字已改，还没上屏"); }
+    void wbCycleColor(){ if(wbSel<0||wbSel>=wbStage.size()){msg("先在工作台点选一件");return;}
+        String[] cols={"FFBFE3DE","FFD9F0EC","FFFFE9A8","FFFFD6E0","FFD6E4FF","FFFFFFFF"};
+        OfficeDual.Box b=wbStage.get(wbSel);
+        if(!isShapeBox(b)){ wbPickTextColor(); return; }
+        String cur=OfficeDual.fmtVal(b,"c"); int i=0;
+        for(int k=0;k<cols.length;k++)if(cur.endsWith(cols[k]))i=k+1;
+        OfficeDual.setFmt(b,"c","argb-"+cols[i%cols.length]); rebuildWorkbench();
+        msg("工作台已换色，还没上屏"); }
+    void wbReorder(int d){ if(wbSel<0||wbSel>=wbStage.size())return;
+        java.util.List<OfficeDual.Box> u=wbUnit(wbStage.get(wbSel));
+        int first=wbStage.indexOf(u.get(0)),last=wbStage.indexOf(u.get(u.size()-1));
+        if(d>0&&last>=wbStage.size()-1)return; if(d<0&&first<=0)return;
+        wbStage.removeAll(u);
+        int at=d>0?Math.min(wbStage.size(),first+1):Math.max(0,first-1);
+        wbStage.addAll(at,u); wbSel=at; rebuildWorkbench(); }
+    void wbRemove(){ if(wbSel<0||wbSel>=wbStage.size()){msg("先在工作台点选一件，再点删除选中件");return;}
+        boolean tb=isTableCell(wbStage.get(wbSel));
+        wbStage.removeAll(wbUnit(wbStage.get(wbSel))); wbSel=-1;
+        if(wbTextEt!=null){wbSyncing=true;wbTextEt.setText("");wbSyncing=false;}
+        rebuildWorkbench();
+        msg(tb?"工作台已删整张表格，未上屏不影响页面":"工作台已删选中件，未上屏不影响页面"); }
+    void wbDeleteChar(int dir){ // LX6.4 保证能删字:不靠键盘退格,按钮直接删光标旁一字/选中段
+        if(wbTextEt==null)return;
+        if(wbSel<0||wbSel>=wbStage.size()||isShapeBox(wbStage.get(wbSel))){
+            msg("先在工作台点选文字件，再删字"); return; }
+        OfficeDual.Box b=wbStage.get(wbSel);
+        Editable ed=wbTextEt.getText();
+        if(ed.length()==0&&b.text!=null&&b.text.length()>0){
+            wbSyncing=true; wbTextEt.setText(b.text); wbSyncing=false;
+            wbTextEt.setSelection(wbTextEt.getText().length()); ed=wbTextEt.getText(); }
+        int a=wbTextEt.getSelectionStart(), z=wbTextEt.getSelectionEnd();
+        if(a<0)a=ed.length(); if(z<0)z=a;
+        if(a>z){int t=a;a=z;z=t;}
+        if(a!=z)ed.delete(a,z);
+        else if(dir<0&&a>0)ed.delete(a-1,a);
+        else if(dir>0&&a<ed.length())ed.delete(a,a+1);
+        else { msg(dir<0?"已经删到开头，没有字可删":"光标后面没有字可删"); return; }
+        wbTextEt.requestFocus(); }
+    void wbDeleteText(){ // LX6.2 删除文字兜底:没选中也清掉旧版"在这里写字"占位真文字
+        if(wbSel<0||wbSel>=wbStage.size()||isShapeBox(wbStage.get(wbSel))){
+            int n=0; for(OfficeDual.Box x:wbStage)
+                if(!isShapeBox(x)&&"在这里写字".equals(x.text)){x.text="";n++;}
+            if(n>0){ if(wbTextEt!=null){wbSyncing=true;wbTextEt.setText("");wbSyncing=false;}
+                rebuildWorkbench(); msg("已删掉 "+n+" 处旧占位文字，件还在可重新打字"); return; }
+            msg("先在工作台点选文字件，再删文字"); return; }
+        OfficeDual.Box b=wbStage.get(wbSel);
+        b.text=""; if(wbTextEt!=null){wbSyncing=true;wbTextEt.setText("");wbSyncing=false;}
+        rebuildWorkbench(); msg("工作台文字已删除删空，件还在可重新打字或删件"); }
+    void wbFont(int d){ if(wbSel<0||wbSel>=wbStage.size()){msg("先点选一件再调字号");return;}
+        for(OfficeDual.Box b:wbUnit(wbStage.get(wbSel)))
+            b.font=Math.max(60,Math.min(600,b.font+d));
+        rebuildWorkbench(); }
+    void wbScale(float f){ if(wbSel<0||wbSel>=wbStage.size()){msg("先点选一件再缩放");return;}
+        java.util.List<OfficeDual.Box> u=wbUnit(wbStage.get(wbSel));
+        int mx=Integer.MAX_VALUE,my=Integer.MAX_VALUE;
+        for(OfficeDual.Box b:u){mx=Math.min(mx,b.x);my=Math.min(my,b.y);}
+        for(OfficeDual.Box b:u){ b.x=mx+Math.round((b.x-mx)*f); b.y=my+Math.round((b.y-my)*f);
+            b.w=Math.max(200,Math.round(b.w*f)); b.h=Math.max(150,Math.round(b.h*f)); }
+        rebuildWorkbench(); }
+    void wbMergeToPage(){ if(ro())return;
+        if(wbStage.isEmpty()){msg("工作台是空的，先拼好再上屏");return;}
+        pushUndo(); OfficeDual.Page pg=doc.pages.get(pageIdx);
+        String g="g"+(++wbSeq)+System.currentTimeMillis()%1000000;
+        int minX=Integer.MAX_VALUE,minY=Integer.MAX_VALUE;
+        for(OfficeDual.Box b:wbStage){minX=Math.min(minX,b.x);minY=Math.min(minY,b.y);}
+        int ox=2500-minX, oy=4500-minY;
+        // LX6.2 空文字/旧占位文字不上屏,不把"在这里写字"带进页面
+        java.util.List<OfficeDual.Box> keep=new ArrayList<OfficeDual.Box>();
+        for(OfficeDual.Box b:wbStage){
+            if(!isShapeBox(b)&&!isTableCell(b)&&(b.text==null||b.text.length()==0||"在这里写字".equals(b.text)))continue;
+            keep.add(b); }
+        if(keep.isEmpty()){msg("工作台只有空文字，没有可上屏的件：先打字再并合上屏");return;}
+        wbStage.clear(); wbStage.addAll(keep);
+        for(OfficeDual.Box b:wbStage){ b.x+=ox; b.y+=oy;
+            OfficeDual.setFmt(b,"wb",g); pg.boxes.add(b); }
+        sel=pg.boxes.size()-1; int n=wbStage.size(); wbStage.clear(); wbSel=-1;
+        docVersion++; rebuildWorkbench(); refresh();
+        msg("已并合上屏（预览与上屏同画法，样子不变）："+n+" 件成一组出现在页面上，整组拖动永远不散；要拆开选「解并合选中组」"); }
+    void wbMergeExisting(){ if(ro())return; OfficeDual.Page pg=doc.pages.get(pageIdx);
+        if(sel<0||sel>=pg.boxes.size()){msg("先在页面点选一件（形状边框可直接点中）");return;}
+        OfficeDual.Box base=pg.boxes.get(sel);
+        java.util.List<OfficeDual.Box> hit=new ArrayList<OfficeDual.Box>();
+        for(OfficeDual.Box x:pg.boxes){ if(x==base||isBookmarkBox(x))continue;
+            if(WrapLogic.overlaps(base.x,base.y,base.w,base.h,x.x,x.y,x.w,x.h))hit.add(x); }
+        if(hit.isEmpty()){msg("选中件没有和别的件重叠，没东西可并合；先把文字/表格叠到形状上再并合");return;}
+        pushUndo(); String g="g"+(++wbSeq)+System.currentTimeMillis()%1000000;
+        OfficeDual.setFmt(base,"wb",g);
+        for(OfficeDual.Box x:hit){ OfficeDual.setFmt(x,"wb",g);
+            if(isTableCell(x))for(OfficeDual.Box c:tableCells(x))OfficeDual.setFmt(c,"wb",g); }
+        docVersion++; refresh();
+        msg("已并合：形状/文字/表格共 "+(hit.size()+1)+" 件成一组，整组拖动不散"); }
+    void wbUnmerge(){ if(ro())return; OfficeDual.Page pg=doc.pages.get(pageIdx);
+        if(sel<0||sel>=pg.boxes.size()||wbGroup(pg.boxes.get(sel)).length()==0){
+            msg("选中件不在并合组里");return; }
+        pushUndo(); for(OfficeDual.Box x:wbMembers(pg.boxes.get(sel)))OfficeDual.setFmt(x,"wb","");
+        docVersion++; refresh(); msg("已解并合：各件恢复独立，可单独拖动"); }
     int layerPaneWidthDp(){ return AdaptiveLogic.layerPaneDp(widthDp()); }
     void buildLayerPane(){
         layerPane=new LinearLayout(this); layerPane.setOrientation(LinearLayout.VERTICAL);
@@ -2417,7 +2924,7 @@ public class MainActivity extends Activity {
             public void run(){ showRemovalStation(); }}),
             new LinearLayout.LayoutParams(-1,-2)); }
     Button smallLayerBtn(String t,final Runnable a){
-        Button b=new Button(this); b.setText(t); b.setTextSize(11); b.setAllCaps(false);
+        Button b=new Button(this); b.setText(t); b.setAllCaps(false); fitBtnText(b,t,11);
         b.setTextColor(DARK); b.setBackground(flat(0xFFF7F7F7,GRAY_LINE,6));
         b.setPadding(dp(4),dp(4),dp(4),dp(4)); b.setMinHeight(dp(34));
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
@@ -2519,10 +3026,11 @@ public class MainActivity extends Activity {
                     float dw=img.getWidth()*sc,dh=img.getHeight()*sc;
                     c.drawBitmap(img,null,new RectF((w-dw)/2,(h-dh)/2,(w+dw)/2,(h+dh)/2),
                         new Paint(Paint.FILTER_BITMAP_FLAG)); return; } }
-            if(isShapeBox(b)){ p.setColor(OfficeDual.fmtColor(b,0xFFDCE9F7));
-                String k=OfficeDual.refBase(b);
-                if(k.contains("ellipse"))c.drawOval(new RectF(dp(6),dp(6),w-dp(6),h-dp(6)),p);
-                else c.drawRect(dp(6),dp(8),w-dp(6),h-dp(8),p); return; }
+            if(isShapeBox(b)){ p.setStyle(Paint.Style.FILL);
+                p.setColor(OfficeDual.fmtColor(b,0xFFDCE9F7));
+                Paint ss=new Paint(Paint.ANTI_ALIAS_FLAG); ss.setStyle(Paint.Style.STROKE);
+                ss.setColor(ACCENT); ss.setStrokeWidth(1.5f);
+                drawShapeKind(c,shapeKindOf(b),dp(6),dp(6),w-dp(12),h-dp(12),p,ss); return; }
             if(isTableCell(b)){ p.setStyle(Paint.Style.STROKE); p.setColor(ACCENT);
                 p.setStrokeWidth(1.5f);
                 for(int i=0;i<=3;i++){ c.drawLine(dp(5)+i*(w-dp(10))/3f,dp(5),
@@ -2970,12 +3478,24 @@ public class MainActivity extends Activity {
     void showLxCanvas(){ showCanvasPanel(0); }
     void setFmtPanelHeight(int hDp){
         if(fmtScroll==null)return;
-        // LX3.9 紧凑覆盖:最高220dp且不超过页面区38%,其余内滚动;页面不让位不下移
-        int hostH=pageHost!=null&&pageHost.getHeight()>0?pageHost.getHeight():dp(600);
-        int cap=Math.min(dp(220),Math.max(dp(120),(int)(hostH*0.38f)));
-        int h=Math.min(dp(hDp),cap);
-        FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,h,Gravity.TOP);
-        int fm=dp(AdaptiveLogic.panelMarginDp(widthDp())); lp.setMargins(fm,dp(6),fm,0); fmtScroll.setLayoutParams(lp); }
+        // LX7.0 弹出面板按内容收高:一行按钮就一行高,不再全高侧栏占满灰区;
+        // 内容真长(画布/导出列表)才封顶页面区高度内滚动。hDp仅作旧调用兼容,不再决定高度。
+        FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(
+            dp(narrow()?220:252),-2,Gravity.END|Gravity.TOP);
+        lp.setMargins(0,dp(6),dp(6),dp(6)); fmtScroll.setLayoutParams(lp);
+        fitFmtPanelHeight(); }
+    void fitFmtPanelHeight(){
+        if(fmtScroll==null||fmtPanel==null)return;
+        fmtScroll.post(new Runnable(){public void run(){
+            if(fmtScroll.getVisibility()!=View.VISIBLE)return;
+            int w=dp(narrow()?220:252);
+            fmtPanel.measure(View.MeasureSpec.makeMeasureSpec(w,View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));
+            int hostH=pageHost!=null&&pageHost.getHeight()>0?pageHost.getHeight():dp(600);
+            int cap=Math.max(dp(64),hostH-dp(12));
+            int h=Math.min(Math.max(dp(48),fmtPanel.getMeasuredHeight()),cap);
+            FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(w,h,Gravity.END|Gravity.TOP);
+            lp.setMargins(0,dp(6),dp(6),dp(6)); fmtScroll.setLayoutParams(lp); }}); }
     LinearLayout panelListRow(String icon,String name,String sub,final Runnable a){
         LinearLayout r=new LinearLayout(this); r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(dp(12),dp(10),dp(12),dp(10));
@@ -3135,7 +3655,7 @@ public class MainActivity extends Activity {
             fmtPanel.addView(panelListRow("◉","诊断行","显示/收起诊断信息",
                 new Runnable(){public void run(){showDiag=!showDiag;refresh();
                     msg(showDiag?"诊断行已显示":"诊断行已收起");}}));
-            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 5.4",
+            fmtPanel.addView(panelListRow("ⓘ","关于 LX Office","版本号 "+APP_VERSION,
                 new Runnable(){public void run(){showAbout();}}));
         }
         if(fmtScroll!=null)fmtScroll.post(new Runnable(){public void run(){
@@ -3549,6 +4069,8 @@ public class MainActivity extends Activity {
     /** 7.9 表格整组定死判定:任一格定死整组不可拖/删,口径一致。 */
     boolean groupLocked(OfficeDual.Box b){
         if(b==null)return false;
+        if(wbGroup(b).length()>0){ for(OfficeDual.Box c:wbMembers(b))
+            if(boxLocked(c))return true; return false; }
         if(isTableCell(b)){ for(OfficeDual.Box c:tableCells(b))
             if(boxLocked(c))return true; return false; }
         return boxLocked(b); }
@@ -3602,6 +4124,13 @@ public class MainActivity extends Activity {
     /** 7.2 组拖动中央逻辑:表格整组同移并夹在页内,其余单盒夹取。 */
     void moveBoxGroup(OfficeDual.Box b,int dx,int dy){
         OfficeDual.Page p=doc.pages.get(pageIdx);
+        if(wbGroup(b).length()>0){ // LX5.6 并合组整组同移,永远不散
+            java.util.List<OfficeDual.Box> mem=wbMembers(b);
+            int x0=Integer.MAX_VALUE,y0=Integer.MAX_VALUE,x1=0,y1=0;
+            for(OfficeDual.Box c:mem){x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);
+                x1=Math.max(x1,c.x+c.w);y1=Math.max(y1,c.y+c.h);}
+            int[] d=WrapLogic.clampGroupDelta(x0,y0,x1,y1,dx,dy,p.w,p.h);
+            for(OfficeDual.Box c:mem){c.x+=d[0];c.y+=d[1];} return; }
         if(isTableCell(b)){ int[] o=obstacleRect(b);
             int[] d=WrapLogic.clampGroupDelta(o[0],o[1],o[0]+o[2],o[1]+o[3],dx,dy,p.w,p.h);
             for(OfficeDual.Box c:tableCells(b)){ c.x+=d[0]; c.y+=d[1]; } }
@@ -4082,22 +4611,30 @@ public class MainActivity extends Activity {
         Paint[] tp=tlPaints(); Paint pf=tp[1],ps=tp[2],pt=tp[0];
         for(int i=0;i<idx.size();i++){
             OfficeDual.Box b=p.boxes.get(idx.get(i));
-            float cx=(p.w-300-i*420)*sx, cy=300*sx, r=140*sx;
+            // 6.7 书签恢复正常丝带:贴页顶垂挂燕尾带+竖排书签名,不再红圆点加小尾
+            float rw=380*sx, rh=980*sx, rx=(p.w-260)*sx-(i+1)*rw-i*120*sx;
             pf.setColor(ColorLogic.cmykToArgb(bookmarkCmyk(b)));
-            // LX4.1 小圆点+小丝带尾贴页边,不占页面不大圆不写大字
-            android.graphics.Path tail=new android.graphics.Path();
-            tail.moveTo(cx-90*sx,cy+80*sx); tail.lineTo(cx+90*sx,cy+80*sx);
-            tail.lineTo(cx+90*sx,cy+430*sx); tail.lineTo(cx,cy+320*sx);
-            tail.lineTo(cx-90*sx,cy+430*sx); tail.close(); c.drawPath(tail,pf);
-            c.drawCircle(cx,cy,r,pf);
-            ps.setStyle(Paint.Style.STROKE); ps.setColor(0xFFFFFFFF);
-            ps.setStrokeWidth(Math.max(1f,35*sx)); c.drawCircle(cx,cy,r,ps); } }
+            android.graphics.Path rib=new android.graphics.Path();
+            rib.moveTo(rx,0); rib.lineTo(rx+rw,0); rib.lineTo(rx+rw,rh);
+            rib.lineTo(rx+rw/2,rh-220*sx); rib.lineTo(rx,rh); rib.close();
+            c.drawPath(rib,pf);
+            String nm=bookmarkName(b);
+            java.util.List<String> ch=new ArrayList<String>();
+            for(int k=0;k<nm.length()&&ch.size()<3;){
+                int cp=nm.codePointAt(k); ch.add(new String(Character.toChars(cp)));
+                k+=Character.charCount(cp); }
+            pt.setColor(0xFFFFFFFF); pt.setTextAlign(Paint.Align.CENTER);
+            pt.setTextSize(Math.max(8f,BookmarkLogic.fontUnits(Math.max(1,ch.size()),380)*sx));
+            Paint.FontMetrics fm=pt.getFontMetrics();
+            for(int k=0;k<ch.size();k++)
+                c.drawText(ch.get(k),rx+rw/2,BookmarkLogic.charCenterY(k,Math.max(1,ch.size()))*sx-(fm.ascent+fm.descent)/2,pt);
+            pt.setTextAlign(Paint.Align.LEFT); } }
     /** 丝带命中(页面坐标):返回盒子下标或 -1。 */
     int bookmarkRibbonHit(OfficeDual.Page p,float mx,float my){
         java.util.List<Integer> idx=bookmarkIdxOnPage(pageIdx);
         for(int i=0;i<idx.size();i++){
-            float cx=p.w-300-i*420, cy=300;
-            if(Math.hypot(mx-cx,my-cy)<=650)return idx.get(i).intValue(); }
+            float rx=p.w-260-(i+1)*380-i*120;
+            if(mx>=rx-120&&mx<=rx+500&&my>=-120&&my<=1100)return idx.get(i).intValue(); }
         return -1; }
     void bookmarkJump(int pg,int idx){
         pageIdx=pg; sel=idx; requestPdfBg(); hideFmtPanel(); refresh();
@@ -4189,7 +4726,7 @@ public class MainActivity extends Activity {
             ?new String[]{"编辑单元格",locked?"解锁表格":"定死表格","移动表格","移除表格"}
             :new String[]{"编辑文字",locked?"解锁文字":"定死文字","移动文字","移除文字"};
         for(int i=0;i<labels.length;i++){ final int fi=i;
-            Button bt=new Button(this); bt.setText(labels[i]); bt.setTextSize(13);
+            Button bt=new Button(this); bt.setText(labels[i]); fitBtnText(bt,labels[i],13); bt.setMaxLines(2);
             bt.setAllCaps(false); bt.setMinHeight(dp(40)); bt.setMinWidth(0);
             bt.setPadding(dp(10),dp(4),dp(10),dp(4));
             boolean dim=ro||(locked&&fi!=1);
@@ -4502,7 +5039,22 @@ public class MainActivity extends Activity {
         row.addView(ok);
         Button cancel=plainBtn("取消",Color.WHITE,MID,null);
         cancel.setOnClickListener(new View.OnClickListener(){public void onClick(View v){hideFmtPanel();}});
-        row.addView(cancel); fmtVis(true); et.requestFocus(); }
+        row.addView(cancel);
+        // LX7.2 输入面板下面空白改预览:打什么下面预览什么
+        LinearLayout prow=new LinearLayout(this); prow.setGravity(Gravity.CENTER_VERTICAL);
+        prow.setPadding(dp(8),dp(4),dp(8),dp(6));
+        prow.addView(label("输入预览",12,MID,true));
+        final TextView pv=label(init==null||init.length()==0?"（还没输入）":init,16,DARK,false);
+        pv.setPadding(dp(10),dp(10),dp(10),dp(10));
+        pv.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        pv.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(64)));
+        prow.addView(pv); fmtPanel.addView(prow);
+        et.addTextChangedListener(new TextWatcher(){
+            public void beforeTextChanged(CharSequence a,int b,int c,int d){}
+            public void onTextChanged(CharSequence a,int b,int c,int d){}
+            public void afterTextChanged(Editable ed){
+                pv.setText(ed.length()==0?"（还没输入）":ed.toString()); }});
+        fmtVis(true); et.requestFocus(); }
     void choose(String title,String[] items,final IntCb cb){
         Runnable[] acts=new Runnable[items.length];
         for(int i=0;i<items.length;i++){ final int fi=i;
@@ -4518,7 +5070,7 @@ public class MainActivity extends Activity {
                 +(pendingInsertMode==1?"锚点图层上下层，移动不排斥不推字":"零排斥锚点"+wrapMsg(wrapped))
                 +"）"); }}); }};}
     Runnable rShape(){return new Runnable(){public void run(){ if(ro())return;
-        final String[] names={"矩形","圆角矩形","椭圆","三角形","菱形","直线","箭头","星形"};
+        final String[] names={"▭ 矩形","▢ 圆角矩形","○ 椭圆","△ 三角形","◇ 菱形","─ 直线","➜ 箭头","★ 星形"};
         final String[] kinds={"rect","round","ellipse","triangle","diamond","line","arrow","star"};
         choose("插入形状/图标（可调形状颜色大小）",names,new IntCb(){public void run(final int w){
             // 形状纯图形叠加,不添加文字;要字用文本框/正文叠在形状上
@@ -4695,32 +5247,66 @@ public class MainActivity extends Activity {
         done.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
             exitBrushMode(); msg("已退出画笔，恢复单击编辑/拖动"); }});
         head.addView(done);
-        // 画笔颜色可选(只影响新笔画,已画笔画独立图层不改)
-        LinearLayout crow=fmtRow("画笔颜色");
+        // LX7.0 画笔预览大小:实时画当前颜色+细度的样线与圆点,调细度/换色立刻变
+        LinearLayout prow=fmtRow("画笔预览大小");
+        final TextView plab=label("",11,MID,false);
+        final View preview=new View(MainActivity.this){
+            protected void onDraw(Canvas cv){ super.onDraw(cv);
+                Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+                float swd=Math.min(dp(40),Math.max(1f,brushWidth*dp(1)));
+                pt.setColor(brushColor); pt.setStyle(Paint.Style.STROKE);
+                pt.setStrokeWidth(swd); pt.setStrokeCap(Paint.Cap.ROUND);
+                Path ph=new Path(); float cy=getHeight()/2f;
+                ph.moveTo(dp(8),cy); ph.cubicTo(getWidth()*0.35f,cy-dp(14),
+                    getWidth()*0.6f,cy+dp(14),getWidth()-dp(52),cy);
+                cv.drawPath(ph,pt);
+                pt.setStyle(Paint.Style.FILL);
+                cv.drawCircle(getWidth()-dp(24),cy,Math.max(1.5f,swd/2f),pt); }};
+        preview.setContentDescription("画笔预览大小");
+        preview.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        preview.setLayoutParams(new LinearLayout.LayoutParams(dp(150),dp(52)));
+        prow.addView(preview); prow.addView(plab);
+        final Runnable updPreview=new Runnable(){public void run(){
+            plab.setText("细度 "+String.format(Locale.CHINA,"%.1f",brushWidth)
+                +" · 预览即实际粗细"); preview.invalidate(); }};
+        updPreview.run();
+        // 画笔颜色可选(只影响新笔画):LX7.0 颜色完整列出横向滑动,不截断不被抢手势
+        LinearLayout crow=fmtRow("画笔颜色 · 左右滑动选色");
+        LinearLayout cstrip=new LinearLayout(MainActivity.this);
+        cstrip.setGravity(Gravity.CENTER_VERTICAL); cstrip.setPadding(dp(2),dp(2),dp(2),dp(2));
         String[][] bcols={{"深蓝","#FF123A6D"},{"墨黑","#FF1A1A1A"},{"红","#FFD9261C"},
-            {"橙","#FFF07D00"},{"绿","#FF1E9E4A"},{"紫","#FF6A3FB5"},{"粉","#FFF06BA8"},
-            {"棕","#FF7A4A21"},{"灰","#FF808080"},{"白","#FFFFFFFF"}};
-        for(final String[] c:bcols){ TextView sw=new TextView(MainActivity.this);
+            {"橙","#FFF07D00"},{"黄","#FFF2C200"},{"绿","#FF1E9E4A"},{"青","#FF0E9BB5"},
+            {"亮蓝","#FF1B6AC9"},{"紫","#FF6A3FB5"},{"粉","#FFF06BA8"},{"品红","#FFD63384"},
+            {"棕","#FF7A4A21"},{"灰","#FF808080"},{"浅灰","#FFC9CED6"},{"白","#FFFFFFFF"}};
+        final java.util.List<TextView> sws=new ArrayList<TextView>();
+        for(final String[] c:bcols){ final TextView sw=new TextView(MainActivity.this);
             sw.setContentDescription("画笔颜色"+c[0]);
-            GradientDrawable g=new GradientDrawable();
-            g.setColor((int)Long.parseLong(c[1].substring(1),16));
-            g.setStroke(dp(1),GRAY_LINE); g.setCornerRadius(dp(6)); sw.setBackground(g);
+            final int colv=(int)Long.parseLong(c[1].substring(1),16);
+            GradientDrawable g=new GradientDrawable(); g.setColor(colv);
+            g.setStroke(colv==brushColor?dp(3):dp(1),colv==brushColor?ACCENT:GRAY_LINE);
+            g.setCornerRadius(dp(6)); sw.setBackground(g);
             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(34),dp(34));
-            lp.setMargins(dp(4),0,dp(4),0); sw.setLayoutParams(lp);
+            lp.setMargins(dp(4),0,dp(4),0); sw.setLayoutParams(lp); sws.add(sw);
             sw.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
-                brushColor=(int)Long.parseLong(c[1].substring(1),16);
-                msg("画笔颜色已选 "+c[0]+"（只影响新笔画）"); }});
-            crow.addView(sw); }
+                brushColor=colv;
+                for(TextView o:sws){ GradientDrawable og=(GradientDrawable)o.getBackground();
+                    og.setStroke(o==sw?dp(3):dp(1),o==sw?ACCENT:GRAY_LINE); }
+                updPreview.run();
+                msg("画笔颜色已选 "+c[0]+"（只影响新笔画，预览已更新）"); }});
+            cstrip.addView(sw); }
+        crow.addView(hScrollNoIntercept(cstrip),
+            new LinearLayout.LayoutParams(dp(168),-2));
         // 画笔细度 0.1 到 35 可调(滑杆步进0.1,只影响新笔画)
         LinearLayout wrow=fmtRow("画笔细度");
         final TextView wlab=label(String.format(Locale.CHINA,"%.1f",brushWidth),13,DARK,true);
         SeekBar seek=new SeekBar(MainActivity.this);
         seek.setMax(349); seek.setProgress(Math.round((brushWidth-0.1f)*10));
-        seek.setLayoutParams(new LinearLayout.LayoutParams(dp(220),-2));
+        seek.setLayoutParams(new LinearLayout.LayoutParams(dp(110),-2)); // LX7.0 侧栏内不溢出
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             public void onProgressChanged(SeekBar s,int p,boolean u){
                 brushWidth=Math.max(0.1f,Math.min(35f,0.1f+p/10f));
-                wlab.setText(String.format(Locale.CHINA,"%.1f",brushWidth)); }
+                wlab.setText(String.format(Locale.CHINA,"%.1f",brushWidth));
+                updPreview.run(); }
             public void onStartTrackingTouch(SeekBar s){}
             public void onStopTrackingTouch(SeekBar s){
                 msg("画笔细度 "+String.format(Locale.CHINA,"%.1f",brushWidth)
@@ -4731,7 +5317,7 @@ public class MainActivity extends Activity {
             Button pb=plainBtn(String.valueOf(pw),Color.WHITE,DARK,null);
             pb.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                 brushWidth=pw; seek.setProgress(Math.round((pw-0.1f)*10));
-                wlab.setText(String.format(Locale.CHINA,"%.1f",pw));
+                wlab.setText(String.format(Locale.CHINA,"%.1f",pw)); updPreview.run();
                 msg("画笔细度 "+pw+"（只影响新笔画）"); }});
             wrow.addView(pb); }
         // 上下层可选:上层覆盖文字 / 下层设计排版背景(只影响新笔画)
@@ -4857,22 +5443,19 @@ public class MainActivity extends Activity {
         p.w=nw; p.h=nh; }
     Runnable rOrientation(){return new Runnable(){public void run(){ if(ro())return;
         if(layoutGuard("改纸张方向"))return;
-        choose("纸张方向（全部页）",new String[]{"纵向","横向"},new IntCb(){
-        public void run(final int w){
-        choose("切换模式（两种语义互斥）",new String[]{
-            "页面横向 · 内容不重排（默认）","内容重排 · 等比适配重新断行"},
-            new IntCb(){public void run(int mode){ pushUndo(); int changed=0;
-            for(OfficeDual.Page p:doc.pages){
-                boolean land=p.w>p.h; if((w==1)==land)continue;
-                if(mode==OrientLogic.REFLOW)remapPage(p,p.h,p.w,1500,1500);
-                else orientPageNoReflow(p,p.h,p.w);
-                changed++; }
-            refresh();
-            msg(changed==0?("已是"+(w==1?"横向":"纵向")+"，未改动")
-                :("已"+(w==1?"横向":"纵向")+" · "+OrientLogic.name(mode)
-                    +(mode==OrientLogic.REFLOW?"（盒子等比适配，文字重新断行）"
-                        :"（宽高互换，内容尺寸字号不变，不重排）")
-                    +"，模式明示可撤销")); }}); }}); }};}
+        showFmtPanel("orientation"); }};}
+    void applyOrientation(final int w,final int mode){ pushUndo(); int changed=0;
+        for(OfficeDual.Page p:doc.pages){
+            boolean land=p.w>p.h; if((w==1)==land)continue;
+            if(mode==OrientLogic.REFLOW)remapPage(p,p.h,p.w,1500,1500);
+            else orientPageNoReflow(p,p.h,p.w);
+            changed++; }
+        refresh(); showFmtPanel("orientation");
+        msg(changed==0?("已是"+(w==1?"横向":"纵向")+"，未改动")
+            :("已"+(w==1?"横向":"纵向")+" · "+OrientLogic.name(mode)
+                +(mode==OrientLogic.REFLOW?"（盒子等比适配，文字重新断行）"
+                    :"（宽高互换，内容尺寸字号不变，不重排）")
+                +"，模式明示可撤销")); }
     Runnable rPaperSize(){return new Runnable(){public void run(){ if(ro())return;
         if(layoutGuard("改纸张大小"))return;
         final String[] names={"A4 210×297","A5 148×210","B5 176×250","Letter 216×279","Legal 216×356","16K 195×270"};
@@ -5523,7 +6106,7 @@ public class MainActivity extends Activity {
         dlg(name+" · SVG 源码").setView(sv).setNegativeButton("关闭",null).show(); }
     void previewImportedFile(final String name,final File f){
         // 6.2 安全网:任何入口进来先按魔数识别,真文档直接进编辑器,
-        // 不因显示名是标题/后缀陌生(.SynPA/无后缀)就报暂无预览。
+        // 不因显示名是标题/后缀陌生(陌生后缀/无后缀)就报暂无预览。
         final int k=kindOfFile(name,f);
         if(k==ZipFiles.DOC){
             curPrivatePath=f.getAbsolutePath(); msg("按内容魔数识别为文档，正在打开…");
@@ -5831,7 +6414,7 @@ public class MainActivity extends Activity {
         if(selLockedMsg())return;
         OfficeDual.Box b=p.boxes.get(sel);
         if(isBookmarkBox(b)){ showFmtPanel("bookmark");
-            msg("书签小圆圈：单击展开列表，面板可改名/删除/调颜色"); return; }
+            msg("书签丝带：单击展开列表，面板可改名/删除/调颜色"); return; }
         if(isBrushBox(b)){hideKeyboardNow();msg("画笔笔画独立图层，不能打字；长按笔画出四选项，按住直接拖动移动，点选笔画不弹键盘");return;}
         if(b.kind==1){msg("图片不能打字，单击图片可导出/替换");return;}
         startInline(b); }
@@ -5848,7 +6431,10 @@ public class MainActivity extends Activity {
         try{ inlineUndoSnap=snap(); }catch(Throwable e){ inlineUndoSnap=null; }
         inlineSyncing=true;
         inlineEt.setText(b.text==null?"":b.text);
-        inlineEt.setSelection(inlineEt.getText().length());
+        // LX6.2 旧占位真文字点开即选中整段,按一次删除或直接打字就没了,不用逐字删
+        if("在这里写字".equals(b.text)||"新文本盒子".equals(b.text))
+            inlineEt.setSelection(0,inlineEt.getText().length());
+        else inlineEt.setSelection(inlineEt.getText().length());
         inlineSyncing=false;
         inlineEt.setVisibility(View.VISIBLE);
         syncInlineStyle(); syncInlinePos();
@@ -6020,18 +6606,20 @@ public class MainActivity extends Activity {
         return "highlight".equals(OfficeDual.fmtVal(b,"d"))?0xFFFFF3B0:0; }
     TextView tbBtn(String text,String desc,final Runnable a){
         TextView t=label(text,14,DARK,false); t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(10),dp(9),dp(10),dp(9)); t.setMinWidth(dp(42));
+        t.setPadding(dp(2),dp(2),dp(2),dp(2)); t.setMinWidth(dp(60)); t.setMinHeight(dp(60));
+        t.setBackground(flat(Color.WHITE,GRAY_LINE,8));
+        LinearLayout.LayoutParams tbl=new LinearLayout.LayoutParams(dp(60),dp(60));
+        tbl.setMargins(dp(3),dp(3),dp(3),dp(3)); t.setLayoutParams(tbl);
         t.setBackground(flat(Color.WHITE,GRAY_LINE,6)); // 沿用LX现有按钮样式
+        fitBtnText(t,text,14); t.setMaxLines(2);
         t.setContentDescription(desc); t.setFocusable(false); t.setFocusableInTouchMode(false);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
-        lp.setMargins(dp(3),dp(4),dp(3),dp(4)); t.setLayoutParams(lp);
         t.setOnClickListener(click(a)); return t; }
     void tbState(TextView t,boolean on){ if(t==null)return;
         t.setBackground(flat(on?SEL_BG:Color.WHITE,on?ACCENT:GRAY_LINE,6));
         t.setTextColor(on?ACCENT:DARK); t.setTypeface(on?Typeface.DEFAULT_BOLD:Typeface.DEFAULT); }
     void buildTextBar(){
-        textBar=new LinearLayout(this); textBar.setOrientation(LinearLayout.HORIZONTAL);
-        textBar.setGravity(Gravity.CENTER_VERTICAL); textBar.setBackgroundColor(Color.WHITE);
+        textBar=new LinearLayout(this); textBar.setOrientation(LinearLayout.VERTICAL);
+        textBar.setGravity(Gravity.CENTER_HORIZONTAL); textBar.setBackgroundColor(PAGE_BG);
         textBar.setPadding(dp(4),0,dp(4),0);
         textBar.setContentDescription("文字编辑工具栏，沿用LX现有按钮样式");
         textBar.addView(label("文字",12,MID,true));
@@ -6049,7 +6637,7 @@ public class MainActivity extends Activity {
         tbStrike.setPaintFlags(tbStrike.getPaintFlags()|Paint.STRIKE_THRU_TEXT_FLAG); textBar.addView(tbStrike);
         textBar.addView(tbBtn("−","字号减小一步",new Runnable(){public void run(){stepFontSize(-1);}}));
         tbSize=label("18",15,DARK,true); tbSize.setGravity(Gravity.CENTER);
-        tbSize.setMinWidth(dp(44)); tbSize.setContentDescription("当前字号数值");
+        tbSize.setMinWidth(dp(56)); tbSize.setMinHeight(dp(40)); tbSize.setContentDescription("当前字号数值");
         textBar.addView(tbSize);
         textBar.addView(tbBtn("+","字号增大一步",new Runnable(){public void run(){stepFontSize(1);}}));
         tbAlignL=tbBtn("左","左对齐",new Runnable(){public void run(){tbAlign(0);}});
@@ -6060,12 +6648,10 @@ public class MainActivity extends Activity {
         textBar.addView(tbAlignL); textBar.addView(tbAlignC); textBar.addView(tbAlignR);
         textBar.addView(tbAlignJ); textBar.addView(tbAlignD);
         textBar.addView(tbBtn("✓","完成编辑",rFinishInline()));
-        textBarScroll=new HorizontalScrollView(this);
-        textBarScroll.setHorizontalScrollBarEnabled(false);
-        textBarScroll.setBackgroundColor(Color.WHITE); // LX3.6 工具栏无边框不留空框
+        textBarScroll=new ScrollView(this);
+        textBarScroll.setVerticalScrollBarEnabled(false);
+        textBarScroll.setBackgroundColor(PAGE_BG); // 右侧灰色区正方形竖列
         textBarScroll.addView(textBar);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2); // LX3.6 收紧贴内容,右侧不留大空框
-        lp.setMargins(dp(8),0,dp(8),dp(6)); textBarScroll.setLayoutParams(lp);
         textBarScroll.setVisibility(View.GONE); }
     void syncSelToTarget(){ OfficeDual.Box b=fmtTarget(); if(b==null||doc==null)return;
         try{ int i=doc.pages.get(pageIdx).boxes.indexOf(b); if(i>=0)sel=i; }catch(Throwable e){} }
@@ -6148,7 +6734,7 @@ public class MainActivity extends Activity {
         showFmtPanel(mode); }};}
     void fmtVis(boolean v){ if(fmtPanel!=null)fmtPanel.setVisibility(v?View.VISIBLE:View.GONE);
         if(fmtScroll!=null){ fmtScroll.setVisibility(v?View.VISIBLE:View.GONE);
-            if(v)fmtScroll.bringToFront(); } } // LX3.9 覆盖层在页面之上,页面位置不动
+            if(v){ fmtScroll.bringToFront(); fitFmtPanelHeight(); } } } // LX7.0 显示即按内容收高
     void hideFmtPanel(){ fmtPanelMode=""; setFmtPanelHeight(150);
         if(fmtPanel!=null)fmtVis(false);
         // 10.1 面板开关页面不消失:比例切换后钳制平移,页面推出屏幕则回正,重复开关始终可见
@@ -6185,29 +6771,33 @@ public class MainActivity extends Activity {
         if(inlineBox==b){ syncInlineStyle(); focusInline(); }
         refresh(); if(inlineBox!=null)syncInlinePos();
         status.setText(done+"（边打字边生效）"); }
+    HorizontalScrollView hScrollNoIntercept(View child){ // LX7.0 颜色横滑不被纵向面板抢手势
+        HorizontalScrollView hsv=new HorizontalScrollView(this);
+        hsv.setHorizontalScrollBarEnabled(true); hsv.setFillViewport(false);
+        hsv.setOnTouchListener(new View.OnTouchListener(){
+            public boolean onTouch(View v,MotionEvent e){
+                if(v.getParent()!=null)v.getParent().requestDisallowInterceptTouchEvent(true);
+                return false; }});
+        hsv.addView(child); return hsv; }
     LinearLayout fmtRow(String title){ LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8),dp(4),dp(8),dp(4));
         TextView t=label(title,12,MID,true); t.setPadding(0,0,dp(8),0); row.addView(t);
         fmtPanel.addView(row); return row; }
     /** 6.5 菜单页内面板:单击图片导出、调大小不弹窗,面板在功能区下方。6.9 长按文字走文字左上角四选项浮条。 */
     void showActionPanel(String title,String[] items,final Runnable[] acts){
+        // LX7.2 通用选择面板不能预览的改9宫格正方形面板:三列正方形格,不留下面空白
         fmtPanelMode="action"; fmtPanel.removeAllViews();
-        HorizontalScrollView hsv=new HorizontalScrollView(this);
-        hsv.setHorizontalScrollBarEnabled(false);
-        LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(8),dp(6),dp(8),dp(6));
-        row.addView(label(title+"（页内面板，不弹窗）",12,MID,true));
-        for(int i=0;i<items.length;i++){ final int fi=i;
-            Button bt=plainBtn(items[i],Color.WHITE,ACCENT,null);
-            bt.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
-                try{ hideFmtPanel(); if(fi<acts.length&&acts[fi]!=null)acts[fi].run(); }
-                catch(Throwable t){ guard("页内面板",t); } }});
-            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
-            lp.setMargins(dp(5),0,dp(5),0); bt.setLayoutParams(lp); row.addView(bt); }
+        LinearLayout head=new LinearLayout(this); head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(8),dp(6),dp(8),dp(2));
+        head.addView(label(title+"（9宫格正方形面板，点格选择）",12,MID,true));
         Button close=plainBtn("关闭面板",Color.WHITE,MID,null);
         close.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ hideFmtPanel(); }});
-        row.addView(close);
-        hsv.addView(row); fmtPanel.addView(hsv);
+        head.addView(close); fmtPanel.addView(head);
+        Runnable[] wrapped=new Runnable[items.length];
+        for(int i=0;i<items.length;i++){ final int fi=i;
+            wrapped[i]=new Runnable(){public void run(){
+                hideFmtPanel(); if(fi<acts.length&&acts[fi]!=null)acts[fi].run(); }}; }
+        fmtPanel.addView(nineGrid(items,wrapped));
         fmtVis(true);
         postUiDelayed(new Runnable(){public void run(){ ensurePageVisible(); syncInlinePos(); }},60); }
     // LX1.9 去掉一键切换颜色功能:颜色创建定版单色板,编辑期不能切换
@@ -6227,9 +6817,314 @@ public class MainActivity extends Activity {
         if(inlineBox!=null){ syncInlineStyle(); syncInlinePos(); focusInline(); }
         showFmtPanel("spacing");
         status.setText("行距 "+pa[3]+"% · 段距 "+pa[4]+"pt（融合面板同调，边打字边生效）"); }
+    // LX7.1 面板空白改预览:设计样式/纸张方向/书签三处,下面不再空白
+    View designPreviewView(){
+        final OfficeDual.Box tb=fmtTarget();
+        final String sample=(tb!=null&&tb.text!=null&&tb.text.trim().length()>0)
+            ?tb.text.trim().split("\\n")[0]:"设计样式预览文字";
+        final String cur=tb==null?"":OfficeDual.fmtVal(tb,"d");
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            String[] names={"普通","斜体","下划线","高亮底色","上标 ¹x"};
+            String[] keys={"plain","italic","underline","highlight","super"};
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG); pt.setColor(DARK);
+            pt.setTextSize(dp(15));
+            float y=dp(24);
+            for(int i=0;i<names.length;i++){
+                boolean on=keys[i].equals(cur);
+                if(on){ Paint bg=new Paint(); bg.setColor(SEL_BG);
+                    cv.drawRect(dp(4),y-dp(17),getWidth()-dp(4),y+dp(6),bg); }
+                Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG); lp.setColor(MID);
+                lp.setTextSize(dp(11)); cv.drawText(names[i],dp(8),y,lp);
+                pt.setTextSkewX(i==1?-0.25f:0f);
+                pt.setUnderlineText(i==2);
+                String t=sample.length()>10?sample.substring(0,10):sample;
+                if(i==3){ Paint hl=new Paint(); hl.setColor(0xFFFFF59D);
+                    cv.drawRect(dp(76),y-dp(16),dp(76)+pt.measureText(t)+dp(6),y+dp(4),hl); }
+                if(i==4){ Paint sp=new Paint(pt); sp.setTextSize(dp(10));
+                    cv.drawText("¹",dp(76),y-dp(8),sp);
+                    cv.drawText(t,dp(76)+sp.measureText("¹")+dp(2),y,pt); }
+                else cv.drawText(t,dp(76),y,pt);
+                y+=dp(27); }
+            pt.setUnderlineText(false); pt.setTextSkewX(0f); }};
+        v.setContentDescription("设计样式预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(150)));
+        return v; }
+    View orientationPreviewView(){
+        final OfficeDual.Page pg=doc.pages.get(pageIdx);
+        final boolean land=pg.w>pg.h;
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(0xFFE8EEF3);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+            // 纵向小图
+            drawPaperMini(cv,dp(18),dp(16),dp(74),dp(104),!land,"纵向");
+            // 横向小图
+            drawPaperMini(cv,dp(116),dp(34),dp(104),dp(74),land,"横向");
+            pt.setColor(MID); pt.setTextSize(dp(11)); pt.setTextAlign(Paint.Align.CENTER);
+            cv.drawText("当前："+(land?"横向":"纵向")+" · "+(pg.w/100)+"×"+(pg.h/100)+"mm",
+                getWidth()/2f,getHeight()-dp(8),pt); }};
+        v.setContentDescription("纸张方向预览");
+        v.setBackground(flat(0xFFE8EEF3,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(150)));
+        return v; }
+    void drawPaperMini(Canvas cv,float x,float y,float w,float h,boolean cur,String name){
+        Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+        pt.setStyle(Paint.Style.FILL); pt.setColor(Color.WHITE);
+        cv.drawRect(x,y,x+w,y+h,pt);
+        pt.setStyle(Paint.Style.STROKE); pt.setStrokeWidth(cur?dp(3):dp(1));
+        pt.setColor(cur?ACCENT:GRAY_LINE); cv.drawRect(x,y,x+w,y+h,pt);
+        pt.setStyle(Paint.Style.FILL); pt.setColor(0xFFB9C9DA);
+        for(int i=0;i<4;i++) cv.drawRect(x+dp(8),y+dp(12)+i*dp(11),
+            x+w-dp(8)-(i==3?dp(18):0),y+dp(15)+i*dp(11),pt);
+        pt.setColor(cur?ACCENT:MID); pt.setTextSize(dp(12));
+        pt.setTextAlign(Paint.Align.CENTER);
+        cv.drawText(name+(cur?"（当前）":""),x+w/2f,y+h+dp(16),pt);
+        pt.setTextAlign(Paint.Align.LEFT); }
+    View bookmarkPreviewView(final java.util.List<int[]> all){
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(0xFFE8EEF3);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+            float px=dp(44),py=dp(10),pw=dp(140),ph=dp(124);
+            pt.setStyle(Paint.Style.FILL); pt.setColor(Color.WHITE);
+            cv.drawRect(px,py,px+pw,py+ph,pt);
+            pt.setStyle(Paint.Style.STROKE); pt.setStrokeWidth(dp(1));
+            pt.setColor(GRAY_LINE); cv.drawRect(px,py,px+pw,py+ph,pt);
+            pt.setStyle(Paint.Style.FILL); pt.setColor(0xFFD5DEE8);
+            for(int i=0;i<5;i++) cv.drawRect(px+dp(10),py+dp(34)+i*dp(13),
+                px+pw-dp(10)-(i==4?dp(34):0),py+dp(37)+i*dp(13),pt);
+            if(all.isEmpty()){
+                // 无书签也预览丝带样子:一条示例丝带
+                drawRibbonMini(cv,px+pw-dp(30),py,dp(20),dp(58),0xFFB3261E,"示例");
+                pt.setColor(MID); pt.setTextSize(dp(11));
+                pt.setTextAlign(Paint.Align.CENTER);
+                cv.drawText("暂无书签 · 示例丝带",getWidth()/2f,getHeight()-dp(6),pt);
+            }else{
+                int n=Math.min(all.size(),5);
+                for(int i=0;i<n;i++){
+                    OfficeDual.Box bb=doc.pages.get(all.get(i)[0]).boxes.get(all.get(i)[1]);
+                    float rw=dp(20);
+                    float rx=px+pw-dp(10)-(i+1)*(rw+dp(3));
+                    drawRibbonMini(cv,rx,py,rw,dp(58),
+                        ColorLogic.cmykToArgb(bookmarkCmyk(bb)),bookmarkName(bb)); }
+                pt.setColor(MID); pt.setTextSize(dp(11));
+                pt.setTextAlign(Paint.Align.CENTER);
+                cv.drawText("书签丝带预览 · 共 "+all.size()+" 条",
+                    getWidth()/2f,getHeight()-dp(6),pt); }
+            pt.setTextAlign(Paint.Align.LEFT); }};
+        v.setContentDescription("书签预览");
+        v.setBackground(flat(0xFFE8EEF3,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(150)));
+        return v; }
+    void drawRibbonMini(Canvas cv,float x,float y,float w,float h,int col,String name){
+        Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+        Path ph=new Path();
+        ph.moveTo(x,y); ph.lineTo(x+w,y); ph.lineTo(x+w,y+h);
+        ph.lineTo(x+w/2f,y+h-dp(8)); ph.lineTo(x,y+h); ph.close();
+        pt.setStyle(Paint.Style.FILL); pt.setColor(col); cv.drawPath(ph,pt);
+        pt.setColor(Color.WHITE); pt.setTextSize(dp(11));
+        pt.setTextAlign(Paint.Align.CENTER);
+        String t=name==null?"":name;
+        if(t.length()>3)t=t.substring(0,3);
+        for(int i=0;i<t.length();i++)
+            cv.drawText(t.substring(i,i+1),x+w/2f,y+dp(16)+i*dp(13),pt);
+        pt.setTextAlign(Paint.Align.LEFT); }
+
+    // LX7.2 全面板审计:能预览的下面空白改预览,不能预览的改9宫格正方形面板,不留空白
+    LinearLayout nineGrid(String[] labels,final Runnable[] acts){
+        LinearLayout grid=new LinearLayout(this); grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setPadding(dp(8),dp(4),dp(8),dp(6));
+        grid.setContentDescription("9宫格正方形面板 · 按钮文字防重叠");
+        final int cellDp=narrow()?62:72; // 窄屏220dp面板三列不切边
+        for(int r=0;r*3<labels.length;r++){
+            LinearLayout row=new LinearLayout(this);
+            for(int c=0;c<3;c++){ int i=r*3+c;
+                if(i>=labels.length){ View sp=new View(this);
+                    sp.setLayoutParams(new LinearLayout.LayoutParams(dp(cellDp),dp(cellDp)));
+                    row.addView(sp); continue; }
+                final int fi=i;
+                Button bt=plainBtn(labels[i],Color.WHITE,ACCENT,null);
+                fitBtnText(bt,labels[i],12); bt.setPadding(dp(2),dp(2),dp(2),dp(2));
+                bt.setMinHeight(dp(cellDp)); bt.setMinWidth(dp(cellDp));
+                bt.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                    try{ if(fi<acts.length&&acts[fi]!=null)acts[fi].run(); }
+                    catch(Throwable t){ guard("9宫格面板",t); } }});
+                LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(cellDp),dp(cellDp));
+                lp.setMargins(dp(3),dp(3),dp(3),dp(3)); bt.setLayoutParams(lp);
+                row.addView(bt); }
+            grid.addView(row); }
+        return grid; }
+    void addPreviewRow(LinearLayout col,String name,View v){
+        LinearLayout prow=new LinearLayout(this); prow.setGravity(Gravity.CENTER_VERTICAL);
+        prow.setPadding(dp(8),dp(4),dp(8),dp(6));
+        prow.addView(label(name,12,MID,true)); prow.addView(v); col.addView(prow); }
+    View fontPreviewView(){
+        final OfficeDual.Box tb=fmtTarget();
+        final String sample=(tb!=null&&tb.text!=null&&tb.text.trim().length()>0)
+            ?tb.text.trim().split("\\n")[0]:"字体预览文字 Aa 123";
+        final String cur=tb==null?"sans":OfficeDual.fmtVal(tb,"f");
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            String[][] fs={{"sans","默认黑体"},{"serif","宋体/衬线"},{"kai","楷体/手写"},{"mono","等宽"}};
+            float y=dp(26);
+            for(String[] f:fs){
+                boolean on=f[0].equals(cur)||(cur.length()==0&&f[0].equals("sans"));
+                if(on){ Paint bg=new Paint(); bg.setColor(SEL_BG);
+                    cv.drawRect(dp(4),y-dp(19),getWidth()-dp(4),y+dp(7),bg); }
+                Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG); lp.setColor(MID);
+                lp.setTextSize(dp(11)); cv.drawText(f[1],dp(8),y,lp);
+                Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG); pt.setColor(DARK);
+                pt.setTextSize(dp(16));
+                if(f[0].equals("serif"))pt.setTypeface(Typeface.SERIF);
+                else if(f[0].equals("mono"))pt.setTypeface(Typeface.MONOSPACE);
+                else if(f[0].equals("kai"))pt.setTypeface(Typeface.create("cursive",0));
+                else if(embeddedFont!=null)pt.setTypeface(embeddedFont);
+                String t=sample.length()>9?sample.substring(0,9):sample;
+                cv.drawText(t,dp(78),y,pt);
+                y+=dp(32); } }};
+        v.setContentDescription("字体预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(140)));
+        return v; }
+    View fontsizePreviewView(){
+        final OfficeDual.Box tb=fmtTarget();
+        final double curPt=tb==null?14:tb.font/10.0;
+        final String sample=(tb!=null&&tb.text!=null&&tb.text.trim().length()>0)
+            ?tb.text.trim().split("\\n")[0]:"字号预览文字";
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG); lp.setColor(MID); lp.setTextSize(dp(11));
+            cv.drawText("当前 "+curPt+"pt（预览按比例封顶）",dp(8),dp(18),lp);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG); pt.setColor(DARK);
+            if(embeddedFont!=null)pt.setTypeface(embeddedFont);
+            String t=sample.length()>10?sample.substring(0,10):sample;
+            pt.setTextSize(Math.max(dp(9),Math.min(dp(40),(float)(curPt*1.4))));
+            cv.drawText(t,dp(8),dp(18)+pt.getTextSize()+dp(8),pt);
+            float y=dp(104);
+            for(double pv:new double[]{9,14,20,28}){
+                Paint sp=new Paint(pt); sp.setTextSize(Math.max(dp(8),Math.min(dp(26),(float)pv)));
+                Paint sl=new Paint(lp); cv.drawText((int)pv+"pt",dp(8),y,sl);
+                cv.drawText("预览 Aa",dp(52),y,sp); y+=dp(24); } }};
+        v.setContentDescription("字号预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(196)));
+        return v; }
+    View colorPreviewView(){
+        final OfficeDual.Box tb=fmtTarget();
+        final int curArgb=tb==null?0xFF1A1A1A:OfficeDual.fmtColor(tb,0xFF1A1A1A);
+        final String sample=(tb!=null&&tb.text!=null&&tb.text.trim().length()>0)
+            ?tb.text.trim().split("\\n")[0]:"颜色预览文字";
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+            pt.setStyle(Paint.Style.FILL); pt.setColor(curArgb);
+            cv.drawRect(dp(10),dp(12),dp(58),dp(60),pt);
+            pt.setStyle(Paint.Style.STROKE); pt.setColor(GRAY_LINE); pt.setStrokeWidth(dp(1));
+            cv.drawRect(dp(10),dp(12),dp(58),dp(60),pt);
+            Paint tp=new Paint(Paint.ANTI_ALIAS_FLAG); tp.setColor(curArgb);
+            tp.setTextSize(dp(18)); if(embeddedFont!=null)tp.setTypeface(embeddedFont);
+            String t=sample.length()>9?sample.substring(0,9):sample;
+            cv.drawText(t,dp(68),dp(42),tp);
+            Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG); lp.setColor(MID); lp.setTextSize(dp(11));
+            cv.drawText("当前颜色 ARGB "+ColorLogic.formatArgb(curArgb),dp(10),dp(82),lp);
+            cv.drawText("点上面色块，预览立刻变色",dp(10),dp(102),lp); }};
+        v.setContentDescription("颜色预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(116)));
+        return v; }
+    View spacingPreviewView(final int linePct,final int paraPt){
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG); pt.setColor(DARK); pt.setTextSize(dp(14));
+            if(embeddedFont!=null)pt.setTypeface(embeddedFont);
+            Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG); lp.setColor(MID); lp.setTextSize(dp(11));
+            cv.drawText("行距 "+linePct+"% · 段距 "+paraPt+"pt",dp(8),dp(16),lp);
+            float lh=dp(14)*Math.max(0.5f,linePct/100f);
+            float y=dp(16)+lh;
+            cv.drawText("第一行预览文字",dp(8),y,pt); y+=lh;
+            cv.drawText("第二行预览文字",dp(8),y,pt);
+            y+=Math.min(dp(36),paraPt*dp(1))+lh;
+            cv.drawText("新段预览文字",dp(8),y,pt); }};
+        v.setContentDescription("行距段距预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(150)));
+        return v; }
+    View tablePreviewView(final TableLogic.Style st){
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            float x=dp(14),y=dp(14),cw=dp(66),ch=dp(34);
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG);
+            if(st.header){ float[] hk=ColorLogic.parseCmyk(st.headerColor);
+                pt.setStyle(Paint.Style.FILL);
+                pt.setColor(hk!=null?ColorLogic.cmykToArgb(hk):0xFFD9F0EC);
+                cv.drawRect(x,y,x+cw*3,y+ch,pt); }
+            Paint tp=new Paint(Paint.ANTI_ALIAS_FLAG); tp.setColor(DARK); tp.setTextSize(dp(12));
+            tp.setTextAlign(Paint.Align.CENTER);
+            String[][] cells={{"列1","列2","列3"},{"甲","乙","丙"},{"1","2","3"}};
+            for(int r=0;r<3;r++)for(int c=0;c<3;c++)
+                cv.drawText(cells[r][c],x+cw*c+cw/2,y+ch*r+dp(22),tp);
+            tp.setTextAlign(Paint.Align.LEFT);
+            if(st.on){
+                float[] bk=ColorLogic.parseCmyk(st.color);
+                Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG);
+                lp.setStyle(Paint.Style.STROKE);
+                lp.setColor(bk!=null?ColorLogic.cmykToArgb(bk):0xFF4D4D4D);
+                lp.setStrokeWidth(Math.max(1f,st.width/100f*dp(2)));
+                if(st.inner){ for(int i=1;i<3;i++){
+                    cv.drawLine(x+cw*i,y,x+cw*i,y+ch*3,lp);
+                    cv.drawLine(x,y+ch*i,x+cw*3,y+ch*i,lp); } }
+                if(st.outer)cv.drawRect(x,y,x+cw*3,y+ch*3,lp); }
+            Paint mp=new Paint(Paint.ANTI_ALIAS_FLAG); mp.setColor(MID); mp.setTextSize(dp(11));
+            cv.drawText(st.on?"表格预览 · 网格开":"表格预览 · 网格关",dp(14),y+ch*3+dp(20),mp); }};
+        v.setContentDescription("表格网格预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(150)));
+        return v; }
+    View superPreviewView(final String baseTxt){
+        final String base=(baseTxt==null||baseTxt.trim().length()==0)?"词语":baseTxt.trim();
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(Color.WHITE);
+            Paint lp=new Paint(Paint.ANTI_ALIAS_FLAG); lp.setColor(MID); lp.setTextSize(dp(11));
+            Paint pt=new Paint(Paint.ANTI_ALIAS_FLAG); pt.setColor(DARK); pt.setTextSize(dp(20));
+            if(embeddedFont!=null)pt.setTypeface(embeddedFont);
+            Paint sp=new Paint(pt); sp.setTextSize(dp(12));
+            String t=base.length()>6?base.substring(0,6):base;
+            float y=dp(34);
+            cv.drawText("①数字标记",dp(8),y,lp);
+            cv.drawText("¹",dp(86),y-dp(11),sp); cv.drawText(t,dp(86)+sp.measureText("¹")+dp(2),y,pt);
+            y+=dp(42);
+            cv.drawText("②文字上标",dp(8),y,lp);
+            cv.drawText("注",dp(86),y-dp(11),sp); cv.drawText(t,dp(86)+sp.measureText("注")+dp(2),y,pt);
+            y+=dp(42);
+            cv.drawText("③整段上标",dp(8),y,lp);
+            Paint wp=new Paint(pt); wp.setTextSize(dp(13));
+            cv.drawText(t,dp(86),y-dp(11),wp); }};
+        v.setContentDescription("上标预览");
+        v.setBackground(flat(Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(228),dp(140)));
+        return v; }
+    View shapeCellView(final String kind,final String name,final boolean cur){
+        View v=new View(this){ protected void onDraw(Canvas cv){ super.onDraw(cv);
+            cv.drawColor(cur?SEL_BG:Color.WHITE);
+            Paint fill=new Paint(Paint.ANTI_ALIAS_FLAG); fill.setStyle(Paint.Style.FILL);
+            fill.setColor(0xFFBFE3DE);
+            Paint stroke=new Paint(Paint.ANTI_ALIAS_FLAG); stroke.setStyle(Paint.Style.STROKE);
+            stroke.setColor(ACCENT); stroke.setStrokeWidth(dp(2));
+            drawShapeKind(cv,kind,dp(14),dp(10),getWidth()-dp(28),dp(34),fill,stroke);
+            Paint tp=new Paint(Paint.ANTI_ALIAS_FLAG); tp.setColor(DARK); tp.setTextSize(dp(name.length()>4?10:12));
+            tp.setTextAlign(Paint.Align.CENTER);
+            cv.drawText(name,getWidth()/2f,getHeight()-dp(10),tp); }};
+        v.setContentDescription("形状预览 "+name);
+        v.setBackground(flat(cur?SEL_BG:Color.WHITE,GRAY_LINE,6));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(72),dp(72)));
+        return v; }
     void showFmtPanel(String mode){ fmtPanelMode=mode; setFmtPanelHeight(150); fmtPanel.removeAllViews();
         HorizontalScrollView hsv=new HorizontalScrollView(this);
-        hsv.setHorizontalScrollBarEnabled(false);
+        hsv.setHorizontalScrollBarEnabled(true); // LX7.0 颜色等横排可滑动,滚动条明示
+        hsv.setOnTouchListener(new View.OnTouchListener(){
+            public boolean onTouch(View v,MotionEvent e){
+                if(v.getParent()!=null)v.getParent().requestDisallowInterceptTouchEvent(true);
+                return false; }});
         LinearLayout col=new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL);
         hsv.addView(col); fmtPanel.addView(hsv);
         // 面板内容行挂到 col:临时借 fmtPanel 引用收集行
@@ -6241,12 +7136,56 @@ public class MainActivity extends Activity {
                 &&isShapeBox(pg.boxes.get(sel))?pg.boxes.get(sel):null;
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(8),dp(6),dp(8),dp(2));
-            row.addView(label(sb==null?"形状面板 · 先单击选中一个形状"
+            row.addView(label(sb==null?"形状面板 · 点形状边框直接选中，同点连点轮换文字/形状"
                 :"形状 · "+(shapeLower(sb)?"下层衬文字（文字在上）":"上层压文字（文字在下）")
                 +" · 透明度 "+Math.round(OfficeDual.fmtAlpha(sb)*100/255f)+"%"
                 +" · "+(overlayMode(sb)?"锚点图层上下层":"零排斥锚点")
                 +"（纯图形不添加文字，选中后按住拖动移动）",12,MID,true));
             col.addView(row);
+            // LX7.2 形状图标9宫格预览:每格画真形状样子,点格插入;第9格工作台并合
+            LinearLayout pickHead=new LinearLayout(this); pickHead.setGravity(Gravity.CENTER_VERTICAL);
+            pickHead.setPadding(dp(8),dp(2),dp(8),dp(2));
+            pickHead.addView(label("选形状插入（9宫格预览，点格插入）：",12,MID,true));
+            Button closeS=plainBtn("关闭面板",Color.WHITE,MID,new Runnable(){public void run(){ hideFmtPanel(); }});
+            closeS.setTextSize(12); closeS.setPadding(dp(8),dp(4),dp(8),dp(4)); closeS.setMinHeight(dp(34));
+            pickHead.addView(closeS); col.addView(pickHead);
+            final String[] pnames={"矩形","圆角","椭圆","三角","菱形","直线","箭头","星形"};
+            final String[] pkinds={"rect","round","ellipse","triangle","diamond","line","arrow","star"};
+            LinearLayout sgrid=new LinearLayout(this); sgrid.setOrientation(LinearLayout.VERTICAL);
+            sgrid.setPadding(dp(8),dp(2),dp(8),dp(4));
+            sgrid.setContentDescription("形状9宫格预览面板");
+            for(int r=0;r<3;r++){ LinearLayout grow=new LinearLayout(this);
+                for(int c=0;c<3;c++){ int i=r*3+c;
+                    View cell;
+                    if(i<8){ final int wi=i;
+                        cell=shapeCellView(pkinds[wi],pnames[wi],
+                            sb!=null&&pkinds[wi].equals(shapeKindOf(sb)));
+                        cell.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                            try{ if(ro())return; pushUndo();
+                                OfficeDual.Box nb=addNewBox(4000,5000,ShapeLogic.DEF_W,
+                                    pkinds[wi].equals("line")?ShapeLogic.LINE_H:ShapeLogic.DEF_H,"",160,"shape:"+pkinds[wi]);
+                                nb.style=64; applyInsertMode(nb); OfficeDual.setFmt(nb,"l","upper");
+                                wrapTextAroundBox(nb); refresh(); showFmtPanel("shape");
+                                msg("形状面板按钮已插入「"+pnames[wi]+"」：已选中，面板下方可调上下层与透明度");
+                            }catch(Throwable t){ guard("形状9宫格",t); } }}); }
+                    else { cell=shapeCellView("round","工作台并合",false);
+                        cell.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                            if(!wbOpen)showWorkbench();
+                            msg("工作台并合：先在左侧工作台拼形状文字表格，拼好选并合上屏才出现"); }}); }
+                    LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(dp(narrow()?62:72),dp(narrow()?62:72));
+                    clp.setMargins(dp(3),dp(3),dp(3),dp(3)); cell.setLayoutParams(clp);
+                    grow.addView(cell); }
+                sgrid.addView(grow); }
+            col.addView(sgrid);
+            if(sb==null){
+                LinearLayout hint=new LinearLayout(this); hint.setGravity(Gravity.CENTER_VERTICAL);
+                hint.setPadding(dp(8),dp(2),dp(8),dp(6));
+                hint.addView(label("未选中形状：点上面9宫格预览格插入，或点页面形状边框选中后调上下层/透明度；也可进工作台并合",12,MID,false));
+                Button wb0=plainBtn("工作台并合",SEL_BG,ACCENT,new Runnable(){public void run(){ if(!wbOpen)showWorkbench(); }});
+                wb0.setTextSize(12); wb0.setPadding(dp(8),dp(4),dp(8),dp(4)); wb0.setMinHeight(dp(34));
+                LinearLayout.LayoutParams wlp0=new LinearLayout.LayoutParams(-2,-2);
+                wlp0.setMargins(dp(8),0,0,0); wb0.setLayoutParams(wlp0); hint.addView(wb0);
+                col.addView(hint); }
             if(sb!=null){
                 LinearLayout row2=new LinearLayout(this); row2.setGravity(Gravity.CENTER_VERTICAL);
                 row2.setPadding(dp(8),dp(2),dp(8),dp(6));
@@ -6270,6 +7209,10 @@ public class MainActivity extends Activity {
                                 +"%（上层可透出底下文字，下层也可调）"); }});
                     LinearLayout.LayoutParams alp=new LinearLayout.LayoutParams(-2,-2);
                     alp.setMargins(dp(6),0,0,0); ab.setLayoutParams(alp); row2.addView(ab); }
+                Button wb2=plainBtn("工作台并合",SEL_BG,ACCENT,
+                    new Runnable(){public void run(){ if(!wbOpen)showWorkbench(); }});
+                LinearLayout.LayoutParams wlp2=new LinearLayout.LayoutParams(-2,-2);
+                wlp2.setMargins(dp(6),0,0,0); wb2.setLayoutParams(wlp2); row2.addView(wb2);
                 Button mb2=plainBtn("辅助线对齐",
                     Color.WHITE,DARK,rToggleInsertMode());
                 LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(-2,-2);
@@ -6331,6 +7274,20 @@ public class MainActivity extends Activity {
                 try{ applySuperTextSelf(); }catch(Throwable t){ guard("文字上标组合",t); } }});
             row3.addView(applySelf);
             col.addView(row3);
+            // LX7.2 上标预览+上标工作台:先在工作台并合好文字,搞好才上屏
+            final String baseTxt0=baseTxt;
+            addPreviewRow(col,"上标预览",superPreviewView(baseTxt));
+            LinearLayout rowW=new LinearLayout(this); rowW.setGravity(Gravity.CENTER_VERTICAL);
+            rowW.setPadding(dp(8),dp(2),dp(8),dp(6));
+            Button wbSuper=plainBtn("上标工作台：先并合文字再上屏",SEL_BG,ACCENT,null);
+            wbSuper.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                try{ String sup=superEt==null?"":superEt.getText().toString().trim();
+                    wbAddSuperCombo(baseTxt0.length()==0?"词语":baseTxt0,
+                        sup.length()==0?"注":sup);
+                }catch(Throwable t){ guard("上标工作台",t); } }});
+            rowW.addView(wbSuper);
+            rowW.addView(label("底字+上标字先去左侧工作台拼好改好，选并合上屏才出现在页面",11,MID,false));
+            col.addView(rowW);
         }else if(mode.equals("table")){
             // 7.7 表格网格页内面板:开关/外框/内线/粗细/边框颜色双标/表头底色,不弹窗
             final OfficeDual.Box tb=fmtTarget();
@@ -6370,6 +7327,7 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams ilp=new LinearLayout.LayoutParams(-2,-2);
                 ilp.setMargins(dp(6),0,0,0); ins.setLayoutParams(ilp); rowL.addView(ins);
                 col.addView(rowL);
+                addPreviewRow(col,"表格预览",tablePreviewView(st));
             }else{
                 LinearLayout row2=new LinearLayout(this); row2.setGravity(Gravity.CENTER_VERTICAL);
                 row2.setPadding(dp(8),dp(2),dp(8),dp(2));
@@ -6445,6 +7403,7 @@ public class MainActivity extends Activity {
                     LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
                     lp.setMargins(dp(4),0,dp(4),0); bt.setLayoutParams(lp); row4.addView(bt); }
                 col.addView(row4);
+                addPreviewRow(col,"表格预览",tablePreviewView(st));
             }
         }else if(mode.equals("lock")){
             // 7.7 解锁模式/重置模式页内面板:状态明示+两大选项,不弹窗不藏深
@@ -6480,6 +7439,23 @@ public class MainActivity extends Activity {
             row2.addView(label("区别：排版锁定防漂移、定死锁单盒、封存只读是密码层；"
                 +"一键解锁/重置只解前两层，封存须密码，不能绕过。",11,MID,false));
             col.addView(row2);
+            // LX7.2 解锁不能预览,下面空白改9宫格正方形面板(每格真动作或说明)
+            LinearLayout lockHead=new LinearLayout(this);
+            lockHead.setPadding(dp(8),dp(4),dp(8),dp(2));
+            lockHead.addView(label("9宫格正方形面板（点格操作/看说明）：",12,MID,true));
+            col.addView(lockHead);
+            col.addView(nineGrid(
+                new String[]{"一键解锁","重置模式","排版锁定","定死盒子","封存密码","当前状态","关闭面板","撤销恢复","内容不丢"},
+                new Runnable[]{
+                    new Runnable(){public void run(){ unlockAll(false); }},
+                    new Runnable(){public void run(){ unlockAll(true); }},
+                    new Runnable(){public void run(){ msg("排版锁定：防盒子漂移，一键解锁可解"); }},
+                    new Runnable(){public void run(){ msg("定死盒子：单盒锁定，一键解锁全部解开"); }},
+                    new Runnable(){public void run(){ msg(doc!=null&&doc.readOnly?"封存只读是密码层，点上面输入密码解锁":"未封存；封存后须密码，一键解锁不能绕过"); }},
+                    new Runnable(){public void run(){ msg("当前状态："+lockStateFull()); }},
+                    new Runnable(){public void run(){ hideFmtPanel(); }},
+                    new Runnable(){public void run(){ msg("解锁/重置都可撤销恢复"); }},
+                    new Runnable(){public void run(){ msg("解锁/重置只改锁定状态，内容不丢"); }}}));
         }else if(mode.equals("bookmark")){
             // 7.7 书签丝带页内面板:列表定位/改名/删除/颜色双标/新建,不弹窗
             // 收集全部书签(页,下标)
@@ -6495,7 +7471,7 @@ public class MainActivity extends Activity {
             final int[] ftarget=target;
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(8),dp(6),dp(8),dp(2));
-            row.addView(label("书签小圆点丝带 · 共 "+all.size()+" 条"
+            row.addView(label("书签丝带贴页顶垂挂 · 共 "+all.size()+" 条"
                 +(ftarget!=null?" · 颜色作用于「"
                     +bookmarkName(doc.pages.get(ftarget[0]).boxes.get(ftarget[1]))+"」":""),
                 12,MID,true));
@@ -6579,6 +7555,12 @@ public class MainActivity extends Activity {
                 nlp2.setMargins(dp(8),0,0,0); nb2.setLayoutParams(nlp2); rowC.addView(nb2);
                 col.addView(rowC);
             }
+            // LX7.1 书签下面空白改预览:小页+丝带样子
+            LinearLayout rowP=new LinearLayout(this); rowP.setGravity(Gravity.CENTER_VERTICAL);
+            rowP.setPadding(dp(8),dp(4),dp(8),dp(6));
+            rowP.addView(label("书签预览",12,MID,true));
+            rowP.addView(bookmarkPreviewView(all));
+            col.addView(rowP);
         }else if(mode.equals("fontsize")){
 
             // 7.0 字号参数面板:pt 数字输入+滑杆(6-72pt,0.5步进)+常用预设,页内不弹窗
@@ -6641,6 +7623,7 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
                 lp.setMargins(dp(4),0,dp(4),0); bt.setLayoutParams(lp); row2.addView(bt); }
             col.addView(row2);
+            addPreviewRow(col,"字号预览",fontsizePreviewView());
         }else if(mode.equals("color")){
             // LX1.9 单色板:新建选ARGB或CMYK创建定版,编辑期只用该色板,一个页面不许两个色板
             // 页面背景合并到字体颜色部分,不单独按钮
@@ -6726,6 +7709,7 @@ public class MainActivity extends Activity {
                 try{ rPageBg().run(); }catch(Throwable t){ guard("页面背景",t); } }});
             rowBg.addView(bgBtn);
             col.addView(rowBg);
+            addPreviewRow(col,"颜色预览",colorPreviewView());
         }else if(mode.equals("spacing")){
             // LX1.9 行距与段距融合一个按钮面板:预设同调+两行单调,当前值高亮
             final OfficeDual.Box tb=fmtTarget();
@@ -6775,34 +7759,76 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
                 lp.setMargins(dp(4),0,dp(4),0); bt.setLayoutParams(lp); rowG.addView(bt); }
             col.addView(rowG);
+            addPreviewRow(col,"行距预览",spacingPreviewView(pa[3],pa[4]));
         }else if(mode.equals("font")){
             String[][] fonts={{"sans","默认黑体（内嵌）"},{"serif","宋体/衬线"},
                 {"kai","楷体/手写"},{"mono","等宽"}};
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(8),dp(6),dp(8),dp(6));
-            row.addView(label("字体（页内点选，不弹窗）",12,MID,true));
+            row.addView(label("字体（页内点选，下面是字体预览）",12,MID,true));
             for(final String[] f:fonts){ Button bt=plainBtn(f[1],Color.WHITE,ACCENT,null);
                 bt.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
-                    try{ fmtApply("f",f[0],"字体已改："+f[1]); }catch(Throwable t){ guard("字体",t); } }});
+                    try{ fmtApply("f",f[0],"字体已改："+f[1]); showFmtPanel("font"); }catch(Throwable t){ guard("字体",t); } }});
                 LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
                 lp.setMargins(dp(5),0,dp(5),0); bt.setLayoutParams(lp); row.addView(bt); }
             col.addView(row);
+            // LX7.2 字体下面空白改字体预览:四种字体样字,当前高亮
+            addPreviewRow(col,"字体预览",fontPreviewView());
+        }else if(mode.equals("orientation")){
+            // LX7.1 纸张方向:下面空白改横竖预览,选方向+模式在面板内
+            LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(8),dp(6),dp(8),dp(2));
+            row.addView(label("纸张方向（全部页）· 下面是方向预览",12,MID,true));
+            Button closeO=plainBtn("关闭面板",Color.WHITE,MID,null);
+            closeO.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                hideFmtPanel(); }});
+            LinearLayout.LayoutParams olp=new LinearLayout.LayoutParams(-2,-2);
+            olp.setMargins(dp(8),0,0,0); closeO.setLayoutParams(olp); row.addView(closeO);
+            col.addView(row);
+            LinearLayout prow=new LinearLayout(this); prow.setGravity(Gravity.CENTER_VERTICAL);
+            prow.setPadding(dp(8),dp(2),dp(8),dp(4));
+            prow.addView(label("方向预览",12,MID,true));
+            prow.addView(orientationPreviewView());
+            col.addView(prow);
+            String[][] opts={{"纵向 · 内容不重排","0","0"},{"横向 · 内容不重排（默认）","1","0"},
+                {"纵向 · 内容重排","0","1"},{"横向 · 内容重排","1","1"}};
+            for(final String[] o:opts){
+                LinearLayout r=new LinearLayout(this); r.setGravity(Gravity.CENTER_VERTICAL);
+                r.setPadding(dp(8),dp(2),dp(8),dp(2));
+                Button bt=plainBtn(o[0],Color.WHITE,ACCENT,null);
+                bt.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                    try{ applyOrientation(Integer.parseInt(o[1]),
+                        Integer.parseInt(o[2])==1?OrientLogic.REFLOW:OrientLogic.PAGE_ONLY); }
+                    catch(Throwable t){ guard("纸张方向",t); } }});
+                r.addView(bt); col.addView(r); }
+            LinearLayout note=new LinearLayout(this);
+            note.setPadding(dp(8),dp(2),dp(8),dp(6));
+            note.addView(label("内容不重排：宽高互换尺寸字号不变；内容重排：等比适配重新断行",
+                11,MID,false));
+            col.addView(note);
         }else{
             String[][] ds={{"plain","普通"},{"italic","斜体"},{"underline","下划线"},
                 {"highlight","高亮底色"},{"super","上标 ¹x"}};
             LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(8),dp(6),dp(8),dp(6));
-            row.addView(label("设计（页内点选，不弹窗）",12,MID,true));
+            row.addView(label("设计样式 · 下面空白是样式预览",12,MID,true));
             for(final String[] d:ds){ Button bt=plainBtn(d[1],Color.WHITE,ACCENT,null);
                 bt.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                     try{ if(d[0].equals("super"))showFmtPanel("super");
-                        else if(d[0].equals("italic"))toggleDeco("it","斜体");
+                        else if(d[0].equals("italic")){toggleDeco("it","斜体");}
                         else if(d[0].equals("underline"))toggleDeco("ul","下划线");
                         else if(d[0].equals("highlight"))cycleHighlight();
-                        else fmtApply("d",d[0],"设计已改："+d[1]); }catch(Throwable t){ guard("设计",t); } }});
+                        else fmtApply("d",d[0],"设计已改："+d[1]);
+                        if(!d[0].equals("super"))showFmtPanel("design");
+                        }catch(Throwable t){ guard("设计",t); } }});
                 LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);
                 lp.setMargins(dp(5),0,dp(5),0); bt.setLayoutParams(lp); row.addView(bt); }
             col.addView(row);
+            LinearLayout prow=new LinearLayout(this); prow.setGravity(Gravity.CENTER_VERTICAL);
+            prow.setPadding(dp(8),dp(2),dp(8),dp(6));
+            prow.addView(label("样式预览",12,MID,true));
+            prow.addView(designPreviewView());
+            col.addView(prow);
         }
         fmtVis(true);
         if(inlineBox!=null){ focusInline();
@@ -6814,7 +7840,7 @@ public class MainActivity extends Activity {
         else if(mode.equals("table"))
             status.setText("表格网格面板已打开：开关/外框/内线/粗细/边框颜色/表头底色页内点选");
         else if(mode.equals("bookmark"))
-            status.setText("书签面板已打开：小圆圈点定位，可改名/删除/调颜色，面板限高页面可见");
+            status.setText("书签面板已打开：下面是书签丝带预览，可定位/改名/删除/调颜色");
         else if(mode.equals("spacing"))
             status.setText("行距/段距融合面板已打开：预设同调或两行单调，当前值高亮");
         else if(mode.equals("lock"))
@@ -6963,7 +7989,7 @@ public class MainActivity extends Activity {
                     .setPositiveButton("知道了",null).show();
                 msg("已拒绝导入 "+name+"："+reject); }}); return; }
             final String loc=persistImport(data,name);
-            // 6.2:读入后按内容魔数判,显示名无后缀/.SynPA/改后缀的真文档也进编辑器;
+            // 6.2:读入后按内容魔数判,显示名无后缀/陌生后缀/改后缀的真文档也进编辑器;
             // 真 ZIP(魔数 PK 且非文档容器)才整包导入,UOTX 改名 .zip 不再被当压缩包吞掉。
             int k2=loc!=null?kindOfFile(name,new File(loc)):ZipFiles.kind(name);
             if(k2==ZipFiles.ARCHIVE&&ZipFiles.isZipHead(data,Math.min(data.length,4))
@@ -7483,31 +8509,13 @@ public class MainActivity extends Activity {
             }catch(Throwable e){ pf.setColor(Color.WHITE); }
             c.drawRect(x,y,x+w,y+h,pf); return; }
         if(CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_SHAPE)){
-            String k=OfficeDual.refBase(b).substring(6);
+            pf.setStyle(Paint.Style.FILL);
             pf.setColor(OfficeDual.fmtColor(b,0xFFDCE9F7));
             pf.setAlpha(layerAlpha(b)); // 形状透明度:上层透出底下文字
             ps.setStyle(Paint.Style.STROKE);
             ps.setColor(ACCENT); ps.setAlpha(layerAlpha(b));
             ps.setStrokeWidth(Math.max(1.5f,300*sx));
-            Path sp2=new Path();
-            if(k.equals("ellipse")){ c.drawOval(new RectF(x,y,x+w,y+h),pf); c.drawOval(new RectF(x,y,x+w,y+h),ps); }
-            else if(k.equals("round")){ float r=Math.min(w,h)*0.18f;
-                c.drawRoundRect(new RectF(x,y,x+w,y+h),r,r,pf); c.drawRoundRect(new RectF(x,y,x+w,y+h),r,r,ps); }
-            else if(k.equals("triangle")){ sp2.moveTo(x+w/2,y); sp2.lineTo(x+w,y+h); sp2.lineTo(x,y+h); sp2.close();
-                c.drawPath(sp2,pf); c.drawPath(sp2,ps); }
-            else if(k.equals("diamond")){ sp2.moveTo(x+w/2,y); sp2.lineTo(x+w,y+h/2); sp2.lineTo(x+w/2,y+h); sp2.lineTo(x,y+h/2); sp2.close();
-                c.drawPath(sp2,pf); c.drawPath(sp2,ps); }
-            else if(k.equals("line")){ c.drawLine(x,y+h/2,x+w,y+h/2,ps); }
-            else if(k.equals("arrow")){ float my=y+h/2;
-                sp2.moveTo(x,my-h*0.18f); sp2.lineTo(x+w*0.65f,my-h*0.18f); sp2.lineTo(x+w*0.65f,y);
-                sp2.lineTo(x+w,my); sp2.lineTo(x+w*0.65f,y+h); sp2.lineTo(x+w*0.65f,my+h*0.18f);
-                sp2.lineTo(x,my+h*0.18f); sp2.close(); c.drawPath(sp2,pf); c.drawPath(sp2,ps); }
-            else if(k.equals("star")){ for(int i=0;i<10;i++){ double a=-Math.PI/2+i*Math.PI/5;
-                    double rr=(i%2==0)?0.5:0.21;
-                    float px=x+w/2+(float)(Math.cos(a)*rr*w), py=y+h/2+(float)(Math.sin(a)*rr*h);
-                    if(i==0)sp2.moveTo(px,py); else sp2.lineTo(px,py); } sp2.close();
-                c.drawPath(sp2,pf); c.drawPath(sp2,ps); }
-            else { c.drawRect(x,y,x+w,y+h,pf); c.drawRect(x,y,x+w,y+h,ps); } }
+            drawShapeKind(c,shapeKindOf(b),x,y,w,h,pf,ps); }
         int hlC=highlightColor(b); // LX2.5 高亮色可选真渲染
         if(hlC!=0){ pf.setColor(hlC); pf.setAlpha(layerAlpha(b)); c.drawRect(x,y,x+w,y+h,pf); }
         else if((b.style&3)==2){ pf.setColor(0xFFFFF6D6); c.drawRect(x,y,x+w,y+h,pf); }
@@ -7925,7 +8933,7 @@ public class MainActivity extends Activity {
         final ScrollView sampleSv=new ScrollView(this); sampleSv.addView(sampleView);
         sampleSv.setVisibility(View.GONE);
         final Button insertSample=new Button(this);
-        insertSample.setText("插入样品到当前页"); insertSample.setTextSize(13);
+        insertSample.setText("插入样品到当前页"); fitBtnText(insertSample,"插入样品到当前页",13);
         insertSample.setAllCaps(false); insertSample.setVisibility(View.GONE);
         final TextView editorLabel=label("当前页代码（编辑这里，保存并应用才进文档）",12,ACCENT,true);
         editorLabel.setPadding(0,dp(8),0,dp(4));
@@ -7968,7 +8976,7 @@ public class MainActivity extends Activity {
             msg("样品已插入当前页代码，点保存并应用到当前页才进文档；样品预览与当前页预览分开标注");
             if(tabBtns[0]!=null)tabBtns[0].performClick(); }});
         final Button expand=new Button(this);
-        expand.setText("展开结构说明（只读，不用编辑）"); expand.setTextSize(12);
+        expand.setText("展开结构说明（只读，不用编辑）"); fitBtnText(expand,"展开结构说明（只读，不用编辑）",12);
         expand.setAllCaps(false); expand.setVisibility(View.GONE);
         expand.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
             structOpen[0]=!structOpen[0];
@@ -7984,7 +8992,7 @@ public class MainActivity extends Activity {
                     +codePreviewText(now,cur[0]==1));
                 prevText[0]=now; }});
         for(int i=0;i<4;i++){ final int ti=i;
-            TextView t=label(names[i],13,DARK,false); t.setPadding(dp(8),dp(8),dp(8),dp(8));
+            TextView t=label(names[i],13,DARK,false); fitBtnText(t,names[i],13); t.setMaxLines(2); t.setPadding(dp(8),dp(8),dp(8),dp(8));
             t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
                 if(cur[0]==0||cur[0]==1)texts[cur[0]]=et.getText().toString();
                 cur[0]=ti;
@@ -8605,16 +9613,14 @@ public class MainActivity extends Activity {
                 else c.drawPath(smoothBrushPath(brushStroke,0,0,sx),bp); }
             // LX1.6 磁吸辅助线:精调捕获时品红线贯穿页,粗调屏蔽
             if((moved||doubleMoving)&&lxGuide!=null&&(lxGuide[0]>=0||lxGuide[1]>=0)){
+                // LX6.0 辅助线改细:单根1dp细线,去掉粗光晕不挡画面
                 paintStroke.setStyle(Paint.Style.STROKE);
-                paintStroke.setColor(0x55E91E63); paintStroke.setStrokeWidth(dp(7));
-                if(lxGuide[0]>=0)c.drawLine(lxGuide[0]*sx,0,lxGuide[0]*sx,p.h*sx,paintStroke);
-                if(lxGuide[1]>=0)c.drawLine(0,lxGuide[1]*sx,p.w*sx,lxGuide[1]*sx,paintStroke);
-                paintStroke.setColor(0xFFE91E63); paintStroke.setStrokeWidth(dp(2));
+                paintStroke.setColor(0xCCE91E63); paintStroke.setStrokeWidth(Math.max(1f,dp(1)));
                 if(lxGuide[0]>=0)c.drawLine(lxGuide[0]*sx,0,lxGuide[0]*sx,p.h*sx,paintStroke);
                 if(lxGuide[1]>=0)c.drawLine(0,lxGuide[1]*sx,p.w*sx,lxGuide[1]*sx,paintStroke);
                 paintFill.setColor(0xFFE91E63);
                 if(lxGuide[0]>=0&&lxGuide[1]>=0)
-                    c.drawCircle(lxGuide[0]*sx,lxGuide[1]*sx,dp(5),paintFill); }
+                    c.drawCircle(lxGuide[0]*sx,lxGuide[1]*sx,dp(3),paintFill); }
             c.restore();
             if(showDiag){ paintText.setColor(0xFF666666); paintText.setTextSize(dp(10));
             c.drawText("诊断 视图"+getWidth()+"x"+getHeight()+" 页"+Math.round(pw)+"x"+Math.round(ph)
@@ -8677,11 +9683,12 @@ public class MainActivity extends Activity {
             if(!hasAnyBookmark())return;
             float r=dp(16), cx=getWidth()-dp(30), cy=getHeight()-dp(64);
             paintFill.setColor(0xFF1B6AC9); c.drawCircle(cx,cy,r,paintFill);
-            paintText.setColor(Color.WHITE); paintText.setTextSize(dp(13));
-            paintText.setTextAlign(Paint.Align.CENTER);
-            Paint.FontMetrics fm=paintText.getFontMetrics();
-            c.drawText("🔖",cx,cy-(fm.ascent+fm.descent)/2,paintText);
-            paintText.setTextAlign(Paint.Align.LEFT); }
+            // 6.7 书签图标改线条丝带,不再用表情符号
+            android.graphics.Path bp=new android.graphics.Path();
+            float bw=dp(6),bt=cy-dp(8),bb=cy+dp(8);
+            bp.moveTo(cx-bw,bt); bp.lineTo(cx+bw,bt); bp.lineTo(cx+bw,bb);
+            bp.lineTo(cx,bb-dp(4)); bp.lineTo(cx-bw,bb); bp.close();
+            paintFill.setColor(Color.WHITE); c.drawPath(bp,paintFill); }
         boolean bookmarkCircleHit(MotionEvent ev){
             if(!hasAnyBookmark())return false;
             float cx=getWidth()-dp(30), cy=getHeight()-dp(64);
@@ -8773,26 +9780,45 @@ public class MainActivity extends Activity {
                 downAt=System.currentTimeMillis(); downViewX=ev.getX(); downViewY=ev.getY();
                 int ribbonHit=bookmarkRibbonHit(p,mx,my); // 7.7 丝带命中优先于盒子
                 if(ribbonHit>=0){ dragBox=-1; sel=ribbonHit; }
-                else { int prevSel=sel, textHit=-1, otherHit=-1, tableHit=-1;
-                    boolean tableBorder=false;
+                else { int prevSel=sel;
+                    // LX5.6 形状触控修复:不再文字永远优先。形状边框/形状面板打开时形状优先;
+                    // 同一点连点在重叠栈里轮换,文字形状表格都点得到;其余按视觉最上层。
+                    java.util.List<Integer> stack=new ArrayList<Integer>();
+                    int shapeBorder=-1, shapeAny=-1, textHit=-1, tableHit=-1; boolean tableBorder=false;
                     for(int i=p.boxes.size()-1;i>=0;i--){ OfficeDual.Box b=p.boxes.get(i);
-                        if(LineEditLogic.shouldRemove(b.kind,OfficeDual.refBase(b),b.text))continue; // 8.7 空盒不可点进编辑
-                        if(!layerVisible(b)||layerReference(b)||layerCleared(b))continue; // LX2.4 隐藏/参考/已清除图层不命中
+                        if(LineEditLogic.shouldRemove(b.kind,OfficeDual.refBase(b),b.text))continue;
+                        if(!layerVisible(b)||layerReference(b)||layerCleared(b))continue;
                         if(CoreLogic.isRef(OfficeDual.refBase(b),CoreLogic.RK_PAGEBG))continue;
-                        if(isBookmarkBox(b))continue; // 书签只认丝带位置,不认旧标签盒子
-                        float hm=(isBrushBox(b)&&i==prevSel)?dp(12)/sx:0f; // LX2.6 已选笔画拖动柄外半圆也可按住拖
-                        if(mx<b.x-hm||mx>b.x+b.w+hm||my<b.y-hm||my>b.y+b.h+hm)continue;
-                        // LX4.2 文字命中优先于表格:想编辑文字不被表格大范围抢走;
-                        // 同类内仍最上层优先。表格内部命中只作单元格文字编辑。
-                        if(isTableCell(b)){ if(tableHit<0){ tableHit=i;
+                        if(isBookmarkBox(b))continue;
+                        float hm=(isBrushBox(b)&&i==prevSel)?dp(12)/sx:0f;
+                        float sm=isShapeBox(b)?Math.max(260f,dp(14)/Math.max(0.001f,sx)):0f;
+                        if(mx<b.x-Math.max(hm,sm)||mx>b.x+b.w+Math.max(hm,sm)
+                            ||my<b.y-Math.max(hm,sm)||my>b.y+b.h+Math.max(hm,sm))continue;
+                        stack.add(i);
+                        if(isShapeBox(b)){ if(shapeAny<0)shapeAny=i;
+                            if(shapeBorder<0&&shapeBorderHit(b,mx,my,sx))shapeBorder=i; }
+                        else if(isTableCell(b)){ if(tableHit<0){ tableHit=i;
                             tableBorder=tableBorderHit(b,mx,my,sx); } }
-                        else if(isPlainTextBox(b)){ if(textHit<0)textHit=i; }
-                        else if(otherHit<0)otherHit=i; }
-                    dragBox=textHit>=0?textHit:otherHit>=0?otherHit:tableHit;
+                        else if(isPlainTextBox(b)){ if(textHit<0)textHit=i; } }
+                    long nowHit=System.currentTimeMillis();
+                    boolean sameSpot=Math.hypot(mx-lastHitX,my-lastHitY)<600&&nowHit-lastHitAt<1500;
+                    if(sameSpot&&stack.size()>1&&stack.contains(lastHitIdx)){
+                        int pos=stack.indexOf(lastHitIdx);
+                        dragBox=stack.get((pos+1)%stack.size());
+                    } else if(shapeBorder>=0)dragBox=shapeBorder;
+                    else if("shape".equals(fmtPanelMode)&&shapeAny>=0)dragBox=shapeAny;
+                    else if(!stack.isEmpty()){
+                        int top=stack.get(0);
+                        // 表格内部仍让文字直达编辑,除非点的是边框
+                        dragBox=(isTableCell(p.boxes.get(top))&&!tableBorder&&textHit>=0)?textHit:top;
+                    } else dragBox=-1;
                     tableDragArmed=dragBox>=0&&dragBox==tableHit&&tableBorder;
+                    lastHitX=mx; lastHitY=my; lastHitAt=nowHit; lastHitIdx=dragBox;
                 sel=dragBox;
-                shapeDragArmed=dragBox>=0&&dragBox==prevSel
-                    &&isShapeBox(p.boxes.get(dragBox)); } // 形状选中才移动
+                shapeDragArmed=dragBox>=0&&isShapeBox(p.boxes.get(dragBox))
+                    &&(dragBox==prevSel||shapeBorder==dragBox
+                        ||"shape".equals(fmtPanelMode)
+                        ||wbGroup(p.boxes.get(dragBox)).length()>0); }
                 downX=mx; downY=my;
                 // 7.6 翻页钮只在没点中盒子、没在移动模式、没在停惯性时触发
                 if(dragBox<0&&moveModeBox<0&&!wasFlinging&&bookmarkCircleHit(ev))return true;
@@ -8851,6 +9877,7 @@ public class MainActivity extends Activity {
             int dragElem=dragBox<0||dragBox>=p.boxes.size()?GestureLogic.EL_BLANK
                 :isBrushBox(p.boxes.get(dragBox))?GestureLogic.EL_BRUSH // LX2.6 笔画直接拖,不再当图片平移页面
                 :p.boxes.get(dragBox).kind==1?GestureLogic.EL_IMAGE
+                :wbGroup(p.boxes.get(dragBox)).length()>0?GestureLogic.EL_FREE
                 :isShapeBox(p.boxes.get(dragBox))&&!shapeDragArmed?GestureLogic.EL_TEXT
                 :isTableCell(p.boxes.get(dragBox))&&!tableDragArmed?GestureLogic.EL_TEXT // LX4.2 单元格内部拖动不拖整组,只编辑/平移
                 :isFreeMoveBox(p.boxes.get(dragBox))?GestureLogic.EL_FREE:GestureLogic.EL_TEXT;
@@ -8979,7 +10006,7 @@ public class MainActivity extends Activity {
                     else if(isTableCell(tb)&&tableDragArmed){ refresh();
                         msg("表格只边框拖柄选中：已选中整组，拖边框或左上拖柄移动；单元格文字直达编辑，点格内文字改字"); }
                     else if(isShapeBox(tb)){ refresh(); showFmtPanel("shape");
-                        msg("形状已选中（纯图形不添加文字；再按住拖动移动，面板可调上下层/透明度/排斥叠加）"); }
+                        msg(wbGroup(tb).length()>0?"并合组已选中：整组按住拖动不散，工作台可解并合":"形状已选中（边框可直接点中；同点连点轮换选文字/形状；按住拖动移动）"); }
                     else if(isBookmarkBox(tb)){ showFmtPanel("bookmark");
                         status.setText("书签丝带：点「定位到所在页」一键定位，可改名/删除/调颜色"); }
                     else if(tapAct==GestureLogic.TAP_LINK){

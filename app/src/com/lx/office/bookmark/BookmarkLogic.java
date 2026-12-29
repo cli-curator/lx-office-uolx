@@ -12,7 +12,7 @@ import java.util.List;
  *  编辑器绘制、PDF 套矢量丝带、XML 层登记全查这里。坐标 1/100mm。 */
 final class BookmarkLogic {
     private BookmarkLogic(){}
-    static final int RIBBON_W=900, RIBBON_H=5200, NOTCH=750, GAP=250, RIGHT=500;
+    static final int RIBBON_W=380, RIBBON_H=980, NOTCH=220, GAP=120, RIGHT=260; // 6.7 与页面丝带同尺寸,预览导出一致
     static final int MAX_CHARS=3; // 书签名最多三个字(输入限长,旧长名截断显示)
     static final String DEFAULT_COLOR="cmyk-0-90-80-20"; // 深红丝带
 
@@ -21,7 +21,7 @@ final class BookmarkLogic {
         int w=RIBBON_W;
         if(count>6){ // 条数多时变窄,总宽不超过页宽六成
             int avail=(int)(pageW*0.6)-RIGHT;
-            w=Math.max(500,Math.min(RIBBON_W,avail/Math.max(1,count)-GAP)); }
+            w=Math.max(240,Math.min(RIBBON_W,avail/Math.max(1,count)-GAP)); }
         int x=pageW-RIGHT-(i+1)*w-i*GAP;
         return new int[]{Math.max(0,x),0,w,RIBBON_H};
     }
@@ -49,16 +49,16 @@ final class BookmarkLogic {
     }
     /** 竖排字号(1/100mm):字多先缩小,夹在 300–560 之间且不超丝带宽。 */
     static int fontUnits(int charCount,int ribbonW){
-        int avail=RIBBON_H-NOTCH-500;
+        int avail=RIBBON_H-NOTCH-40;
         int cell=avail/Math.max(1,charCount);
-        int f=Math.min(560,Math.min((int)(cell*0.82),(int)(ribbonW*0.62)));
-        return CoreLogic.clampI(f,300,560);
+        int f=Math.min(230,Math.min((int)(cell*0.82),(int)(ribbonW*0.62)));
+        return CoreLogic.clampI(f,140,230);
     }
     /** 第 i 个字的中心 y(自上而下堆叠,避开燕尾缺口区)。 */
     static int charCenterY(int i,int charCount){
-        int avail=RIBBON_H-NOTCH-500;
+        int avail=RIBBON_H-NOTCH-40;
         int cell=avail/Math.max(1,charCount);
-        return 250+cell*i+cell/2;
+        return 20+cell*i+cell/2;
     }
     static String nameOf(String refBase){
         if(refBase==null||!refBase.startsWith("bookmark:"))return "";

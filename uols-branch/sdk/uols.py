@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LX .uols 模板加宏绘画办公格式 / template+macro painting-office format.
 对标 .dotm，结构套 DOCX 家族 OPC/ZIP+XML+rels，与 .uolx 双层魔数区分。
-编号预留待定 / Serial reserved, pending owner decision. 宏绝不自动执行。
+编号定版10034-8 版本1.0 归10文档系 / Serial 10034-8, version 1.0, 10-series. 宏绝不自动执行。
 """
 import argparse, hashlib, html, json, re, sys, zipfile
 import xml.etree.ElementTree as ET
@@ -40,7 +40,7 @@ def build(src,out,macro='',attachments=(),title='LX Template 模板'):
     layers=layers_from_markup(src) if isinstance(src,str) else src
     parts={}
     # document.xml 锚点图层 / anchor layers
-    doc=ET.Element(f"{{{NS['uol']}}}document",{'serial':'reserved','format':'uols','template':'true','macro':'true'})
+    doc=ET.Element(f"{{{NS['uol']}}}document",{'serial':'10034-8','version':'1.0','format':'uols','template':'true','macro':'true'})
     page=ET.SubElement(doc,f"{{{NS['uol']}}}page",{'widthMm':'210','heightMm':'297','ppi':'273','color':'ARGB'})
     for L in layers:
         el=ET.SubElement(page,f"{{{NS['uol']}}}layer",{k:str(L.get(k,'')) for k in('id','kind','x','y','w','h','z','size','bold','fill','locked','placeholder')})
@@ -61,7 +61,7 @@ def build(src,out,macro='',attachments=(),title='LX Template 模板'):
     for name,data in attachments: parts[f'uol/embeddings/{name}']=data if isinstance(data,bytes) else data.encode()
     core=ET.Element(f"{{{NS['cp']}}}coreProperties")
     d=ET.SubElement(core,f"{{{NS['dc']}}}title"); d.text=title
-    ET.SubElement(core,f"{{{NS['uol']}}}serial",{'status':'reserved-pending'})
+    ET.SubElement(core,f"{{{NS['uol']}}}serial",{'status':'10034-8','version':'1.0'})
     parts['docProps/core.xml']=xdecl(core)
     # rels
     rels=ET.Element(f"{{{NS['r']}}}Relationships"); rid=1
@@ -124,7 +124,7 @@ def parse(path):
     fields=[e.get('name') for e in tpl.iter(f"{{{NS['uol']}}}field")]
     macro_text=z.read(macros[0]).decode('utf-8','replace') if macros else ''
     if re.search(r'(?im)^\s*(autoexec|onopen|autorun)\b',macro_text): raise Reject('宏含自动执行入口拒绝 / Auto-exec macro entry rejected')
-    return {'format':'uols','serial':'reserved-pending','layers':layers,'fields':fields,
+    return {'format':'uols','serial':'10034-8','version':'1.0','layers':layers,'fields':fields,
             'macro':bool(macros),'macroExecuted':False,'attachments':embeds,'parts':names}
 
 def preview(path,out,png=''):

@@ -3,11 +3,11 @@
 ## 定位 / Positioning
 - 中文：.uols 对标 DOCX 家族 .dotm（模板加宏），是绘画办公格式：锚点图层、上下层、磁吸辅助线、代码视图标记，模板字段 `{{字段}}` 可批量填充。
 - English: .uols mirrors .dotm (template + macro) in the DOCX family. It is a painting-office format: anchor layers, stacking order, magnetic guides, code-view markup, and `{{field}}` template fields for batch filling.
-- 编号：预留待定，建议候选 1103x-x 段，正式编号由格式主人裁定，本文不乱定。 / Serial: reserved pending owner decision; candidate range 1103x-x, not formally assigned here.
+- 编号定版：10034-8，版本1.0，归10开头文档系（与 .uotx 10031-1/UOTX/X 10031-3 同系；11办公绘画系为 .uolx/.uolm/.uolt 版本1.7，12压缩加密系为 .part 12007-3/.micb 12007-9）。结构与画笔不因编号定版而改。 / Serial finalized: 10034-8, version 1.0, 10-series document family. Structure and brush behavior are unchanged.
 - MIME（建议）/ Suggested MIME: `application/vnd.uol.template-macro+xml+zip`
 
 ## 与 .uolx 区分 / Difference from .uolx
-| 项 / Item | .uolx 11031-7 | .uols（预留 / reserved） |
+| 项 / Item | .uolx 11031-7 版本1.7 | .uols 10034-8 版本1.0 |
 |---|---|---|
 | 容器 / Container | 双层魔数 PDF 套+载荷 / Dual-magic PDF suite + payload | OPC/ZIP+XML+rels，套 DOCX 家族 / OPC/ZIP+XML+rels, DOCX-family structure |
 | 改后缀 zip / Rename to zip | 不能直接查看 / Not directly viewable | 能查看部件 / Parts are viewable |

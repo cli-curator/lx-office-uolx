@@ -197,6 +197,18 @@ FORMAT_META={  # 表驱动 x3 / table-driven x3
  ".uolm":("11032-8","UOLM","application/vnd.uol.macro-enabled+oxps","RGB/ARGB+sRGB",".ttf"),
  ".uolt":("11036-4","UOLT","application/vnd.uol.template+oxps","RGB/ARGB+sRGB",".otf")}
 SERIAL={k:v[0] for k,v in FORMAT_META.items()}
+
+# 全部格式版本编号中央登记 / All-format version & serial registry (labeling only, structure/brush unchanged)
+ALL_FORMATS=[
+ (".uotx","10031-1","1.5","10文档系 UOTX双套无XML"),
+ (".uotx","10031-3","1.5","10文档系 UOTX/X双套XML完整说明"),
+ (".uols","10034-8","1.0","10文档系 模板加宏对标dotm半流半声明"),
+ (".uolx","11031-7","1.7","11办公绘画 无宏无附件矢量画笔"),
+ (".uolm","11032-8","1.7","11办公绘画 只宏矢量画笔"),
+ (".uolt","11036-4","1.7","11办公绘画 只附件矢量画笔"),
+ (".part","12007-3","现行","12压缩加密 分卷合并校验"),
+ (".micb","12007-9","现行","12压缩加密 加密封装")]
+UOLS_SERIAL="10034-8"; UOLS_VERSION="1.0"
 def sha256_hex(b):
     import hashlib; return hashlib.sha256(b).hexdigest()
 def capability_error(ext,names):
@@ -234,6 +246,31 @@ def layers_to_dicts(layers):
     return [{"kind":l.kind,"text":l.text,"x_mm":l.x/100,"y_mm":l.y/100,
              "w_mm":l.w/100,"h_mm":l.h/100,"font_pt":l.size/10,"bold":l.bold,
              "align":l.align,**({"fill":l.fill} if l.fill else {})} for l in layers]
+
+def decode_brush_vector(data):
+    """LX5.2 矢量笔画解码 / Decode vector brush stroke (LXV1).
+    返回 dict(color,width_units,box_w,box_h,pts相对盒左上角1/100mm)或 None(旧PNG走原路)。"""
+    if not data or len(data)<=10 or data[:4]!=b"LXV1": return None
+    color=int.from_bytes(data[4:8],"big"); pos=[8]
+    def var():
+        v=0;sh=0
+        while pos[0]<len(data):
+            b=data[pos[0]];pos[0]+=1;v|=(b&0x7f)<<sh
+            if not b&0x80: break
+            sh+=7
+        return v
+    def zig():
+        v=var(); return (v>>1)^-(v&1)
+    try:
+        width,bw,bh,n=var(),var(),var(),var()
+        pts=[];x=y=0
+        for i in range(n):
+            if i==0: x,y=var(),var()
+            else: x+=zig();y+=zig()
+            pts.append((x,y))
+        return {"color":color,"width_units":width,"box_w":bw,"box_h":bh,"pts":pts} if pts else None
+    except Exception:
+        return None
 def dict_layers_html(layers,title_line,pw=210,ph=297,scale=3.0,media=None):
     """字典图层画家渲染 HTML（预览/uols 共用）/ Shared dict-layer HTML painter."""
     divs=[]
@@ -243,6 +280,13 @@ def dict_layers_html(layers,title_line,pw=210,ph=297,scale=3.0,media=None):
         ref=str(l.get("ref","")).split("|fmt:")[0].split("|fmt:")[0]
         pos=(f'position:absolute;left:{g("x_mm",20)*scale:.0f}px;top:{g("y_mm",20)*scale:.0f}px;'
           f'width:{g("w_mm",170)*scale:.0f}px;height:{g("h_mm",10)*scale:.0f}px;z-index:{i}')
+        if media and ref in media and decode_brush_vector(media[ref]):
+            vs=decode_brush_vector(media[ref]); c=vs["color"]
+            pts=" ".join(f'{px/100*scale:.1f},{py/100*scale:.1f}' for px,py in vs["pts"])
+            divs.append(f'<svg title="矢量笔画 / Vector stroke" style="{pos};overflow:visible">'
+              f'<polyline points="{pts}" fill="none" stroke="#{c&0xffffff:06x}" '
+              f'stroke-width="{max(1,vs["width_units"]/100*scale):.1f}" '
+              f'stroke-linecap="round" stroke-linejoin="round"/></svg>'); continue
         if media and ref in media:
             import base64 as _b64
             mime="image/png" if ref.lower().endswith(".png") else "image/jpeg"
@@ -271,6 +315,14 @@ def dict_layers_png(layers,out,pw=210,ph=297,scale=3.0,media=None):
         x,y,w,h=g("x_mm",20),g("y_mm",20),g("w_mm",170),g("h_mm",10)
         if l.get("fill"): d.rectangle([x,y,x+w,y+h],fill=l["fill"])
         ref=str(l.get("ref","")).split("|fmt:")[0]
+        if media and ref in media and decode_brush_vector(media[ref]):
+            vs=decode_brush_vector(media[ref]); c=vs["color"]
+            rgba=((c>>16)&255,(c>>8)&255,c&255,(c>>24)&255)
+            pts=[(x+px/100*scale,y+py/100*scale) for px,py in vs["pts"]]
+            wd=max(1,int(vs["width_units"]/100*scale))
+            if len(pts)==1: d.ellipse([pts[0][0]-wd/2,pts[0][1]-wd/2,pts[0][0]+wd/2,pts[0][1]+wd/2],fill=rgba)
+            else: d.line(pts,fill=rgba,width=wd,joint="curve")
+            continue
         if media and ref in media:
             try:
                 pic=Image.open(_io.BytesIO(media[ref])).convert("RGBA")
