@@ -1,0 +1,35 @@
+name: unpack73
+on:
+  push:
+    paths: ['.github/workflows/unpack73.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack 7.3 and replace tree
+        run: |
+          set -eux
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q lx-office-public-repo-7.3.zip -d /tmp/pkg
+          rm -rf /tmp/pkg/__MACOSX
+          SRC=/tmp/pkg
+          count=$(find /tmp/pkg -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" = "1" ] && [ -d "$(find /tmp/pkg -mindepth 1 -maxdepth 1)" ]; then SRC=$(find /tmp/pkg -mindepth 1 -maxdepth 1); fi
+          echo "SRC=$SRC"
+          find "$SRC" -maxdepth 2 | head -n 100
+          test -f "$SRC/README.md"
+          grep -R -m1 -i "7.3" "$SRC/README.md" || true
+          rsync -a --delete --exclude '.git/' --exclude 'lx-office-public-repo-7.3.zip' "$SRC"/ ./
+          rm -f lx-office-public-repo-7.3.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -n 200
+          git commit -m 'Publish LX Office 7.3'
+          git push origin HEAD:main
